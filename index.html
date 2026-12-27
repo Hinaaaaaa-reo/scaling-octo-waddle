@@ -22,6 +22,7 @@
       --radius: 14px;
       --shadow: 0 6px 22px rgba(47, 42, 36, 0.05);
       --header-h: 66px;
+      --bottom-h: 64px;
     }
 
     *, *::before, *::after {
@@ -35,6 +36,7 @@
     body {
       margin: 0;
       padding-top: var(--header-h);
+      padding-bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom, 0px));
       background: var(--bg);
       color: var(--text);
       font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -77,7 +79,7 @@
     .brand-title {
       margin: 0;
       font-family: 'Shippori Mincho', serif;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: 0.04em;
       line-height: 1.2;
@@ -94,23 +96,17 @@
       text-overflow: ellipsis;
     }
 
-    .nav-tabs {
+    .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-tabs::-webkit-scrollbar {
-      display: none;
+      gap: 6px;
     }
 
     .nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 7px 10px;
+      padding: 7px 12px;
       border: 1px solid transparent;
       border-radius: 999px;
       background: transparent;
@@ -124,8 +120,8 @@
     }
 
     .nav-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.8;
@@ -143,11 +139,63 @@
       border-color: var(--text);
     }
 
+    /* Bottom Navigation (Mobile / Tablet) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(230, 223, 213, 0.95);
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: var(--bottom-h);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .bottom-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .bottom-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .bottom-btn.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
     /* Main Layout */
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px 72px;
+      padding: 20px 16px 32px;
     }
 
     .section-head {
@@ -384,7 +432,6 @@
       font-size: 14px;
     }
 
-    /* Mobile Safari date input overflow guard */
     input[type="date"] {
       -webkit-appearance: none;
       appearance: none;
@@ -498,7 +545,7 @@
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(var(--bottom-h) + 14px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       z-index: 200;
@@ -523,8 +570,26 @@
         --header-h: 64px;
       }
 
+      .desktop-nav {
+        display: none;
+      }
+
+      .bottom-nav {
+        display: block;
+      }
+
       .brand-title {
-        font-size: 17px;
+        font-size: 18px;
+      }
+    }
+
+    @media (min-width: 821px) {
+      body {
+        padding-bottom: 32px;
+      }
+
+      .toast {
+        bottom: 24px;
       }
     }
   </style>
@@ -536,7 +601,7 @@
         <h1 class="brand-title" id="header-title">Our Notes</h1>
         <div class="brand-sub" id="header-sub">私 &amp; 彼氏 の共有リスト</div>
       </div>
-      <nav class="nav-tabs" aria-label="メインナビゲーション">
+      <nav class="desktop-nav" aria-label="メインナビゲーション">
         <button type="button" class="nav-btn active" data-tab="places" onclick="switchTab('places')">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <span>場所</span>
@@ -694,6 +759,31 @@
       </div>
     </section>
   </main>
+
+  <nav class="bottom-nav" aria-label="下部ナビゲーション">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-btn active" data-tab="places" onclick="switchTab('places')">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span>場所</span>
+      </button>
+      <button type="button" class="bottom-btn" data-tab="bucket" onclick="switchTab('bucket')">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>やりたい</span>
+      </button>
+      <button type="button" class="bottom-btn" data-tab="wishlist" onclick="switchTab('wishlist')">
+        <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span>ほしい物</span>
+      </button>
+      <button type="button" class="bottom-btn" data-tab="recs" onclick="switchTab('recs')">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.5L21 9.4l-4.5 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L3 9.4l6.3-.9L12 3z"/></svg>
+        <span>おすすめ</span>
+      </button>
+      <button type="button" class="bottom-btn" data-tab="settings" onclick="switchTab('settings')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>設定</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Item Modal -->
   <div class="modal-backdrop" id="item-modal" onclick="closeModalOnBackdrop(event, 'item-modal')">
@@ -869,7 +959,7 @@
 
     function switchTab(tab) {
       activeTab = tab;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-btn, .bottom-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       document.querySelectorAll('.tab-section').forEach(sec => {
