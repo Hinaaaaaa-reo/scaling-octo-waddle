@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Spots & Life — ふたりの共有リスト</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50: '#FAF7F2',
+                            100: '#F2ECE1',
+                            200: '#E6DFD5',
+                            300: '#D4C3A8',
+                        },
+                        terracotta: {
+                            DEFAULT: '#C26D4A',
+                            hover: '#A85838',
+                            light: '#F6EAE5',
+                        },
+                        olive: {
+                            DEFAULT: '#4F634E',
+                            hover: '#3E4F3D',
+                            light: '#ECF0EC',
+                        },
+                        warmgray: {
+                            DEFAULT: '#6E6A65',
+                            light: '#9A958F',
+                            dark: '#2C2926',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C2926;
+            font-family: 'Noto Sans JP', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FAF7F2; }
+        ::-webkit-scrollbar-thumb { background: #D4C3A8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C26D4A; }
+
+        .modal-enter {
+            animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .toast-enter {
+            animation: toastSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes toastSlideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-terracotta pb-24 lg:pb-0">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-beige-50/90 backdrop-blur-md border-b border-beige-200/90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-terracotta/10 flex items-center justify-center text-terracotta shrink-0">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 id="app-title" class="font-serif text-xl sm:text-[26px] font-semibold tracking-wide text-warmgray-dark leading-none truncate">Our Spots & Life</h1>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <p id="app-subtitle" class="text-[10px] sm:text-[11px] text-warmgray tracking-wider truncate">私 & 彼氏 の共有リスト</p>
+                        <!-- Sync Status Badge -->
+                        <button onclick="openSettingsModal()" id="sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors shrink-0 bg-beige-100 text-warmgray border-beige-200 hover:bg-beige-200" title="同期設定を開く">
+                            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-warmgray-light"></span>
+                            <span id="sync-text">ローカル保存</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Main Navigation Tabs -->
+            <nav class="hidden lg:flex items-center bg-beige-100 p-1 rounded-full border border-beige-200" aria-label="メインナビゲーション">
+                <button onclick="switchSection('places')" data-nav="places" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 場所
+                </button>
+                <button onclick="switchSection('bucket')" data-nav="bucket" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> やりたいこと
+                </button>
+                <button onclick="switchSection('wishlist')" data-nav="wishlist" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
+                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> ウィッシュリスト
+                </button>
+                <button onclick="switchSection('recs')" data-nav="recs" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
+                    <i data-lucide="headphones" class="w-3.5 h-3.5"></i> おすすめ
+                </button>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <button onclick="openSettingsModal()" class="p-2 sm:px-3 sm:py-2 text-warmgray hover:text-warmgray-dark hover:bg-beige-100 rounded-full transition-colors flex items-center gap-1.5 text-xs font-medium" title="名前・GAS同期設定">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">設定</span>
+                </button>
+                <button onclick="openDataModal()" class="p-2 sm:px-3 sm:py-2 text-warmgray hover:text-warmgray-dark hover:bg-beige-100 rounded-full transition-colors flex items-center gap-1.5 text-xs font-medium" title="JSONバックアップ・共有">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">JSON</span>
+                </button>
+                <button onclick="openAddModal()" class="bg-terracotta hover:bg-terracotta-hover text-white px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium shadow-sm hover:shadow transition-all flex items-center gap-1">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>追加</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
+
+        <!-- ================= SECTION 1: PLACES (場所) ================= -->
+        <section id="section-places" class="section-view space-y-5">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-terracotta"></i> 行きたい
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-places-want">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-olive"></i> 行った
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-places-visited">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="compass" class="w-3.5 h-3.5 text-warmgray-light"></i> 合計スポット
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-places-total">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5">
+                    <button onclick="setPlaceFilter('all')" data-pfilter="all" class="pfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">すべて</button>
+                    <button onclick="setPlaceFilter('want')" data-pfilter="want" class="pfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">行きたい</button>
+                    <button onclick="setPlaceFilter('visited')" data-pfilter="visited" class="pfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">行った</button>
+                </div>
+                <select id="place-category-filter" onchange="renderPlaces()" class="px-3 py-2 bg-white border border-beige-200 rounded-xl text-xs text-warmgray-dark focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                    <option value="all">すべてのカテゴリ</option>
+                    <option value="cafe">☕ カフェ</option>
+                    <option value="food">🍽️ ご飯</option>
+                    <option value="outing">🌿 お出かけ</option>
+                    <option value="travel">✈️ 旅行</option>
+                    <option value="other">✨ その他</option>
+                </select>
+            </div>
+
+            <div id="places-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="places-empty" class="hidden flex-col items-center justify-center py-14 text-center">
+                <div class="w-14 h-14 rounded-full bg-beige-100 flex items-center justify-center text-beige-300 mb-3">
+                    <i data-lucide="map" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-medium text-warmgray-dark mb-1">場所が見つかりません</p>
+                <p class="text-xs text-warmgray">右上の「＋追加」から新しいスポットを登録してみましょう。</p>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: BUCKET (やりたいこと) ================= -->
+        <section id="section-bucket" class="section-view hidden space-y-5">
+            <!-- Progress Summary -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] space-y-3">
+                <div class="flex items-end justify-between">
+                    <div>
+                        <p class="text-[11px] text-warmgray mb-0.5">ふたりの達成率</p>
+                        <p class="font-serif text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-bucket-rate">0</span><span class="font-sans text-xs text-warmgray-light ml-0.5">%</span></p>
+                    </div>
+                    <div class="text-right text-xs text-warmgray">
+                        <span class="text-olive font-semibold" id="stat-bucket-done">0</span> 達成 / 全 <span id="stat-bucket-total">0</span> 件（未達成 <span id="stat-bucket-todo">0</span> 件）
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-beige-100 rounded-full overflow-hidden">
+                    <div id="bucket-progress-bar" class="h-full bg-olive rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5">
+                <button onclick="setBucketFilter('all')" data-bfilter="all" class="bfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">すべて</button>
+                <button onclick="setBucketFilter('todo')" data-bfilter="todo" class="bfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">未達成</button>
+                <button onclick="setBucketFilter('done')" data-bfilter="done" class="bfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">達成済み</button>
+            </div>
+
+            <div id="bucket-container" class="space-y-3"></div>
+            <div id="bucket-empty" class="hidden flex-col items-center justify-center py-14 text-center">
+                <div class="w-14 h-14 rounded-full bg-beige-100 flex items-center justify-center text-beige-300 mb-3">
+                    <i data-lucide="sparkles" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-medium text-warmgray-dark mb-1">やりたいことが見つかりません</p>
+                <p class="text-xs text-warmgray">ふたりで叶えたいことを追加してみましょう。</p>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: WISHLIST (ウィッシュリスト) ================= -->
+        <section id="section-wishlist" class="section-view hidden space-y-5">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="gift" class="w-3.5 h-3.5 text-terracotta"></i> 未購入
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-wish-unbought">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-olive"></i> 購入済み
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-wish-bought">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-warmgray-light"></i> 2人で
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-wish-pair">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5">
+                    <button onclick="setWishOwnerFilter('all')" data-wowner="all" class="wowner-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">全員</button>
+                    <button onclick="setWishOwnerFilter('me')" data-wowner="me" id="wfilter-me" class="wowner-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">私のほしいもの</button>
+                    <button onclick="setWishOwnerFilter('partner')" data-wowner="partner" id="wfilter-partner" class="wowner-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">彼氏のほしいもの</button>
+                    <button onclick="setWishOwnerFilter('both')" data-wowner="both" class="wowner-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">2人でほしいもの</button>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="setWishStatusFilter('all')" data-wstatus="all" class="wstatus-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all">すべて</button>
+                    <button onclick="setWishStatusFilter('unbought')" data-wstatus="unbought" class="wstatus-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all">未購入</button>
+                    <button onclick="setWishStatusFilter('bought')" data-wstatus="bought" class="wstatus-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all">購入済み</button>
+                </div>
+            </div>
+
+            <div id="wishlist-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="wishlist-empty" class="hidden flex-col items-center justify-center py-14 text-center">
+                <div class="w-14 h-14 rounded-full bg-beige-100 flex items-center justify-center text-beige-300 mb-3">
+                    <i data-lucide="gift" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-medium text-warmgray-dark mb-1">アイテムが見つかりません</p>
+                <p class="text-xs text-warmgray">お互いのほしいものやプレゼント候補をメモしておきましょう。</p>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: RECS (おすすめ音楽・作品) ================= -->
+        <section id="section-recs" class="section-view hidden space-y-5">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-terracotta"></i> 未チェック
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-recs-unchecked">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-olive"></i> 聴いた・見た
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-recs-checked">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] text-center">
+                    <p class="text-[11px] text-warmgray flex items-center justify-center gap-1 mb-1">
+                        <i data-lucide="music" class="w-3.5 h-3.5 text-warmgray-light"></i> 合計シェア
+                    </p>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-warmgray-dark leading-none"><span id="stat-recs-total">0</span><span class="font-sans text-[11px] text-warmgray-light ml-1">件</span></p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5">
+                    <button onclick="setRecAuthorFilter('all')" data-rauthor="all" class="rauthor-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">すべて</button>
+                    <button onclick="setRecAuthorFilter('me')" data-rauthor="me" id="rfilter-me" class="rauthor-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">私からのおすすめ</button>
+                    <button onclick="setRecAuthorFilter('partner')" data-rauthor="partner" id="rfilter-partner" class="rauthor-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">彼氏からのおすすめ</button>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="setRecGenreFilter('all')" data-rgenre="all" class="rgenre-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all">すべて</button>
+                    <button onclick="setRecGenreFilter('music')" data-rgenre="music" class="rgenre-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1"><i data-lucide="music" class="w-3 h-3"></i> 音楽</button>
+                    <button onclick="setRecGenreFilter('work')" data-rgenre="work" class="rgenre-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1"><i data-lucide="film" class="w-3 h-3"></i> 作品</button>
+                </div>
+            </div>
+
+            <div id="recs-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="recs-empty" class="hidden flex-col items-center justify-center py-14 text-center">
+                <div class="w-14 h-14 rounded-full bg-beige-100 flex items-center justify-center text-beige-300 mb-3">
+                    <i data-lucide="headphones" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-medium text-warmgray-dark mb-1">おすすめが見つかりません</p>
+                <p class="text-xs text-warmgray">好きな曲や映画・本を相手にシェアしてみましょう。</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Desktop Footer -->
+    <footer class="hidden md:block mt-auto py-8 border-t border-beige-200 text-center">
+        <p id="footer-title" class="font-serif text-lg text-warmgray mb-0.5">Our Spots & Life</p>
+        <p class="text-[11px] text-warmgray-light">「設定」からGoogle Apps Script（GAS）のURLと合言葉を登録すると、スプレッドシート経由で2人のデータが自動同期されます。</p>
+    </footer>
+
+    <!-- Mobile Bottom Tab Bar (4 sections) -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-beige-200 px-1 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.04)]" aria-label="モバイルナビゲーション">
+        <button onclick="switchSection('places')" data-mnav="places" class="mnav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors text-[10px] font-medium gap-0.5">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+            <span>場所</span>
+        </button>
+        <button onclick="switchSection('bucket')" data-mnav="bucket" class="mnav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors text-[10px] font-medium gap-0.5">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>やりたい</span>
+        </button>
+        <button onclick="switchSection('wishlist')" data-mnav="wishlist" class="mnav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors text-[10px] font-medium gap-0.5">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+            <span>ウィッシュ</span>
+        </button>
+        <button onclick="switchSection('recs')" data-mnav="recs" class="mnav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors text-[10px] font-medium gap-0.5">
+            <i data-lucide="headphones" class="w-5 h-5"></i>
+            <span>おすすめ</span>
+        </button>
+    </nav>
+
+    <!-- ================= MODAL: PLACE ================= -->
+    <div id="modal-place" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-beige-50 w-full max-w-lg rounded-2xl shadow-xl border border-beige-200 overflow-hidden modal-enter max-h-[90vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-white border-b border-beige-200 flex items-center justify-between shrink-0">
+                <h2 id="modal-place-title" class="text-sm font-semibold text-warmgray-dark flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i> 場所を追加
+                </h2>
+                <button onclick="closeModal('modal-place')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="form-place" onsubmit="savePlace(event)" class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="place-id">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="place-status" value="want" class="peer sr-only" checked onchange="togglePlaceVisitedFields()">
+                        <div class="py-2 rounded-xl border border-beige-200 bg-white text-center text-xs font-medium text-warmgray peer-checked:border-terracotta peer-checked:bg-terracotta-light peer-checked:text-terracotta transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="heart" class="w-3.5 h-3.5"></i> 行きたい
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="place-status" value="visited" class="peer sr-only" onchange="togglePlaceVisitedFields()">
+                        <div class="py-2 rounded-xl border border-beige-200 bg-white text-center text-xs font-medium text-warmgray peer-checked:border-olive peer-checked:bg-olive-light peer-checked:text-olive transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 行った
+                        </div>
+                    </label>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">タイトル（場所の名前）<span class="text-terracotta">*</span></label>
+                    <input type="text" id="place-title" required placeholder="例：小樽・ルタオ本店" class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">エリア</label>
+                        <input type="text" id="place-area" placeholder="例：北海道・小樽" class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">カテゴリ</label>
+                        <select id="place-category" class="w-full px-3 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                            <option value="cafe">☕ カフェ</option>
+                            <option value="food">🍽️ ご飯</option>
+                            <option value="outing">🌿 お出かけ</option>
+                            <option value="travel">✈️ 旅行</option>
+                            <option value="other">✨ その他</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">参考URL（地図・公式サイトなど）</label>
+                    <input type="url" id="place-url" placeholder="https://..." class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div id="place-visited-fields" class="hidden space-y-3 bg-olive-light/60 p-3.5 rounded-xl border border-olive/20">
+                    <div>
+                        <label class="block text-xs font-medium text-olive mb-1">行った日</label>
+                        <input type="date" id="place-visited-date" class="w-full px-3 py-2 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-olive/30">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-olive mb-1">思い出・感想メモ</label>
+                        <input type="text" id="place-visited-memo" placeholder="例：チーズケーキが絶品だった！" class="w-full px-3 py-2 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-olive/30">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">メモ</label>
+                    <textarea id="place-memo" rows="2" placeholder="気になるメニューや営業時間など..." class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30 resize-none"></textarea>
+                </div>
+                <div class="pt-1 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-place')" class="px-4 py-2 rounded-full text-xs font-medium text-warmgray hover:bg-beige-100">キャンセル</button>
+                    <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-terracotta hover:bg-terracotta-hover text-white shadow-sm">保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: QUICK VISITED ================= -->
+    <div id="modal-quick-visited" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-beige-200 p-5 modal-enter">
+            <h3 class="text-sm font-semibold text-warmgray-dark mb-1 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-olive"></i> 「行った！」を記録
+            </h3>
+            <p class="text-xs text-warmgray mb-4">「<span id="qv-place-name" class="font-medium text-warmgray-dark"></span>」の思い出を残しましょう。</p>
+            <input type="hidden" id="qv-place-id">
+            <div class="space-y-3 mb-4">
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">行った日</label>
+                    <input type="date" id="qv-date" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-olive/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">ひとこと感想</label>
+                    <textarea id="qv-memo" rows="2" placeholder="例：景色が最高だった！" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-olive/30 resize-none"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-2.5">
+                <button onclick="closeModal('modal-quick-visited')" class="flex-1 py-2 rounded-full text-xs font-medium bg-beige-100 hover:bg-beige-200 text-warmgray-dark">キャンセル</button>
+                <button onclick="confirmQuickVisited()" class="flex-1 py-2 rounded-full text-xs font-medium bg-olive hover:bg-olive-hover text-white">記録する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: BUCKET ================= -->
+    <div id="modal-bucket" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-beige-50 w-full max-w-lg rounded-2xl shadow-xl border border-beige-200 overflow-hidden modal-enter max-h-[90vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-white border-b border-beige-200 flex items-center justify-between shrink-0">
+                <h2 id="modal-bucket-title" class="text-sm font-semibold text-warmgray-dark flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i> やりたいことを追加
+                </h2>
+                <button onclick="closeModal('modal-bucket')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="form-bucket" onsubmit="saveBucket(event)" class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="bucket-id">
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">タイトル <span class="text-terracotta">*</span></label>
+                    <input type="text" id="bucket-title" required placeholder="例：一緒に映画館でレイトショーを見る" class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">カテゴリ</label>
+                    <select id="bucket-category" class="w-full px-3 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                        <option value="outing">🌿 お出かけ</option>
+                        <option value="home">🏠 おうち</option>
+                        <option value="event">🎉 イベント</option>
+                        <option value="challenge">🔥 挑戦</option>
+                        <option value="other">✨ その他</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">メモ</label>
+                    <textarea id="bucket-memo" rows="2" placeholder="いつ頃やりたいか、準備することなど..." class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30 resize-none"></textarea>
+                </div>
+                <div class="pt-1 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-bucket')" class="px-4 py-2 rounded-full text-xs font-medium text-warmgray hover:bg-beige-100">キャンセル</button>
+                    <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-terracotta hover:bg-terracotta-hover text-white shadow-sm">保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: BUCKET DONE ================= -->
+    <div id="modal-bucket-done" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-beige-200 p-5 modal-enter">
+            <h3 class="text-sm font-semibold text-warmgray-dark mb-1 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-olive"></i> 達成を記録する
+            </h3>
+            <p class="text-xs text-warmgray mb-4">「<span id="bd-title" class="font-medium text-warmgray-dark"></span>」を達成した日や感想を残せます。</p>
+            <input type="hidden" id="bd-id">
+            <div class="space-y-3 mb-4">
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">達成日</label>
+                    <input type="date" id="bd-date" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-olive/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">達成メモ（任意）</label>
+                    <textarea id="bd-memo" rows="2" placeholder="例：すごく楽しかった！またやりたい。" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-olive/30 resize-none"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-2.5">
+                <button onclick="closeModal('modal-bucket-done')" class="flex-1 py-2 rounded-full text-xs font-medium bg-beige-100 hover:bg-beige-200 text-warmgray-dark">キャンセル</button>
+                <button onclick="confirmBucketDone()" class="flex-1 py-2 rounded-full text-xs font-medium bg-olive hover:bg-olive-hover text-white">達成！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: WISHLIST ================= -->
+    <div id="modal-wish" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-beige-50 w-full max-w-lg rounded-2xl shadow-xl border border-beige-200 overflow-hidden modal-enter max-h-[90vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-white border-b border-beige-200 flex items-center justify-between shrink-0">
+                <h2 id="modal-wish-title" class="text-sm font-semibold text-warmgray-dark flex items-center gap-2">
+                    <i data-lucide="gift" class="w-4 h-4 text-terracotta"></i> ほしいものを追加
+                </h2>
+                <button onclick="closeModal('modal-wish')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="form-wish" onsubmit="saveWish(event)" class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="wish-id">
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">商品名 <span class="text-terracotta">*</span></label>
+                    <input type="text" id="wish-title" required placeholder="例：BALMUDA The Toaster" class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">対象</label>
+                        <select id="wish-owner" class="w-full px-3 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                            <option value="me">私のほしいもの</option>
+                            <option value="partner">彼氏のほしいもの</option>
+                            <option value="both">2人でほしいもの</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">価格目安（任意）</label>
+                        <input type="text" id="wish-price" placeholder="例：約¥12,000" class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">参考URL（任意）</label>
+                    <input type="url" id="wish-url" placeholder="https://..." class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">メモ</label>
+                    <textarea id="wish-memo" rows="2" placeholder="色・サイズ・希望のタイミングなど..." class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30 resize-none"></textarea>
+                </div>
+                <div class="pt-1 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-wish')" class="px-4 py-2 rounded-full text-xs font-medium text-warmgray hover:bg-beige-100">キャンセル</button>
+                    <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-terracotta hover:bg-terracotta-hover text-white shadow-sm">保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: RECS (おすすめ) ================= -->
+    <div id="modal-rec" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-beige-50 w-full max-w-lg rounded-2xl shadow-xl border border-beige-200 overflow-hidden modal-enter max-h-[90vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-white border-b border-beige-200 flex items-center justify-between shrink-0">
+                <h2 id="modal-rec-title" class="text-sm font-semibold text-warmgray-dark flex items-center gap-2">
+                    <i data-lucide="headphones" class="w-4 h-4 text-terracotta"></i> おすすめを追加
+                </h2>
+                <button onclick="closeModal('modal-rec')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="form-rec" onsubmit="saveRec(event)" class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="rec-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">ジャンル</label>
+                        <select id="rec-genre" class="w-full px-3 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                            <option value="music">🎵 音楽</option>
+                            <option value="work">🎬 作品（映画・本・漫画等）</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">おすすめした人</label>
+                        <select id="rec-recommender" class="w-full px-3 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                            <option value="me">私からのおすすめ</option>
+                            <option value="partner">彼氏からのおすすめ</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">タイトル <span class="text-terracotta">*</span></label>
+                    <input type="text" id="rec-title" required placeholder="例：怪獣の花唄 / First Love 初恋" class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">アーティスト / 作者名（任意）</label>
+                    <input type="text" id="rec-creator" placeholder="例：Vaundy / 島本理生" class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">参考URL（Spotify / YouTube / 公式サイトなど）</label>
+                    <input type="url" id="rec-url" placeholder="https://open.spotify.com/..." class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-warmgray mb-1">おすすめポイント（メモ）</label>
+                    <textarea id="rec-memo" rows="2" placeholder="ドライブ中に聴きたい！サビの歌詞がすごく良い..." class="w-full px-3.5 py-2.5 bg-white border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30 resize-none"></textarea>
+                </div>
+                <div class="pt-1 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-rec')" class="px-4 py-2 rounded-full text-xs font-medium text-warmgray hover:bg-beige-100">キャンセル</button>
+                    <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-terracotta hover:bg-terracotta-hover text-white shadow-sm">保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: REC CHECK / REACTION ================= -->
+    <div id="modal-rec-check" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-beige-200 p-5 modal-enter">
+            <h3 class="text-sm font-semibold text-warmgray-dark mb-1 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-olive"></i> 「聴いた！・見た！」を記録
+            </h3>
+            <p class="text-xs text-warmgray mb-4">「<span id="rc-title" class="font-medium text-warmgray-dark"></span>」のひとこと感想を残せます。</p>
+            <input type="hidden" id="rc-id">
+            <div class="mb-4">
+                <label class="block text-xs font-medium text-warmgray mb-1">感想メモ（任意）</label>
+                <textarea id="rc-review" rows="3" placeholder="例：すごく良かった！また聴きたい。" class="w-full px-3.5 py-2.5 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-olive/30 resize-none"></textarea>
+            </div>
+            <div class="flex gap-2.5">
+                <button onclick="closeModal('modal-rec-check')" class="flex-1 py-2 rounded-full text-xs font-medium bg-beige-100 hover:bg-beige-200 text-warmgray-dark">キャンセル</button>
+                <button onclick="confirmRecCheck()" class="flex-1 py-2 rounded-full text-xs font-medium bg-olive hover:bg-olive-hover text-white">記録する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: SETTINGS (名前・GAS同期設定) ================= -->
+    <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-beige-50 w-full max-w-lg rounded-2xl shadow-xl border border-beige-200 overflow-hidden modal-enter flex flex-col max-h-[90vh]">
+            <div class="px-5 py-3.5 bg-white border-b border-beige-200 flex items-center justify-between shrink-0">
+                <h2 class="text-sm font-semibold text-warmgray-dark flex items-center gap-2">
+                    <i data-lucide="settings" class="w-4 h-4 text-terracotta"></i> 名前・GAS自動同期設定
+                </h2>
+                <button onclick="closeModal('modal-settings')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-5">
+                <!-- Partner Names & Title -->
+                <form id="form-settings" onsubmit="saveSettings(event)" class="bg-white p-4 rounded-2xl border border-beige-200 space-y-3.5">
+                    <h3 class="text-xs font-semibold text-warmgray-dark flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta"></i> ふたりの名前・アプリタイトル
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-warmgray mb-1">自分の名前 <span class="text-terracotta">*</span></label>
+                            <input type="text" id="setting-name-me" required maxlength="16" placeholder="例：私 / みさき" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-warmgray mb-1">パートナーの名前 <span class="text-terracotta">*</span></label>
+                            <input type="text" id="setting-name-partner" required maxlength="16" placeholder="例：彼氏 / けんた" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">アプリタイトル（任意）</label>
+                        <input type="text" id="setting-app-title" maxlength="30" placeholder="Our Spots & Life" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-4 py-2 rounded-full text-xs font-medium bg-terracotta hover:bg-terracotta-hover text-white shadow-sm transition-colors">名前設定を保存</button>
+                    </div>
+                </form>
+
+                <!-- GAS Sync Configuration -->
+                <div class="bg-white p-4 rounded-2xl border border-beige-200 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs font-semibold text-warmgray-dark flex items-center gap-1.5">
+                            <i data-lucide="cloud" class="w-3.5 h-3.5 text-olive"></i> GAS（スプレッドシート）自動同期
+                        </h3>
+                        <span id="settings-sync-status" class="text-[11px] font-medium text-warmgray">未設定</span>
+                    </div>
+                    <p class="text-[11px] text-warmgray leading-relaxed">
+                        URLと合言葉（トークン）は<strong class="text-warmgray-dark">このブラウザ（localStorage）のみ</strong>に保存され、GitHubの公開コードには含まれません。
+                    </p>
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">GAS WebアプリURL</label>
+                        <input type="url" id="setting-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 bg-beige-50 border border-beige-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-olive/30">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-warmgray mb-1">合言葉（シークレットトークン）</label>
+                        <div class="relative">
+                            <input type="password" id="setting-gas-token" placeholder="GASに設定した合言葉を入力" class="w-full pl-3 pr-10 py-2 bg-beige-50 border border-beige-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-olive/30">
+                            <button type="button" onclick="toggleTokenVisibility()" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-warmgray-light hover:text-warmgray-dark" title="表示切替">
+                                <i id="token-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="saveGasConfig()" class="px-4 py-2 rounded-full text-xs font-medium bg-olive hover:bg-olive-hover text-white shadow-sm flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="save" class="w-3.5 h-3.5"></i> 連携設定を保存
+                        </button>
+                        <button type="button" onclick="clearGasConfig()" class="px-3.5 py-2 rounded-full text-xs font-medium bg-beige-100 hover:bg-beige-200 text-warmgray-dark transition-colors">
+                            連携設定を解除
+                        </button>
+                    </div>
+                    <div class="border-t border-beige-200 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="syncFromGas(true)" class="py-2 px-3 rounded-xl text-xs font-medium bg-beige-50 hover:bg-beige-100 border border-beige-200 text-warmgray-dark flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="cloud-download" class="w-3.5 h-3.5 text-olive"></i> 今すぐ読み込み
+                        </button>
+                        <button type="button" onclick="syncToGas(true)" class="py-2 px-3 rounded-xl text-xs font-medium bg-beige-50 hover:bg-beige-100 border border-beige-200 text-warmgray-dark flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-terracotta"></i> 今すぐ保存
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-warmgray-light leading-relaxed bg-beige-50 p-2.5 rounded-xl border border-beige-200/70">
+                        ※CORS回避のため、送信時は <code class="font-mono text-warmgray-dark">Content-Type: text/plain;charset=utf-8</code> でJSON文字列を送ります。GASの <code class="font-mono text-warmgray-dark">doGet</code> / <code class="font-mono text-warmgray-dark">doPost</code> はデプロイ時にアクセス権限を「全員」にしておいてください。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: DATA SHARE (JSON Backup) ================= -->
+    <div id="modal-data" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-beige-50 w-full max-w-lg rounded-2xl shadow-xl border border-beige-200 overflow-hidden modal-enter flex flex-col max-h-[90vh]">
+            <div class="px-5 py-3.5 bg-white border-b border-beige-200 flex items-center justify-between shrink-0">
+                <h2 class="text-sm font-semibold text-warmgray-dark flex items-center gap-2">
+                    <i data-lucide="database" class="w-4 h-4 text-olive"></i> JSONバックアップ・共有
+                </h2>
+                <button onclick="closeModal('modal-data')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4">
+                <p class="text-xs text-warmgray leading-relaxed">
+                    GAS連携のバックアップや、手動でデータをやり取りしたいときに全4セクションと名前設定をJSONで書き出し・読み込みできます。
+                </p>
+                <div class="bg-white p-4 rounded-xl border border-beige-200 space-y-2.5">
+                    <h3 class="text-xs font-semibold text-warmgray-dark flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-terracotta"></i> エクスポート（書き出し）
+                    </h3>
+                    <div class="flex gap-2">
+                        <button onclick="copyAllJson()" class="flex-1 py-2 px-3 bg-beige-100 hover:bg-beige-200 text-warmgray-dark rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> JSONをコピー
+                        </button>
+                        <button onclick="downloadAllJson()" class="flex-1 py-2 px-3 bg-olive hover:bg-olive-hover text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="file-json" class="w-3.5 h-3.5"></i> ファイル保存
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-beige-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-semibold text-warmgray-dark flex items-center gap-1.5">
+                            <i data-lucide="upload" class="w-3.5 h-3.5 text-olive"></i> インポート（読み込み）
+                        </h3>
+                        <label class="cursor-pointer text-[11px] text-olive hover:underline font-medium flex items-center gap-1">
+                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> ファイル選択
+                            <input type="file" accept=".json" class="hidden" onchange="handleJsonFile(event)">
+                        </label>
+                    </div>
+                    <textarea id="import-json-input" rows="4" placeholder="ここにJSONデータを貼り付けてください..." class="w-full p-2.5 bg-beige-50 border border-beige-200 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-olive/30"></textarea>
+                    <div class="flex items-center gap-4 text-xs text-warmgray">
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="import-mode" value="merge" checked class="accent-olive"> マージ（追加・更新）
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="import-mode" value="overwrite" class="accent-terracotta"> 上書き（置き換え）
+                        </label>
+                    </div>
+                    <button onclick="importAllJson()" class="w-full py-2.5 bg-terracotta hover:bg-terracotta-hover text-white rounded-lg text-xs font-medium transition-colors">
+                        データを読み込む
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: DELETE CONFIRM ================= -->
+    <div id="modal-delete" class="fixed inset-0 z-50 hidden items-center justify-center bg-warmgray-dark/40 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-beige-200 p-5 modal-enter text-center">
+            <div class="w-11 h-11 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="trash-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-warmgray-dark mb-1">削除してもよろしいですか？</h3>
+            <p class="text-xs text-warmgray mb-5">「<span id="delete-target-label" class="font-medium text-warmgray-dark"></span>」を削除します。</p>
+            <div class="flex gap-2.5">
+                <button onclick="closeModal('modal-delete')" class="flex-1 py-2 rounded-full text-xs font-medium bg-beige-100 hover:bg-beige-200 text-warmgray-dark">キャンセル</button>
+                <button id="delete-confirm-btn" class="flex-1 py-2 rounded-full text-xs font-medium bg-terracotta hover:bg-terracotta-hover text-white">削除する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 bg-warmgray-dark text-white px-4 py-2.5 rounded-full text-xs font-medium shadow-lg toast-enter whitespace-nowrap">
+        <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-text">保存しました</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'our_spots_and_life_v4';
+        const GAS_CONFIG_KEY = 'our_spots_gas_config_v1';
+
+        const DEFAULT_SETTINGS = {
+            nameMe: '私',
+            namePartner: '彼氏',
+            appTitle: 'Our Spots & Life'
+        };
+
+        const DEFAULT_DATA = {
+            settings: { ...DEFAULT_SETTINGS },
+            places: [
+                {
+                    id: 'p-1',
+                    title: '小樽・ルタオ本店',
+                    area: '北海道・小樽',
+                    category: 'cafe',
+                    url: 'https://www.letao.jp/',
+                    memo: 'お土産の紅茶もまた買いに行きたい。',
+                    status: 'visited',
+                    visitedDate: '2026-08-14',
+                    visitedMemo: '2階カフェのドゥーブルフロマージュが最高だった！展望台からの景色も◎'
+                },
+                {
+                    id: 'p-2',
+                    title: '京都・嵐山散策',
+                    area: '京都府・右京区',
+                    category: 'travel',
+                    url: '',
+                    memo: '朝早めに行って渡月橋と竹林の小径をゆっくり歩きたい。',
+                    status: 'want',
+                    visitedDate: '',
+                    visitedMemo: ''
+                },
+                {
+                    id: 'p-3',
+                    title: '隠れ家ビストロ「Bistro Olive」',
+                    area: '札幌・円山',
+                    category: 'food',
+                    url: '',
+                    memo: '次の記念日ディナーの候補。季節のパスタが評判らしい。',
+                    status: 'want',
+                    visitedDate: '',
+                    visitedMemo: ''
+                },
+                {
+                    id: 'p-4',
+                    title: '金沢・21世紀美術館',
+                    area: '石川県・金沢市',
+                    category: 'outing',
+                    url: 'https://www.kanazawa21.jp/',
+                    memo: 'スイミング・プールの予約を事前にチェックしておく。',
+                    status: 'want',
+                    visitedDate: '',
+                    visitedMemo: ''
+                }
+            ],
+            bucket: [
+                {
+                    id: 'b-1',
+                    title: '一緒に映画館でレイトショーを見る',
+                    category: 'outing',
+                    memo: '夜の静かな映画館の雰囲気を楽しみたい。ポップコーンはキャラメル＆塩！',
+                    done: false,
+                    doneDate: '',
+                    doneMemo: ''
+                },
+                {
+                    id: 'b-2',
+                    title: 'お揃いのマグカップを作る',
+                    category: 'challenge',
+                    memo: '陶芸体験でろくろを回して作ってみたい。',
+                    done: true,
+                    doneDate: '2026-10-18',
+                    doneMemo: '焼き上がりが想像以上に可愛かった！朝のコーヒー用に愛用中。'
+                },
+                {
+                    id: 'b-3',
+                    title: '夏に線香花火をする',
+                    category: 'event',
+                    memo: 'ちょっと良い国産の線香花火を買って勝負する。',
+                    done: false,
+                    doneDate: '',
+                    doneMemo: ''
+                }
+            ],
+            wishlist: [
+                {
+                    id: 'w-1',
+                    title: 'BALMUDA The Toaster（ベージュ）',
+                    owner: 'both',
+                    price: '¥29,700',
+                    url: 'https://www.balmuda.com/jp/toaster/',
+                    memo: '引っ越しや記念日に買いたい。朝のトーストが楽しみになりそう。',
+                    bought: false
+                },
+                {
+                    id: 'w-2',
+                    title: 'イソップ（Aesop）レスレクション ハンドバーム',
+                    owner: 'me',
+                    price: '¥4,070',
+                    url: 'https://www.aesop.com/jp/',
+                    memo: '柑橘系の香りが好き。デスクワーク用に置いておきたい。',
+                    bought: false
+                },
+                {
+                    id: 'w-3',
+                    title: 'レザーのカードケース（ダークブラウン）',
+                    owner: 'partner',
+                    price: '¥12,000',
+                    url: '',
+                    memo: '仕事で使えるシンプルなデザイン。誕生日候補にメモ。',
+                    bought: true
+                }
+            ],
+            recs: [
+                {
+                    id: 'r-1',
+                    title: '怪獣の花唄',
+                    creator: 'Vaundy',
+                    recommender: 'partner',
+                    genre: 'music',
+                    url: 'https://open.spotify.com/',
+                    memo: 'ドライブで一緒に歌いたい定番曲！テンション上がる。',
+                    checked: true,
+                    reviewMemo: '最高だった！車で流れると毎回一緒に歌っちゃう。'
+                },
+                {
+                    id: 'r-2',
+                    title: 'First Love 初恋',
+                    creator: '寒竹ゆり（Netflix）',
+                    recommender: 'me',
+                    genre: 'work',
+                    url: 'https://www.netflix.com/',
+                    memo: '北海道が舞台で映像がすごく綺麗。宇多田ヒカルの曲も沁みる。',
+                    checked: false,
+                    reviewMemo: ''
+                },
+                {
+                    id: 'r-3',
+                    title: '水平線',
+                    creator: 'back number',
+                    recommender: 'me',
+                    genre: 'music',
+                    url: 'https://www.youtube.com/',
+                    memo: '夜にゆっくり聴きたい一曲。歌詞が優しくて大好き。',
+                    checked: false,
+                    reviewMemo: ''
+                }
+            ]
+        };
+
+        const PLACE_CATS = {
+            cafe: { label: 'カフェ', icon: 'coffee', cls: 'bg-amber-50 text-amber-800 border-amber-200/70' },
+            food: { label: 'ご飯', icon: 'utensils', cls: 'bg-rose-50 text-rose-800 border-rose-200/70' },
+            outing: { label: 'お出かけ', icon: 'trees', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200/70' },
+            travel: { label: '旅行', icon: 'plane', cls: 'bg-sky-50 text-sky-800 border-sky-200/70' },
+            other: { label: 'その他', icon: 'sparkles', cls: 'bg-stone-100 text-stone-700 border-stone-200/70' }
+        };
+
+        const BUCKET_CATS = {
+            outing: { label: 'お出かけ', icon: 'trees', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200/70' },
+            home: { label: 'おうち', icon: 'home', cls: 'bg-amber-50 text-amber-800 border-amber-200/70' },
+            event: { label: 'イベント', icon: 'party-popper', cls: 'bg-violet-50 text-violet-800 border-violet-200/70' },
+            challenge: { label: '挑戦', icon: 'flame', cls: 'bg-orange-50 text-orange-800 border-orange-200/70' },
+            other: { label: 'その他', icon: 'sparkles', cls: 'bg-stone-100 text-stone-700 border-stone-200/70' }
+        };
+
+        // App State
+        let state = structuredClone(DEFAULT_DATA);
+        let gasConfig = { url: '', token: '' };
+        let syncTimer = null;
+
+        let activeSection = 'places';
+        let placeFilter = 'all';
+        let bucketFilter = 'all';
+        let wishOwnerFilter = 'all';
+        let wishStatusFilter = 'all';
+        let recAuthorFilter = 'all';
+        let recGenreFilter = 'all';
+
+        // ================= INITIALIZATION =================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLocalState();
+            loadGasConfig();
+            switchSection('places');
+            renderAll();
+            updateSyncBadge(isGasConfigured() ? 'syncing' : 'local');
+            if (isGasConfigured()) {
+                syncFromGas(false);
+            }
+        });
+
+        function loadLocalState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    applyIncomingData(parsed);
+                } catch {
+                    state = structuredClone(DEFAULT_DATA);
+                }
+            } else {
+                state = structuredClone(DEFAULT_DATA);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            }
+        }
+
+        function applyIncomingData(parsed) {
+            if (!parsed || typeof parsed !== 'object') return;
+            state.settings = {
+                nameMe: parsed.settings?.nameMe || DEFAULT_SETTINGS.nameMe,
+                namePartner: parsed.settings?.namePartner || DEFAULT_SETTINGS.namePartner,
+                appTitle: parsed.settings?.appTitle || DEFAULT_SETTINGS.appTitle
+            };
+            state.places = Array.isArray(parsed.places) ? parsed.places : [];
+            state.bucket = Array.isArray(parsed.bucket) ? parsed.bucket : [];
+            state.wishlist = Array.isArray(parsed.wishlist) ? parsed.wishlist : [];
+            state.recs = Array.isArray(parsed.recs) ? parsed.recs : [];
+        }
+
+        function persistAndSync() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch {
+                showToast('ブラウザの保存容量が不足しています');
+            }
+            if (isGasConfigured()) {
+                scheduleGasSync();
+            } else {
+                updateSyncBadge('local');
+            }
+        }
+
+        // ================= GAS CONFIG & SYNC =================
+        function loadGasConfig() {
+            try {
+                const raw = localStorage.getItem(GAS_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    gasConfig.url = (parsed.url || '').trim();
+                    gasConfig.token = (parsed.token || '').trim();
+                }
+            } catch {
+                gasConfig = { url: '', token: '' };
+            }
+        }
+
+        function isGasConfigured() {
+            return Boolean(gasConfig.url && gasConfig.token);
+        }
+
+        function updateSyncBadge(mode, detail = '') {
+            const badge = document.getElementById('sync-badge');
+            const dot = document.getElementById('sync-dot');
+            const text = document.getElementById('sync-text');
+            const settingsStatus = document.getElementById('settings-sync-status');
+
+            if (mode === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors shrink-0 bg-amber-50 text-amber-800 border-amber-200';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+                text.textContent = '同期中...';
+                if (settingsStatus) settingsStatus.textContent = '同期中...';
+            } else if (mode === 'synced') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors shrink-0 bg-olive-light text-olive border-olive/25';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-olive';
+                text.textContent = '同期済み';
+                if (settingsStatus) settingsStatus.textContent = detail ? `同期済み (${detail})` : '同期済み';
+            } else if (mode === 'error') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors shrink-0 bg-terracotta-light text-terracotta border-terracotta/30';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-terracotta';
+                text.textContent = '同期エラー';
+                if (settingsStatus) settingsStatus.textContent = detail || '同期エラー';
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors shrink-0 bg-beige-100 text-warmgray border-beige-200 hover:bg-beige-200';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-warmgray-light';
+                text.textContent = 'ローカル保存';
+                if (settingsStatus) settingsStatus.textContent = isGasConfigured() ? '設定済み' : '未設定';
+            }
+        }
+
+        function scheduleGasSync() {
+            updateSyncBadge('syncing');
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => {
+                syncToGas(false);
+            }, 600);
+        }
+
+        async function syncFromGas(manual = false) {
+            if (!isGasConfigured()) {
+                if (manual) showToast('GASのURLと合言葉を設定してください');
+                return;
+            }
+            updateSyncBadge('syncing');
+            try {
+                const sep = gasConfig.url.includes('?') ? '&' : '?';
+                const fetchUrl = `${gasConfig.url}${sep}token=${encodeURIComponent(gasConfig.token)}`;
+                const res = await fetch(fetchUrl, { method: 'GET' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (data && data.error) throw new Error(data.error);
+
+                // If sheet has meaningful data (not just empty {}), apply it
+                if (data && (Array.isArray(data.places) || Array.isArray(data.bucket) || Array.isArray(data.wishlist) || Array.isArray(data.recs) || data.settings)) {
+                    applyIncomingData(data);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    renderAll();
+                    updateSyncBadge('synced', new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }));
+                    if (manual) showToast('スプレッドシートから読み込みました');
+                } else {
+                    // Empty sheet: keep local data and inform user
+                    updateSyncBadge('synced', 'シート空');
+                    if (manual) showToast('シートが空でした。保存を押すと反映できます');
+                }
+            } catch (err) {
+                updateSyncBadge('error', err.message || '読み込み失敗');
+                if (manual) showToast('読み込みに失敗しました。URLと合言葉を確認してください');
+            }
+        }
+
+        async function syncToGas(manual = false) {
+            if (!isGasConfigured()) {
+                if (manual) showToast('GASのURLと合言葉を設定してください');
+                return;
+            }
+            updateSyncBadge('syncing');
+            try {
+                const res = await fetch(gasConfig.url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        token: gasConfig.token,
+                        data: state
+                    })
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const json = await res.json().catch(() => ({}));
+                if (json && json.error) throw new Error(json.error);
+
+                updateSyncBadge('synced', new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }));
+                if (manual) showToast('スプレッドシートに保存しました！');
+            } catch (err) {
+                updateSyncBadge('error', err.message || '保存失敗');
+                if (manual) showToast('保存に失敗しました。URLと合言葉を確認してください');
+            }
+        }
+
+        function saveGasConfig() {
+            const url = document.getElementById('setting-gas-url').value.trim();
+            const token = document.getElementById('setting-gas-token').value.trim();
+            if (!url || !token) {
+                showToast('URLと合言葉の両方を入力してください');
+                return;
+            }
+            gasConfig = { url, token };
+            localStorage.setItem(GAS_CONFIG_KEY, JSON.stringify(gasConfig));
+            showToast('GAS連携設定を保存しました。同期中...');
+            syncFromGas(true);
+        }
+
+        function clearGasConfig() {
+            gasConfig = { url: '', token: '' };
+            localStorage.removeItem(GAS_CONFIG_KEY);
+            document.getElementById('setting-gas-url').value = '';
+            document.getElementById('setting-gas-token').value = '';
+            updateSyncBadge('local');
+            showToast('GAS連携を解除しました');
+        }
+
+        function toggleTokenVisibility() {
+            const input = document.getElementById('setting-gas-token');
+            const icon = document.getElementById('token-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        // ================= DYNAMIC NAMES =================
+        function getNameMe() {
+            return (state.settings && state.settings.nameMe) ? state.settings.nameMe : '私';
+        }
+        function getNamePartner() {
+            return (state.settings && state.settings.namePartner) ? state.settings.namePartner : '彼氏';
+        }
+        function getWishOwnerMeta(owner) {
+            if (owner === 'partner') return { label: `${getNamePartner()}のほしいもの`, cls: 'bg-slate-100 text-slate-700 border-slate-200/80' };
+            if (owner === 'both') return { label: '2人でほしいもの', cls: 'bg-olive-light text-olive border-olive/25' };
+            return { label: `${getNameMe()}のほしいもの`, cls: 'bg-rose-50 text-rose-700 border-rose-200/70' };
+        }
+        function getRecAuthorMeta(recommender) {
+            if (recommender === 'partner') return { label: `${getNamePartner()}からのおすすめ`, cls: 'bg-slate-100 text-slate-700 border-slate-200/80' };
+            return { label: `${getNameMe()}からのおすすめ`, cls: 'bg-rose-50 text-rose-700 border-rose-200/70' };
+        }
+
+        function syncDynamicLabels() {
+            const me = getNameMe();
+            const partner = getNamePartner();
+            const title = (state.settings && state.settings.appTitle) ? state.settings.appTitle : 'Our Spots & Life';
+
+            document.getElementById('app-title').textContent = title;
+            document.getElementById('footer-title').textContent = title;
+            document.getElementById('app-subtitle').textContent = `${me} & ${partner} の共有リスト`;
+            document.title = `${title} — ${me} & ${partner} の共有リスト`;
+
+            document.getElementById('wfilter-me').textContent = `${me}のほしいもの`;
+            document.getElementById('wfilter-partner').textContent = `${partner}のほしいもの`;
+            document.getElementById('rfilter-me').textContent = `${me}からのおすすめ`;
+            document.getElementById('rfilter-partner').textContent = `${partner}からのおすすめ`;
+
+            const wishSel = document.getElementById('wish-owner');
+            if (wishSel && wishSel.options.length >= 3) {
+                wishSel.options[0].textContent = `${me}のほしいもの`;
+                wishSel.options[1].textContent = `${partner}のほしいもの`;
+                wishSel.options[2].textContent = '2人でほしいもの';
+            }
+            const recSel = document.getElementById('rec-recommender');
+            if (recSel && recSel.options.length >= 2) {
+                recSel.options[0].textContent = `${me}からのおすすめ`;
+                recSel.options[1].textContent = `${partner}からのおすすめ`;
+            }
+        }
+
+        function renderAll() {
+            syncDynamicLabels();
+            renderPlaces();
+            renderBucket();
+            renderWishlist();
+            renderRecs();
+            lucide.createIcons();
+        }
+
+        // ================= NAVIGATION & MODALS =================
+        function switchSection(section) {
+            activeSection = section;
+            document.querySelectorAll('.section-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${section}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = btn.dataset.nav === section
+                    ? 'nav-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 bg-white text-warmgray-dark shadow-sm'
+                    : 'nav-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 text-warmgray hover:text-warmgray-dark';
+            });
+            document.querySelectorAll('.mnav-btn').forEach(btn => {
+                btn.className = btn.dataset.mnav === section
+                    ? 'mnav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors text-[10px] font-medium gap-0.5 text-terracotta bg-terracotta-light/70'
+                    : 'mnav-btn flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors text-[10px] font-medium gap-0.5 text-warmgray';
+            });
+            lucide.createIcons();
+        }
+
+        function openAddModal() {
+            if (activeSection === 'places') openPlaceModal();
+            else if (activeSection === 'bucket') openBucketModal();
+            else if (activeSection === 'wishlist') openWishModal();
+            else openRecModal();
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // ================= 1. PLACES =================
+        function setPlaceFilter(f) {
+            placeFilter = f;
+            renderPlaces();
+        }
+
+        function renderPlaces() {
+            document.getElementById('stat-places-want').textContent = state.places.filter(p => p.status === 'want').length;
+            document.getElementById('stat-places-visited').textContent = state.places.filter(p => p.status === 'visited').length;
+            document.getElementById('stat-places-total').textContent = state.places.length;
+
+            document.querySelectorAll('.pfilter-btn').forEach(btn => {
+                btn.className = btn.dataset.pfilter === placeFilter
+                    ? 'pfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-warmgray-dark text-white'
+                    : 'pfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white border border-beige-200 text-warmgray hover:text-warmgray-dark';
+            });
+
+            const catFilter = document.getElementById('place-category-filter').value;
+            const list = state.places.filter(p => {
+                if (placeFilter !== 'all' && p.status !== placeFilter) return false;
+                if (catFilter !== 'all' && p.category !== catFilter) return false;
+                return true;
+            });
+
+            const container = document.getElementById('places-container');
+            const empty = document.getElementById('places-empty');
+            if (list.length === 0) {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                empty.classList.remove('hidden');
+                empty.classList.add('flex');
+                return;
+            }
+            container.classList.remove('hidden');
+            empty.classList.add('hidden');
+            empty.classList.remove('flex');
+
+            container.innerHTML = list.map(p => {
+                const cat = PLACE_CATS[p.category] || PLACE_CATS.other;
+                const isVisited = p.status === 'visited';
+                return `
+                <article class="bg-white rounded-2xl border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col overflow-hidden hover:border-beige-300 transition-colors">
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl border ${cat.cls} flex items-center justify-center shrink-0">
+                                    <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${cat.cls}">${cat.label}</span>
+                                    ${isVisited
+                                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-olive-light text-olive border border-olive/20"><i data-lucide="check-circle-2" class="w-3 h-3"></i> 行った</span>`
+                                        : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-terracotta-light text-terracotta border border-terracotta/20"><i data-lucide="heart" class="w-3 h-3"></i> 行きたい</span>`
+                                    }
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-0.5 shrink-0">
+                                <button onclick="openPlaceModal('${p.id}')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="askDelete('places', '${p.id}', '${esc(p.title)}')" class="p-1.5 text-warmgray-light hover:text-terracotta hover:bg-terracotta-light rounded-full"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+
+                        <h3 class="text-base font-bold text-warmgray-dark mb-1.5 leading-snug">${esc(p.title)}</h3>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-warmgray mb-3">
+                            ${p.area ? `<span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-beige-300"></i>${esc(p.area)}</span>` : ''}
+                            ${isVisited && p.visitedDate ? `<span class="inline-flex items-center gap-1 text-olive font-medium"><i data-lucide="calendar" class="w-3 h-3"></i>${esc(p.visitedDate)}</span>` : ''}
+                        </div>
+
+                        ${isVisited && p.visitedMemo ? `<div class="text-xs text-olive bg-olive-light/60 border border-olive/15 rounded-xl p-2.5 mb-2.5 leading-relaxed"><span class="font-semibold">感想：</span>${esc(p.visitedMemo)}</div>` : ''}
+                        ${p.memo ? `<p class="text-xs text-warmgray bg-beige-50 border border-beige-200/70 rounded-xl p-2.5 mt-auto leading-relaxed">${esc(p.memo)}</p>` : '<div class="mt-auto"></div>'}
+                    </div>
+                    <div class="px-4 sm:px-5 py-2.5 bg-beige-50/70 border-t border-beige-200/70 flex items-center justify-between gap-2">
+                        ${isVisited
+                            ? `<button onclick="revertPlaceToWant('${p.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-beige-200 text-warmgray hover:text-terracotta flex items-center gap-1.5"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 行きたいに戻す</button>`
+                            : `<button onclick="openQuickVisited('${p.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-olive hover:bg-olive-hover text-white shadow-sm flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i> 行った！</button>`
+                        }
+                        ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-terracotta hover:underline">参考リンク <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function togglePlaceVisitedFields() {
+            const st = document.querySelector('input[name="place-status"]:checked').value;
+            document.getElementById('place-visited-fields').classList.toggle('hidden', st !== 'visited');
+        }
+
+        function openPlaceModal(id = null) {
+            document.getElementById('form-place').reset();
+            if (id) {
+                const p = state.places.find(x => x.id === id);
+                if (!p) return;
+                document.getElementById('modal-place-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-terracotta"></i> 場所を編集';
+                document.getElementById('place-id').value = p.id;
+                document.getElementById('place-title').value = p.title;
+                document.getElementById('place-area').value = p.area || '';
+                document.getElementById('place-category').value = p.category || 'cafe';
+                document.getElementById('place-url').value = p.url || '';
+                document.querySelector(`input[name="place-status"][value="${p.status}"]`).checked = true;
+                document.getElementById('place-visited-date').value = p.visitedDate || '';
+                document.getElementById('place-visited-memo').value = p.visitedMemo || '';
+                document.getElementById('place-memo').value = p.memo || '';
+            } else {
+                document.getElementById('modal-place-title').innerHTML = '<i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i> 場所を追加';
+                document.getElementById('place-id').value = '';
+                document.querySelector('input[name="place-status"][value="want"]').checked = true;
+            }
+            togglePlaceVisitedFields();
+            openModal('modal-place');
+        }
+
+        function savePlace(e) {
+            e.preventDefault();
+            const id = document.getElementById('place-id').value;
+            const status = document.querySelector('input[name="place-status"]:checked').value;
+            const item = {
+                id: id || 'p-' + Date.now(),
+                title: document.getElementById('place-title').value.trim(),
+                area: document.getElementById('place-area').value.trim(),
+                category: document.getElementById('place-category').value,
+                url: document.getElementById('place-url').value.trim(),
+                memo: document.getElementById('place-memo').value.trim(),
+                status,
+                visitedDate: status === 'visited' ? document.getElementById('place-visited-date').value : '',
+                visitedMemo: status === 'visited' ? document.getElementById('place-visited-memo').value.trim() : ''
+            };
+            if (id) {
+                const idx = state.places.findIndex(x => x.id === id);
+                if (idx !== -1) state.places[idx] = item;
+                showToast('場所を更新しました');
+            } else {
+                state.places.unshift(item);
+                showToast('新しい場所を追加しました！');
+            }
+            persistAndSync();
+            renderPlaces();
+            closeModal('modal-place');
+        }
+
+        function openQuickVisited(id) {
+            const p = state.places.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('qv-place-id').value = id;
+            document.getElementById('qv-place-name').textContent = p.title;
+            document.getElementById('qv-date').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('qv-memo').value = '';
+            openModal('modal-quick-visited');
+        }
+
+        function confirmQuickVisited() {
+            const id = document.getElementById('qv-place-id').value;
+            const p = state.places.find(x => x.id === id);
+            if (!p) return;
+            p.status = 'visited';
+            p.visitedDate = document.getElementById('qv-date').value;
+            p.visitedMemo = document.getElementById('qv-memo').value.trim();
+            persistAndSync();
+            renderPlaces();
+            closeModal('modal-quick-visited');
+            showToast('「行った！」に記録しました');
+        }
+
+        function revertPlaceToWant(id) {
+            const p = state.places.find(x => x.id === id);
+            if (!p) return;
+            p.status = 'want';
+            persistAndSync();
+            renderPlaces();
+            showToast('「行きたい」に戻しました');
+        }
+
+        // ================= 2. BUCKET =================
+        function setBucketFilter(f) {
+            bucketFilter = f;
+            renderBucket();
+        }
+
+        function renderBucket() {
+            const total = state.bucket.length;
+            const doneCount = state.bucket.filter(b => b.done).length;
+            const todoCount = total - doneCount;
+            const rate = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            document.getElementById('stat-bucket-total').textContent = total;
+            document.getElementById('stat-bucket-done').textContent = doneCount;
+            document.getElementById('stat-bucket-todo').textContent = todoCount;
+            document.getElementById('stat-bucket-rate').textContent = rate;
+            document.getElementById('bucket-progress-bar').style.width = `${rate}%`;
+
+            document.querySelectorAll('.bfilter-btn').forEach(btn => {
+                btn.className = btn.dataset.bfilter === bucketFilter
+                    ? 'bfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-warmgray-dark text-white'
+                    : 'bfilter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white border border-beige-200 text-warmgray hover:text-warmgray-dark';
+            });
+
+            const list = state.bucket.filter(b => {
+                if (bucketFilter === 'todo') return !b.done;
+                if (bucketFilter === 'done') return b.done;
+                return true;
+            });
+
+            const container = document.getElementById('bucket-container');
+            const empty = document.getElementById('bucket-empty');
+            if (list.length === 0) {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                empty.classList.remove('hidden');
+                empty.classList.add('flex');
+                return;
+            }
+            container.classList.remove('hidden');
+            empty.classList.add('hidden');
+            empty.classList.remove('flex');
+
+            container.innerHTML = list.map(b => {
+                const cat = BUCKET_CATS[b.category] || BUCKET_CATS.other;
+                return `
+                <article class="bg-white rounded-2xl border ${b.done ? 'border-olive/25 bg-olive-light/20' : 'border-beige-200'} shadow-[0_2px_10px_rgba(0,0,0,0.02)] p-4 sm:p-5 flex items-start gap-3.5">
+                    <button onclick="handleBucketToggle('${b.id}')" class="mt-0.5 w-6 h-6 rounded-full border-2 shrink-0 flex items-center justify-center transition-all ${
+                        b.done ? 'bg-olive border-olive text-white' : 'border-beige-300 hover:border-terracotta bg-white'
+                    }" title="${b.done ? '未達成に戻す' : '達成を記録'}">
+                        ${b.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${cat.cls}">
+                                    <i data-lucide="${cat.icon}" class="w-3 h-3"></i> ${cat.label}
+                                </span>
+                                ${b.done && b.doneDate ? `<span class="text-[11px] text-olive font-medium inline-flex items-center gap-1"><i data-lucide="calendar-check" class="w-3 h-3"></i>達成: ${esc(b.doneDate)}</span>` : ''}
+                            </div>
+                            <div class="flex items-center gap-0.5 shrink-0">
+                                <button onclick="openBucketModal('${b.id}')" class="p-1 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="askDelete('bucket', '${b.id}', '${esc(b.title)}')" class="p-1 text-warmgray-light hover:text-terracotta hover:bg-terracotta-light rounded-full"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-bold ${b.done ? 'line-through text-warmgray-light' : 'text-warmgray-dark'} mb-1">${esc(b.title)}</h3>
+                        ${b.memo ? `<p class="text-xs text-warmgray leading-relaxed">${esc(b.memo)}</p>` : ''}
+                        ${b.done && b.doneMemo ? `<div class="mt-2 text-xs text-olive bg-olive-light/60 border border-olive/15 rounded-xl p-2 leading-relaxed"><span class="font-semibold">達成メモ：</span>${esc(b.doneMemo)}</div>` : ''}
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function handleBucketToggle(id) {
+            const b = state.bucket.find(x => x.id === id);
+            if (!b) return;
+            if (b.done) {
+                b.done = false;
+                persistAndSync();
+                renderBucket();
+                showToast('未達成に戻しました');
+            } else {
+                document.getElementById('bd-id').value = id;
+                document.getElementById('bd-title').textContent = b.title;
+                document.getElementById('bd-date').value = new Date().toISOString().slice(0, 10);
+                document.getElementById('bd-memo').value = b.doneMemo || '';
+                openModal('modal-bucket-done');
+            }
+        }
+
+        function confirmBucketDone() {
+            const id = document.getElementById('bd-id').value;
+            const b = state.bucket.find(x => x.id === id);
+            if (!b) return;
+            b.done = true;
+            b.doneDate = document.getElementById('bd-date').value;
+            b.doneMemo = document.getElementById('bd-memo').value.trim();
+            persistAndSync();
+            renderBucket();
+            closeModal('modal-bucket-done');
+            showToast('達成おめでとうございます！');
+        }
+
+        function openBucketModal(id = null) {
+            document.getElementById('form-bucket').reset();
+            if (id) {
+                const b = state.bucket.find(x => x.id === id);
+                if (!b) return;
+                document.getElementById('modal-bucket-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-terracotta"></i> やりたいことを編集';
+                document.getElementById('bucket-id').value = b.id;
+                document.getElementById('bucket-title').value = b.title;
+                document.getElementById('bucket-category').value = b.category || 'outing';
+                document.getElementById('bucket-memo').value = b.memo || '';
+            } else {
+                document.getElementById('modal-bucket-title').innerHTML = '<i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i> やりたいことを追加';
+                document.getElementById('bucket-id').value = '';
+            }
+            openModal('modal-bucket');
+        }
+
+        function saveBucket(e) {
+            e.preventDefault();
+            const id = document.getElementById('bucket-id').value;
+            const existing = id ? state.bucket.find(x => x.id === id) : null;
+            const item = {
+                id: id || 'b-' + Date.now(),
+                title: document.getElementById('bucket-title').value.trim(),
+                category: document.getElementById('bucket-category').value,
+                memo: document.getElementById('bucket-memo').value.trim(),
+                done: existing ? existing.done : false,
+                doneDate: existing ? existing.doneDate : '',
+                doneMemo: existing ? existing.doneMemo : ''
+            };
+            if (id) {
+                const idx = state.bucket.findIndex(x => x.id === id);
+                if (idx !== -1) state.bucket[idx] = item;
+                showToast('やりたいことを更新しました');
+            } else {
+                state.bucket.unshift(item);
+                showToast('やりたいことを追加しました！');
+            }
+            persistAndSync();
+            renderBucket();
+            closeModal('modal-bucket');
+        }
+
+        // ================= 3. WISHLIST =================
+        function setWishOwnerFilter(f) {
+            wishOwnerFilter = f;
+            renderWishlist();
+        }
+        function setWishStatusFilter(f) {
+            wishStatusFilter = f;
+            renderWishlist();
+        }
+
+        function renderWishlist() {
+            document.getElementById('stat-wish-unbought').textContent = state.wishlist.filter(w => !w.bought).length;
+            document.getElementById('stat-wish-bought').textContent = state.wishlist.filter(w => w.bought).length;
+            document.getElementById('stat-wish-pair').textContent = state.wishlist.filter(w => w.owner === 'both').length;
+
+            document.querySelectorAll('.wowner-btn').forEach(btn => {
+                btn.className = btn.dataset.wowner === wishOwnerFilter
+                    ? 'wowner-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-warmgray-dark text-white'
+                    : 'wowner-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white border border-beige-200 text-warmgray hover:text-warmgray-dark';
+            });
+            document.querySelectorAll('.wstatus-btn').forEach(btn => {
+                btn.className = btn.dataset.wstatus === wishStatusFilter
+                    ? 'wstatus-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-terracotta-light text-terracotta border border-terracotta/30'
+                    : 'wstatus-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white border border-beige-200 text-warmgray hover:text-warmgray-dark';
+            });
+
+            const list = state.wishlist.filter(w => {
+                if (wishOwnerFilter !== 'all' && w.owner !== wishOwnerFilter) return false;
+                if (wishStatusFilter === 'unbought' && w.bought) return false;
+                if (wishStatusFilter === 'bought' && !w.bought) return false;
+                return true;
+            });
+
+            const container = document.getElementById('wishlist-container');
+            const empty = document.getElementById('wishlist-empty');
+            if (list.length === 0) {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                empty.classList.remove('hidden');
+                empty.classList.add('flex');
+                return;
+            }
+            container.classList.remove('hidden');
+            empty.classList.add('hidden');
+            empty.classList.remove('flex');
+
+            container.innerHTML = list.map(w => {
+                const owner = getWishOwnerMeta(w.owner);
+                return `
+                <article class="bg-white rounded-2xl border ${w.bought ? 'border-olive/25 opacity-90' : 'border-beige-200'} shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col overflow-hidden hover:border-beige-300 transition-colors">
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl border ${owner.cls} flex items-center justify-center shrink-0">
+                                    <i data-lucide="${w.owner === 'both' ? 'users' : 'gift'}" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${owner.cls}">${esc(owner.label)}</span>
+                                    ${w.bought ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-olive-light text-olive border border-olive/20"><i data-lucide="shopping-bag" class="w-3 h-3"></i> 購入済み</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-0.5 shrink-0">
+                                <button onclick="openWishModal('${w.id}')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="askDelete('wishlist', '${w.id}', '${esc(w.title)}')" class="p-1.5 text-warmgray-light hover:text-terracotta hover:bg-terracotta-light rounded-full"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+
+                        <h3 class="text-base font-bold ${w.bought ? 'line-through text-warmgray-light' : 'text-warmgray-dark'} mb-1">${esc(w.title)}</h3>
+                        ${w.price ? `<p class="text-xs font-semibold text-terracotta mb-2.5">価格目安：${esc(w.price)}</p>` : ''}
+                        ${w.memo ? `<p class="text-xs text-warmgray bg-beige-50 border border-beige-200/70 rounded-xl p-2.5 mt-auto leading-relaxed">${esc(w.memo)}</p>` : '<div class="mt-auto"></div>'}
+                    </div>
+                    <div class="px-4 sm:px-5 py-2.5 bg-beige-50/70 border-t border-beige-200/70 flex items-center justify-between gap-2">
+                        <button onclick="toggleWishBought('${w.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
+                            w.bought ? 'bg-white border border-beige-200 text-warmgray hover:text-terracotta' : 'bg-olive hover:bg-olive-hover text-white shadow-sm'
+                        }">
+                            <i data-lucide="${w.bought ? 'rotate-ccw' : 'check'}" class="w-3.5 h-3.5"></i>
+                            ${w.bought ? '未購入に戻す' : '購入済みにする'}
+                        </button>
+                        ${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-terracotta hover:underline">参考リンク <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleWishBought(id) {
+            const w = state.wishlist.find(x => x.id === id);
+            if (!w) return;
+            w.bought = !w.bought;
+            persistAndSync();
+            renderWishlist();
+            showToast(w.bought ? '購入済みにしました！' : '未購入に戻しました');
+        }
+
+        function openWishModal(id = null) {
+            document.getElementById('form-wish').reset();
+            if (id) {
+                const w = state.wishlist.find(x => x.id === id);
+                if (!w) return;
+                document.getElementById('modal-wish-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-terracotta"></i> ほしいものを編集';
+                document.getElementById('wish-id').value = w.id;
+                document.getElementById('wish-title').value = w.title;
+                document.getElementById('wish-owner').value = w.owner || 'me';
+                document.getElementById('wish-price').value = w.price || '';
+                document.getElementById('wish-url').value = w.url || '';
+                document.getElementById('wish-memo').value = w.memo || '';
+            } else {
+                document.getElementById('modal-wish-title').innerHTML = '<i data-lucide="gift" class="w-4 h-4 text-terracotta"></i> ほしいものを追加';
+                document.getElementById('wish-id').value = '';
+            }
+            openModal('modal-wish');
+        }
+
+        function saveWish(e) {
+            e.preventDefault();
+            const id = document.getElementById('wish-id').value;
+            const existing = id ? state.wishlist.find(x => x.id === id) : null;
+            const item = {
+                id: id || 'w-' + Date.now(),
+                title: document.getElementById('wish-title').value.trim(),
+                owner: document.getElementById('wish-owner').value,
+                price: document.getElementById('wish-price').value.trim(),
+                url: document.getElementById('wish-url').value.trim(),
+                memo: document.getElementById('wish-memo').value.trim(),
+                bought: existing ? existing.bought : false
+            };
+            if (id) {
+                const idx = state.wishlist.findIndex(x => x.id === id);
+                if (idx !== -1) state.wishlist[idx] = item;
+                showToast('アイテムを更新しました');
+            } else {
+                state.wishlist.unshift(item);
+                showToast('ウィッシュリストに追加しました！');
+            }
+            persistAndSync();
+            renderWishlist();
+            closeModal('modal-wish');
+        }
+
+        // ================= 4. RECS (おすすめ) =================
+        function setRecAuthorFilter(f) {
+            recAuthorFilter = f;
+            renderRecs();
+        }
+        function setRecGenreFilter(f) {
+            recGenreFilter = f;
+            renderRecs();
+        }
+
+        function renderRecs() {
+            document.getElementById('stat-recs-unchecked').textContent = state.recs.filter(r => !r.checked).length;
+            document.getElementById('stat-recs-checked').textContent = state.recs.filter(r => r.checked).length;
+            document.getElementById('stat-recs-total').textContent = state.recs.length;
+
+            document.querySelectorAll('.rauthor-btn').forEach(btn => {
+                btn.className = btn.dataset.rauthor === recAuthorFilter
+                    ? 'rauthor-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-warmgray-dark text-white'
+                    : 'rauthor-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white border border-beige-200 text-warmgray hover:text-warmgray-dark';
+            });
+            document.querySelectorAll('.rgenre-btn').forEach(btn => {
+                btn.className = btn.dataset.rgenre === recGenreFilter
+                    ? 'rgenre-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1 bg-terracotta-light text-terracotta border border-terracotta/30'
+                    : 'rgenre-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1 bg-white border border-beige-200 text-warmgray hover:text-warmgray-dark';
+            });
+
+            const list = state.recs.filter(r => {
+                if (recAuthorFilter !== 'all' && r.recommender !== recAuthorFilter) return false;
+                if (recGenreFilter !== 'all' && r.genre !== recGenreFilter) return false;
+                return true;
+            });
+
+            const container = document.getElementById('recs-container');
+            const empty = document.getElementById('recs-empty');
+            if (list.length === 0) {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                empty.classList.remove('hidden');
+                empty.classList.add('flex');
+                return;
+            }
+            container.classList.remove('hidden');
+            empty.classList.add('hidden');
+            empty.classList.remove('flex');
+
+            container.innerHTML = list.map(r => {
+                const author = getRecAuthorMeta(r.recommender);
+                const isMusic = r.genre === 'music';
+                const iconBox = isMusic
+                    ? 'bg-gradient-to-br from-terracotta/15 via-beige-100 to-amber-100/70 text-terracotta border-terracotta/20'
+                    : 'bg-gradient-to-br from-olive/15 via-beige-100 to-slate-200/70 text-olive border-olive/20';
+
+                return `
+                <article class="bg-white rounded-2xl border border-beige-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col overflow-hidden hover:border-beige-300 transition-colors">
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${author.cls}">${esc(author.label)}</span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${isMusic ? 'bg-amber-50 text-amber-800 border-amber-200/70' : 'bg-indigo-50 text-indigo-800 border-indigo-200/70'}">
+                                    <i data-lucide="${isMusic ? 'music' : 'film'}" class="w-3 h-3"></i> ${isMusic ? '音楽' : '作品'}
+                                </span>
+                                ${r.checked
+                                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-olive-light text-olive border border-olive/20"><i data-lucide="check" class="w-3 h-3"></i> 聴いた・見た</span>`
+                                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-beige-100 text-warmgray">未チェック</span>`
+                                }
+                            </div>
+                            <div class="flex items-center gap-0.5 shrink-0">
+                                <button onclick="openRecModal('${r.id}')" class="p-1.5 text-warmgray-light hover:text-warmgray-dark hover:bg-beige-100 rounded-full"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="askDelete('recs', '${r.id}', '${esc(r.title)}')" class="p-1.5 text-warmgray-light hover:text-terracotta hover:bg-terracotta-light rounded-full"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3.5 items-start">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl border ${iconBox} flex flex-col items-center justify-center">
+                                <i data-lucide="${isMusic ? 'disc-3' : 'clapperboard'}" class="w-7 h-7 sm:w-8 sm:h-8 mb-0.5 opacity-90"></i>
+                                <span class="text-[9px] font-semibold tracking-wider opacity-75">${isMusic ? 'MUSIC' : 'WORK'}</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-base font-bold text-warmgray-dark leading-snug mb-0.5">${esc(r.title)}</h3>
+                                ${r.creator ? `<p class="text-xs text-warmgray mb-2">${esc(r.creator)}</p>` : ''}
+                                ${r.memo ? `<p class="text-xs text-warmgray-dark/90 bg-beige-50 border border-beige-200/70 rounded-xl p-2.5 leading-relaxed">${esc(r.memo)}</p>` : ''}
+                            </div>
+                        </div>
+
+                        ${r.checked && r.reviewMemo ? `
+                            <div class="text-xs text-olive bg-olive-light/60 border border-olive/15 rounded-xl p-2.5 leading-relaxed mt-auto">
+                                <span class="font-semibold">感想：</span>${esc(r.reviewMemo)}
+                            </div>` : '<div class="mt-auto"></div>'}
+                    </div>
+                    <div class="px-4 sm:px-5 py-2.5 bg-beige-50/70 border-t border-beige-200/70 flex items-center justify-between gap-2">
+                        ${r.checked
+                            ? `<button onclick="revertRecCheck('${r.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-beige-200 text-warmgray hover:text-terracotta flex items-center gap-1.5"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 未チェックに戻す</button>`
+                            : `<button onclick="openRecCheckModal('${r.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-olive hover:bg-olive-hover text-white shadow-sm flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i> 聴いた！・見た！</button>`
+                        }
+                        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-terracotta hover:underline">開く <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openRecModal(id = null) {
+            document.getElementById('form-rec').reset();
+            if (id) {
+                const r = state.recs.find(x => x.id === id);
+                if (!r) return;
+                document.getElementById('modal-rec-title').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-terracotta"></i> おすすめを編集';
+                document.getElementById('rec-id').value = r.id;
+                document.getElementById('rec-genre').value = r.genre || 'music';
+                document.getElementById('rec-recommender').value = r.recommender || 'me';
+                document.getElementById('rec-title').value = r.title;
+                document.getElementById('rec-creator').value = r.creator || '';
+                document.getElementById('rec-url').value = r.url || '';
+                document.getElementById('rec-memo').value = r.memo || '';
+            } else {
+                document.getElementById('modal-rec-title').innerHTML = '<i data-lucide="headphones" class="w-4 h-4 text-terracotta"></i> おすすめを追加';
+                document.getElementById('rec-id').value = '';
+            }
+            openModal('modal-rec');
+        }
+
+        function saveRec(e) {
+            e.preventDefault();
+            const id = document.getElementById('rec-id').value;
+            const existing = id ? state.recs.find(x => x.id === id) : null;
+            const item = {
+                id: id || 'r-' + Date.now(),
+                genre: document.getElementById('rec-genre').value,
+                recommender: document.getElementById('rec-recommender').value,
+                title: document.getElementById('rec-title').value.trim(),
+                creator: document.getElementById('rec-creator').value.trim(),
+                url: document.getElementById('rec-url').value.trim(),
+                memo: document.getElementById('rec-memo').value.trim(),
+                checked: existing ? existing.checked : false,
+                reviewMemo: existing ? existing.reviewMemo : ''
+            };
+            if (id) {
+                const idx = state.recs.findIndex(x => x.id === id);
+                if (idx !== -1) state.recs[idx] = item;
+                showToast('おすすめを更新しました');
+            } else {
+                state.recs.unshift(item);
+                showToast('おすすめを追加しました！');
+            }
+            persistAndSync();
+            renderRecs();
+            closeModal('modal-rec');
+        }
+
+        function openRecCheckModal(id) {
+            const r = state.recs.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById('rc-id').value = id;
+            document.getElementById('rc-title').textContent = r.title;
+            document.getElementById('rc-review').value = r.reviewMemo || '';
+            openModal('modal-rec-check');
+        }
+
+        function confirmRecCheck() {
+            const id = document.getElementById('rc-id').value;
+            const r = state.recs.find(x => x.id === id);
+            if (!r) return;
+            r.checked = true;
+            r.reviewMemo = document.getElementById('rc-review').value.trim();
+            persistAndSync();
+            renderRecs();
+            closeModal('modal-rec-check');
+            showToast('「聴いた！・見た！」に記録しました');
+        }
+
+        function revertRecCheck(id) {
+            const r = state.recs.find(x => x.id === id);
+            if (!r) return;
+            r.checked = false;
+            persistAndSync();
+            renderRecs();
+            showToast('未チェックに戻しました');
+        }
+
+        // ================= COMMON: SETTINGS, DELETE & JSON =================
+        function openSettingsModal() {
+            document.getElementById('setting-name-me').value = getNameMe();
+            document.getElementById('setting-name-partner').value = getNamePartner();
+            document.getElementById('setting-app-title').value = (state.settings && state.settings.appTitle) ? state.settings.appTitle : 'Our Spots & Life';
+            document.getElementById('setting-gas-url').value = gasConfig.url || '';
+            document.getElementById('setting-gas-token').value = gasConfig.token || '';
+            document.getElementById('settings-sync-status').textContent = isGasConfigured() ? '設定済み' : '未設定';
+            openModal('modal-settings');
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            const nameMe = document.getElementById('setting-name-me').value.trim() || DEFAULT_SETTINGS.nameMe;
+            const namePartner = document.getElementById('setting-name-partner').value.trim() || DEFAULT_SETTINGS.namePartner;
+            const appTitle = document.getElementById('setting-app-title').value.trim() || DEFAULT_SETTINGS.appTitle;
+            state.settings = { nameMe, namePartner, appTitle };
+            persistAndSync();
+            renderAll();
+            showToast('名前設定を保存しました！');
+        }
+
+        function askDelete(collection, id, label) {
+            document.getElementById('delete-target-label').textContent = label;
+            document.getElementById('delete-confirm-btn').onclick = () => {
+                state[collection] = state[collection].filter(x => x.id !== id);
+                persistAndSync();
+                renderAll();
+                closeModal('modal-delete');
+                showToast('削除しました');
+            };
+            openModal('modal-delete');
+        }
+
+        function openDataModal() {
+            document.getElementById('import-json-input').value = '';
+            openModal('modal-data');
+        }
+
+        function copyAllJson() {
+            const jsonStr = JSON.stringify(state, null, 2);
+            const ta = document.createElement('textarea');
+            ta.value = jsonStr;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('全データをコピーしました');
+            } catch {
+                showToast('コピーに失敗しました');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function downloadAllJson() {
+            const jsonStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `our-spots-and-life-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('JSONファイルを保存しました');
+        }
+
+        function handleJsonFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('import-json-input').value = ev.target.result;
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function mergeById(baseArr, incomingArr) {
+            const map = new Map();
+            baseArr.forEach(item => map.set(item.id, item));
+            incomingArr.forEach(item => map.set(item.id, item));
+            return Array.from(map.values());
+        }
+
+        function importAllJson() {
+            const raw = document.getElementById('import-json-input').value.trim();
+            if (!raw) return showToast('JSONを入力してください');
+            const mode = document.querySelector('input[name="import-mode"]:checked').value;
+            try {
+                const parsed = JSON.parse(raw);
+                if (typeof parsed !== 'object' || parsed === null) throw new Error();
+                const inPlaces = Array.isArray(parsed.places) ? parsed.places : [];
+                const inBucket = Array.isArray(parsed.bucket) ? parsed.bucket : [];
+                const inWish = Array.isArray(parsed.wishlist) ? parsed.wishlist : [];
+                const inRecs = Array.isArray(parsed.recs) ? parsed.recs : [];
+
+                if (parsed.settings && typeof parsed.settings === 'object') {
+                    state.settings = {
+                        nameMe: parsed.settings.nameMe || state.settings.nameMe || DEFAULT_SETTINGS.nameMe,
+                        namePartner: parsed.settings.namePartner || state.settings.namePartner || DEFAULT_SETTINGS.namePartner,
+                        appTitle: parsed.settings.appTitle || state.settings.appTitle || DEFAULT_SETTINGS.appTitle
+                    };
+                }
+
+                if (mode === 'overwrite') {
+                    state.places = inPlaces;
+                    state.bucket = inBucket;
+                    state.wishlist = inWish;
+                    state.recs = inRecs;
+                } else {
+                    state.places = mergeById(state.places, inPlaces);
+                    state.bucket = mergeById(state.bucket, inBucket);
+                    state.wishlist = mergeById(state.wishlist, inWish);
+                    state.recs = mergeById(state.recs, inRecs);
+                }
+                persistAndSync();
+                renderAll();
+                closeModal('modal-data');
+                showToast(mode === 'overwrite' ? 'データを上書きしました' : 'データをマージしました！');
+            } catch {
+                showToast('JSONの形式が正しくありません');
+            }
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }, 2600);
+        }
+
+        function esc(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
