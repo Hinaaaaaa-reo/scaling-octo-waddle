@@ -244,6 +244,7 @@
       color: #fff;
     }
 
+    .status-chip.active,
     .owner-chip.active {
       background: var(--olive);
       border-color: var(--olive);
@@ -261,6 +262,12 @@
       font-size: 13px;
     }
 
+    .sort-hint {
+      margin: 0 0 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -276,6 +283,17 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+    }
+
+    .card.dragging {
+      opacity: 0.55;
+      transform: scale(0.98);
+    }
+
+    .card.drag-over {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(124, 92, 67, 0.22);
     }
 
     .card-top {
@@ -283,6 +301,36 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .drag-handle {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 0 2px;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .drag-handle.disabled {
+      opacity: 0.25;
+      cursor: default;
+      touch-action: auto;
     }
 
     .card-title {
@@ -655,13 +703,21 @@
     <!-- Places -->
     <section id="section-places" class="tab-section">
       <div class="section-head">
-        <h2 class="section-title">場所</h2>
+        <h2 class="section-title">一緒に行きたい場所</h2>
         <button type="button" class="btn btn-primary" onclick="openItemModal('places')">+ 追加</button>
+      </div>
+      <div class="toolbar">
+        <div class="chip-row" id="places-status-chips">
+          <button type="button" class="chip status-chip active" data-status="all" onclick="setPlaceStatus('all')">すべて</button>
+          <button type="button" class="chip status-chip" data-status="want" onclick="setPlaceStatus('want')">行きたい</button>
+          <button type="button" class="chip status-chip" data-status="visited" onclick="setPlaceStatus('visited')">行った</button>
+        </div>
       </div>
       <div class="toolbar">
         <div class="chip-row" id="places-chips"></div>
         <input type="search" class="search-input" id="places-search" placeholder="場所を検索..." oninput="renderSection('places')" />
       </div>
+      <p class="sort-hint" id="places-sort-hint"></p>
       <div class="grid" id="places-list"></div>
     </section>
 
@@ -679,6 +735,7 @@
         </div>
         <input type="search" class="search-input" id="bucket-search" placeholder="やりたいことを検索..." oninput="renderSection('bucket')" />
       </div>
+      <p class="sort-hint" id="bucket-sort-hint"></p>
       <div class="grid" id="bucket-list"></div>
     </section>
 
@@ -699,6 +756,7 @@
         </div>
         <input type="search" class="search-input" id="wishlist-search" placeholder="ほしい物を検索..." oninput="renderSection('wishlist')" />
       </div>
+      <p class="sort-hint" id="wishlist-sort-hint"></p>
       <div class="grid" id="wishlist-list"></div>
     </section>
 
@@ -712,6 +770,7 @@
         <div class="chip-row" id="recs-chips"></div>
         <input type="search" class="search-input" id="recs-search" placeholder="おすすめを検索..." oninput="renderSection('recs')" />
       </div>
+      <p class="sort-hint" id="recs-sort-hint"></p>
       <div class="grid" id="recs-list"></div>
     </section>
 
@@ -857,7 +916,7 @@
         </div>
 
         <div class="field" id="f-date-wrap">
-          <label for="f-date">行った日</label>
+          <label for="f-date">行った日（未入力なら「行きたい」）</label>
           <input id="f-date" type="date" />
         </div>
 
@@ -929,10 +988,18 @@
     let activeTab = 'places';
     const filters = {
       places: 'all',
+      placesStatus: 'all',
       bucket: 'all',
       wishlist: 'all',
       wishlistOwner: 'all',
       recs: 'all'
+    };
+
+    const dragState = {
+      section: null,
+      fromId: null,
+      overId: null,
+      touchActive: false
     };
 
     function getNames() {
@@ -1030,6 +1097,11 @@
       renderSection(section);
     }
 
+    function setPlaceStatus(value) {
+      filters.placesStatus = value;
+      renderSection('places');
+    }
+
     function setWishlistOwner(value) {
       filters.wishlistOwner = value;
       renderSection('wishlist');
@@ -1052,6 +1124,21 @@
       return true;
     }
 
+    function isReorderEnabled(section) {
+      const query = (document.getElementById(`${section}-search`).value || '').trim();
+      if (query) return false;
+      if (section === 'places') {
+        return filters.places === 'all' && filters.placesStatus === 'all';
+      }
+      if (section === 'recs') {
+        return filters.recs === 'all';
+      }
+      if (section === 'wishlist') {
+        return filters.wishlist === 'all' && filters.wishlistOwner === 'all';
+      }
+      return filters[section] === 'all';
+    }
+
     function renderHeader() {
       const { n1, n2 } = getNames();
       const title = state.settings.title || 'Our Notes';
@@ -1063,6 +1150,12 @@
 
     function renderChips(section) {
       if (section === 'places' || section === 'recs') {
+        if (section === 'places') {
+          const statusWrap = document.getElementById('places-status-chips');
+          statusWrap.querySelectorAll('.chip').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.status === filters.placesStatus);
+          });
+        }
         const list = section === 'places' ? state.settings.placeCategories : state.settings.recGenres;
         const container = document.getElementById(`${section}-chips`);
         const current = filters[section];
@@ -1100,8 +1193,22 @@
       renderChips(section);
       const query = (document.getElementById(`${section}-search`).value || '').trim().toLowerCase();
       const currentFilter = filters[section];
+      const canReorder = isReorderEnabled(section);
+
+      const hintEl = document.getElementById(`${section}-sort-hint`);
+      if (hintEl) {
+        hintEl.textContent = canReorder
+          ? '⋮⋮ をドラッグして順番を入れ替えられます（保存するには設定の「現在の変更を保存」を押してください）'
+          : '絞り込み・検索中はドラッグ並べ替えが一時停止します（「すべて」に戻すと並べ替えできます）';
+      }
+
       const list = (state[section] || []).filter(item => {
-        if (section === 'places' && currentFilter !== 'all' && item.category !== currentFilter) return false;
+        if (section === 'places') {
+          const isVisited = Boolean(item.visitedDate);
+          if (filters.placesStatus === 'want' && isVisited) return false;
+          if (filters.placesStatus === 'visited' && !isVisited) return false;
+          if (currentFilter !== 'all' && item.category !== currentFilter) return false;
+        }
         if (section === 'recs' && currentFilter !== 'all' && item.genre !== currentFilter) return false;
         if (section === 'wishlist' && !matchesOwnerFilter(item, filters.wishlistOwner)) return false;
         if ((section === 'bucket' || section === 'wishlist') && currentFilter !== 'all') {
@@ -1129,8 +1236,16 @@
             ? (item.genre || 'その他')
             : item.done ? (section === 'bucket' ? '達成済み' : '購入済み') : (section === 'bucket' ? '未達成' : '未購入');
         const badgeClass = (section === 'bucket' || section === 'wishlist') && item.done ? 'badge done' : 'badge';
-        const ownerLabel = section === 'wishlist' ? resolveOwnerLabel(item.owner) : '';
-        const ownerBadgeHtml = ownerLabel ? `<span class="badge owner">${escapeHtml(ownerLabel)}</span>` : '';
+
+        let extraBadgeHtml = '';
+        if (section === 'wishlist') {
+          const ownerLabel = resolveOwnerLabel(item.owner);
+          if (ownerLabel) extraBadgeHtml = `<span class="badge owner">${escapeHtml(ownerLabel)}</span>`;
+        } else if (section === 'places') {
+          const isVisited = Boolean(item.visitedDate);
+          extraBadgeHtml = `<span class="badge ${isVisited ? 'done' : 'owner'}">${isVisited ? '行った' : '行きたい'}</span>`;
+        }
+
         const visitedHtml = section === 'places' && item.visitedDate
           ? `<div class="card-meta">行った日: ${escapeHtml(formatDateSlash(item.visitedDate))}</div>`
           : '';
@@ -1149,11 +1264,14 @@
             : '';
 
         return `
-          <article class="card">
+          <article class="card" data-id="${escapeHtml(item.id)}" ${canReorder ? 'draggable="true"' : ''}>
             <div class="card-top">
-              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <div class="card-title-wrap">
+                <button type="button" class="drag-handle ${canReorder ? '' : 'disabled'}" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
+                <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              </div>
               <div class="badges">
-                ${ownerBadgeHtml}
+                ${extraBadgeHtml}
                 <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
               </div>
             </div>
@@ -1169,6 +1287,120 @@
           </article>
         `;
       }).join('');
+
+      if (canReorder) {
+        bindCardDragEvents(section, wrap);
+      }
+    }
+
+    function clearDragIndicators(wrap) {
+      wrap.querySelectorAll('.card').forEach(c => c.classList.remove('dragging', 'drag-over'));
+    }
+
+    function reorderSectionItem(section, fromId, toId) {
+      if (!fromId || !toId || fromId === toId) return;
+      const arr = state[section] || [];
+      const fromIdx = arr.findIndex(x => x.id === fromId);
+      const toIdx = arr.findIndex(x => x.id === toId);
+      if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+      const [moved] = arr.splice(fromIdx, 1);
+      arr.splice(toIdx, 0, moved);
+      saveLocal();
+      renderSection(section);
+      showToast('順番を変更しました');
+    }
+
+    function bindCardDragEvents(section, wrap) {
+      wrap.querySelectorAll('.card').forEach(card => {
+        const id = card.dataset.id;
+
+        card.addEventListener('dragstart', e => {
+          dragState.section = section;
+          dragState.fromId = id;
+          dragState.overId = id;
+          card.classList.add('dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', id);
+          }
+        });
+
+        card.addEventListener('dragover', e => {
+          if (dragState.section !== section) return;
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          if (dragState.overId && dragState.overId !== id) {
+            const prev = wrap.querySelector(`.card[data-id="${CSS.escape(dragState.overId)}"]`);
+            if (prev) prev.classList.remove('drag-over');
+          }
+          dragState.overId = id;
+          card.classList.add('drag-over');
+        });
+
+        card.addEventListener('drop', e => {
+          if (dragState.section !== section) return;
+          e.preventDefault();
+          const sourceId = dragState.fromId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          clearDragIndicators(wrap);
+          reorderSectionItem(section, sourceId, id);
+          dragState.section = null;
+          dragState.fromId = null;
+          dragState.overId = null;
+        });
+
+        card.addEventListener('dragend', () => {
+          clearDragIndicators(wrap);
+          dragState.section = null;
+          dragState.fromId = null;
+          dragState.overId = null;
+        });
+
+        const handle = card.querySelector('.drag-handle');
+        if (handle) {
+          handle.addEventListener('touchstart', () => {
+            dragState.section = section;
+            dragState.fromId = id;
+            dragState.overId = id;
+            dragState.touchActive = true;
+            card.classList.add('dragging');
+          }, { passive: true });
+
+          handle.addEventListener('touchmove', e => {
+            if (!dragState.touchActive || dragState.section !== section) return;
+            const touch = e.touches[0];
+            if (!touch) return;
+            e.preventDefault();
+            const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+            const targetCard = targetEl ? targetEl.closest('.card') : null;
+            clearDragIndicators(wrap);
+            card.classList.add('dragging');
+            if (targetCard && targetCard.dataset.id) {
+              dragState.overId = targetCard.dataset.id;
+              if (targetCard.dataset.id !== dragState.fromId) {
+                targetCard.classList.add('drag-over');
+              }
+            }
+          }, { passive: false });
+
+          const finishTouch = () => {
+            if (!dragState.touchActive) return;
+            const from = dragState.fromId;
+            const to = dragState.overId;
+            const sec = dragState.section;
+            dragState.touchActive = false;
+            dragState.section = null;
+            dragState.fromId = null;
+            dragState.overId = null;
+            clearDragIndicators(wrap);
+            if (sec === section && from && to && from !== to) {
+              reorderSectionItem(section, from, to);
+            }
+          };
+
+          handle.addEventListener('touchend', finishTouch);
+          handle.addEventListener('touchcancel', finishTouch);
+        }
+      });
     }
 
     function renderAll() {
