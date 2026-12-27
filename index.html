@@ -508,6 +508,18 @@
     }
     .field textarea { min-height: 86px; resize: vertical; }
 
+    .sync-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .field-note {
+      margin: 6px 0 0;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
     .modal-divider { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
     .modal-foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 
@@ -577,9 +589,8 @@
 
       <div class="header-actions">
         <span class="sync-pill" id="sync-status">ローカル保存</span>
-        <button class="icon-btn" type="button" onclick="syncFromGas(true)" title="最新データを読み込み">同期</button>
         <button class="icon-btn" type="button" onclick="openJsonModal()" title="JSON共有・バックアップ">JSON</button>
-        <button class="icon-btn" type="button" onclick="openSettingsModal()" title="設定・カテゴリ編集">設定</button>
+        <button class="icon-btn" type="button" onclick="openSettingsModal()" title="設定・GAS同期・カテゴリ編集">設定</button>
       </div>
     </div>
   </header>
@@ -672,7 +683,6 @@
     let gasConfig = loadGasConfig();
     let currentSection = 'places';
     let filters = { placesStatus: 'all', placesCat: 'all', wishlistOwner: 'all', recsFrom: 'all', recsKind: 'all' };
-    let saveTimer = null;
 
     function loadState() {
       try {
@@ -734,41 +744,46 @@
       el.textContent = text;
     }
 
-    function saveLocalAndScheduleGas() {
+    function saveLocalOnly() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (!gasConfig.url) { setSyncStatus('', 'ローカル保存'); return; }
-      setSyncStatus('busy', '同期待機中');
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(pushToGas, 600);
+      if (!gasConfig.url) setSyncStatus('', 'ローカル保存');
+      else setSyncStatus('', '未保存の変更あり');
     }
 
-    async function pushToGas() {
-      if (!gasConfig.url) return;
-      setSyncStatus('busy', '同期中...');
+    async function pushToGasNow(overrideCfg = null) {
+      const cfg = overrideCfg || gasConfig;
+      if (!cfg.url) {
+        showToast('先にGAS WebアプリURLを入力してください');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setSyncStatus('busy', '保存中...');
       try {
-        const res = await fetch(gasConfig.url, {
+        const res = await fetch(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ token: gasConfig.token, data: state })
+          body: JSON.stringify({ token: cfg.token, data: state })
         });
         const json = await res.json().catch(() => ({}));
         if (json && json.error) throw new Error(json.error);
-        setSyncStatus('ok', '同期済み');
+        setSyncStatus('ok', 'GAS保存済み');
+        showToast('現在の変更をGASに保存しました');
       } catch (e) {
-        setSyncStatus('err', '同期エラー');
-        showToast('GAS保存に失敗: ' + e.message);
+        setSyncStatus('err', '保存エラー');
+        showToast('保存に失敗: ' + e.message);
       }
     }
 
-    async function syncFromGas(showMsg = false) {
-      if (!gasConfig.url) {
-        if (showMsg) showToast('設定からGAS WebアプリURLを入力してください');
+    async function syncFromGas(showMsg = false, overrideCfg = null) {
+      const cfg = overrideCfg || gasConfig;
+      if (!cfg.url) {
+        if (showMsg) showToast('先にGAS WebアプリURLを入力してください');
         return;
       }
-      setSyncStatus('busy', '読み込み中');
+      setSyncStatus('busy', '取得中...');
       try {
-        const sep = gasConfig.url.includes('?') ? '&' : '?';
-        const url = `${gasConfig.url}${sep}token=${encodeURIComponent(gasConfig.token)}&_t=${Date.now()}`;
+        const sep = cfg.url.includes('?') ? '&' : '?';
+        const url = `${cfg.url}${sep}token=${encodeURIComponent(cfg.token)}&_t=${Date.now()}`;
         const res = await fetch(url);
         const json = await res.json();
         if (json && json.error) throw new Error(json.error);
@@ -777,11 +792,11 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
         }
-        setSyncStatus('ok', '同期済み');
-        if (showMsg) showToast('最新データを読み込みました');
+        setSyncStatus('ok', 'GAS同期済み');
+        if (showMsg) showToast('最新情報を取得しました');
       } catch (e) {
-        setSyncStatus('err', '読み込み失敗');
-        if (showMsg) showToast('読み込み失敗: ' + e.message);
+        setSyncStatus('err', '取得失敗');
+        if (showMsg) showToast('取得に失敗: ' + e.message);
       }
     }
 
@@ -1017,9 +1032,9 @@
 
     function deleteItem(collection, id) {
       state[collection] = state[collection].filter(item => item.id !== id);
-      saveLocalAndScheduleGas();
+      saveLocalOnly();
       renderMain();
-      showToast('削除しました');
+      showToast('削除しました（GASへ反映するには設定から保存）');
     }
 
     function openPlaceModal(id = null) {
@@ -1054,10 +1069,10 @@
       };
       if (id) state.places = state.places.map(p => p.id === id ? data : p);
       else state.places.unshift(data);
-      saveLocalAndScheduleGas();
+      saveLocalOnly();
       closeModal();
       renderMain();
-      showToast('保存しました');
+      showToast('保存しました（GASへ反映するには設定から保存）');
     }
 
     function openVisitedModal(id) {
@@ -1080,7 +1095,7 @@
       p.status = 'visited';
       p.visitedDate = document.getElementById('v-date').value;
       p.memo = document.getElementById('v-memo').value.trim();
-      saveLocalAndScheduleGas();
+      saveLocalOnly();
       closeModal();
       renderMain();
       showToast('行った記録を保存しました');
@@ -1104,12 +1119,12 @@
       const note = document.getElementById('b-note').value.trim();
       if (id) { const b = state.bucket.find(x => x.id === id); if (b) { b.title = title; b.doneNote = note; } }
       else state.bucket.unshift({ id: 'b_' + Date.now(), title, done: false, doneNote: note });
-      saveLocalAndScheduleGas();
+      saveLocalOnly();
       closeModal();
       renderMain();
     }
 
-    function toggleBucket(id) { const b = state.bucket.find(x => x.id === id); if (!b) return; b.done = !b.done; saveLocalAndScheduleGas(); renderMain(); }
+    function toggleBucket(id) { const b = state.bucket.find(x => x.id === id); if (!b) return; b.done = !b.done; saveLocalOnly(); renderMain(); }
 
     function openWishlistModal(id = null) {
       const w = id ? state.wishlist.find(x => x.id === id) : null;
@@ -1144,12 +1159,12 @@
       };
       if (id) state.wishlist = state.wishlist.map(x => x.id === id ? data : x);
       else state.wishlist.unshift(data);
-      saveLocalAndScheduleGas();
+      saveLocalOnly();
       closeModal();
       renderMain();
     }
 
-    function toggleBought(id) { const w = state.wishlist.find(x => x.id === id); if (!w) return; w.bought = !w.bought; saveLocalAndScheduleGas(); renderMain(); }
+    function toggleBought(id) { const w = state.wishlist.find(x => x.id === id); if (!w) return; w.bought = !w.bought; saveLocalOnly(); renderMain(); }
 
     function openRecModal(id = null) {
       const r = id ? state.recs.find(x => x.id === id) : null;
@@ -1188,12 +1203,12 @@
       };
       if (id) state.recs = state.recs.map(x => x.id === id ? data : x);
       else state.recs.unshift(data);
-      saveLocalAndScheduleGas();
+      saveLocalOnly();
       closeModal();
       renderMain();
     }
 
-    function toggleRecCheck(id) { const r = state.recs.find(x => x.id === id); if (!r) return; r.checked = !r.checked; saveLocalAndScheduleGas(); renderMain(); }
+    function toggleRecCheck(id) { const r = state.recs.find(x => x.id === id); if (!r) return; r.checked = !r.checked; saveLocalOnly(); renderMain(); }
 
     function renderCatRowsHtml(cats) {
       return cats.map((c, idx) => `
@@ -1237,9 +1252,33 @@
       refreshCatEditorButtons();
     }
 
+    function applySettingsFieldsToState() {
+      const nextCats = collectCatRowsFromDom().filter(c => c.name);
+      if (!nextCats.length) {
+        showToast('カテゴリ名を1つ以上入力してください');
+        return false;
+      }
+      state.settings.appTitle = (document.getElementById('s-title').value || 'Our Spots & Life').trim();
+      state.settings.nameMe = (document.getElementById('s-me').value || '私').trim();
+      state.settings.namePartner = (document.getElementById('s-partner').value || '彼氏').trim();
+      state.settings.placeCategories = nextCats;
+
+      const fallbackId = nextCats[0].id;
+      if (!nextCats.some(c => c.id === filters.placesCat)) filters.placesCat = 'all';
+      state.places.forEach(p => { if (!nextCats.some(c => c.id === p.categoryId)) p.categoryId = fallbackId; });
+
+      saveGasConfig({
+        url: document.getElementById('s-gas-url').value,
+        token: document.getElementById('s-gas-token').value
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      return true;
+    }
+
     function openSettingsModal(focus = '') {
       openModal(
-        '設定・カテゴリ編集',
+        '設定・GAS同期・カテゴリ編集',
         `
           <div class="field"><label>アプリタイトル</label><input id="s-title" type="text" value="${escapeHtml(state.settings.appTitle)}" /></div>
           <div class="field"><label>自分の名前</label><input id="s-me" type="text" value="${escapeHtml(state.settings.nameMe)}" /></div>
@@ -1255,8 +1294,15 @@
           <hr class="modal-divider" />
           <div class="field"><label>GAS WebアプリURL（端末内に保存）</label><input id="s-gas-url" type="url" value="${escapeHtml(gasConfig.url)}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
           <div class="field"><label>合言葉 / トークン（端末内に保存）</label><input id="s-gas-token" type="password" value="${escapeHtml(gasConfig.token)}" /></div>
+          <div class="field">
+            <div class="sync-actions">
+              <button class="btn btn-soft btn-sm" type="button" onclick="fetchLatestFromSettings()">最新情報を取得</button>
+              <button class="btn btn-olive btn-sm" type="button" onclick="saveCurrentToGasFromSettings()">現在の変更を保存</button>
+            </div>
+            <p class="field-note">最新情報を取得：GASの内容をアプリへ反映 ／ 現在の変更を保存：アプリの内容をGASへ送信</p>
+          </div>
         `,
-        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="saveSettings()">保存して同期</button>`
+        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="saveSettingsOnly()">設定を保存</button>`
       );
       if (focus === 'categories') document.getElementById('cat-editor-list')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1274,24 +1320,24 @@
       refreshCatEditorButtons();
     }
 
-    function saveSettings() {
-      const nextCats = collectCatRowsFromDom().filter(c => c.name);
-      if (!nextCats.length) return showToast('カテゴリ名を1つ以上入力してください');
-
-      state.settings.appTitle = (document.getElementById('s-title').value || 'Our Spots & Life').trim();
-      state.settings.nameMe = (document.getElementById('s-me').value || '私').trim();
-      state.settings.namePartner = (document.getElementById('s-partner').value || '彼氏').trim();
-      state.settings.placeCategories = nextCats;
-
-      const fallbackId = nextCats[0].id;
-      if (!nextCats.some(c => c.id === filters.placesCat)) filters.placesCat = 'all';
-      state.places.forEach(p => { if (!nextCats.some(c => c.id === p.categoryId)) p.categoryId = fallbackId; });
-
-      saveGasConfig({ url: document.getElementById('s-gas-url').value, token: document.getElementById('s-gas-token').value });
-      saveLocalAndScheduleGas();
+    function saveSettingsOnly() {
+      if (!applySettingsFieldsToState()) return;
       closeModal();
-      renderAll();
-      showToast('設定を保存しました');
+      showToast('設定を端末に保存しました（GASへ送る場合は「現在の変更を保存」を押してください）');
+    }
+
+    async function fetchLatestFromSettings() {
+      saveGasConfig({
+        url: document.getElementById('s-gas-url').value,
+        token: document.getElementById('s-gas-token').value
+      });
+      await syncFromGas(true, gasConfig);
+      openSettingsModal();
+    }
+
+    async function saveCurrentToGasFromSettings() {
+      if (!applySettingsFieldsToState()) return;
+      await pushToGasNow(gasConfig);
     }
 
     function openJsonModal() {
@@ -1312,17 +1358,17 @@
       try {
         const parsed = JSON.parse(document.getElementById('json-box').value);
         state = normalizeState(parsed);
-        saveLocalAndScheduleGas();
+        saveLocalOnly();
         closeModal();
         renderAll();
-        showToast('JSONを反映しました');
+        showToast('JSONを反映しました（GASへ反映するには設定から保存）');
       } catch { showToast('JSONの形式が正しくありません'); }
     }
 
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
 
     renderAll();
-    if (gasConfig.url) syncFromGas(false);
+    if (gasConfig.url) setSyncStatus('', 'GAS設定済み（未取得）');
   </script>
 </body>
 </html>
