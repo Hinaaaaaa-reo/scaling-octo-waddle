@@ -36,9 +36,7 @@
       --shadow-lg: 0 20px 50px rgba(46, 42, 38, 0.16);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -54,9 +52,7 @@
       overflow-x: hidden;
     }
 
-    .font-serif {
-      font-family: "Shippori Mincho", Georgia, serif;
-    }
+    .font-serif { font-family: "Shippori Mincho", Georgia, serif; }
 
     /* Header */
     .site-header {
@@ -79,12 +75,7 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
     .brand-mark {
       width: 38px;
@@ -100,9 +91,7 @@
       flex-shrink: 0;
     }
 
-    .brand-text {
-      min-width: 0;
-    }
+    .brand-text { min-width: 0; }
 
     .brand-title {
       margin: 0;
@@ -149,23 +138,14 @@
       transition: all 0.18s ease;
       white-space: nowrap;
     }
-
-    .nav-desktop button:hover {
-      color: var(--ink);
-    }
-
+    .nav-desktop button:hover { color: var(--ink); }
     .nav-desktop button.active {
       background: var(--surface);
       color: var(--terracotta-dark);
       box-shadow: var(--shadow-sm);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 
     .sync-pill {
       display: inline-flex;
@@ -187,23 +167,11 @@
       border-radius: 50%;
       background: #A9A29A;
     }
-    .sync-pill.ok {
-      background: var(--olive-soft);
-      color: var(--olive);
-      border-color: #C9D8C7;
-    }
+    .sync-pill.ok { background: var(--olive-soft); color: var(--olive); border-color: #C9D8C7; }
     .sync-pill.ok::before { background: var(--olive); }
-    .sync-pill.busy {
-      background: #FDF3E7;
-      color: var(--terracotta-dark);
-      border-color: #EAD0B5;
-    }
+    .sync-pill.busy { background: #FDF3E7; color: var(--terracotta-dark); border-color: #EAD0B5; }
     .sync-pill.busy::before { background: var(--terracotta); }
-    .sync-pill.err {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #F0C4C4;
-    }
+    .sync-pill.err { background: var(--danger-soft); color: var(--danger); border-color: #F0C4C4; }
     .sync-pill.err::before { background: var(--danger); }
 
     .icon-btn {
@@ -224,18 +192,10 @@
       transition: all 0.15s ease;
       box-shadow: var(--shadow-sm);
     }
-    .icon-btn:hover {
-      background: var(--surface-soft);
-      border-color: var(--line-strong);
-    }
+    .icon-btn:hover { background: var(--surface-soft); border-color: var(--line-strong); }
 
     /* Main Container */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 18px 104px;
-      min-width: 0;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 96px; min-width: 0; }
 
     /* Hero / Section Banner */
     .section-banner {
@@ -259,26 +219,9 @@
       margin-bottom: 4px;
     }
 
-    .section-title {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.3;
-    }
-
-    .section-desc {
-      margin: 4px 0 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .section-title { margin: 0; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.3; }
+    .section-desc { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     /* Buttons */
     .btn {
@@ -299,57 +242,25 @@
       text-decoration: none;
       line-height: 1.2;
     }
-    .btn:hover {
-      background: var(--surface-soft);
-    }
+    .btn:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .btn-primary {
       background: var(--terracotta);
       border-color: var(--terracotta);
       color: #fff;
       box-shadow: 0 4px 12px rgba(194, 109, 74, 0.24);
     }
-    .btn-primary:hover {
-      background: var(--terracotta-dark);
-      border-color: var(--terracotta-dark);
-    }
-    .btn-olive {
-      background: var(--olive);
-      border-color: var(--olive);
-      color: #fff;
-    }
-    .btn-olive:hover {
-      background: var(--olive-dark);
-      border-color: var(--olive-dark);
-    }
-    .btn-soft {
-      background: var(--surface-soft);
-      border-color: var(--line);
-      color: var(--ink);
-    }
-    .btn-soft:hover {
-      background: #ECE5DA;
-    }
-    .btn-danger {
-      color: var(--danger);
-      border-color: #EBC8C8;
-      background: var(--danger-soft);
-    }
-    .btn-danger:hover {
-      background: #FAE1E1;
-    }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.78rem;
-    }
+    .btn-primary:hover:not(:disabled) { background: var(--terracotta-dark); border-color: var(--terracotta-dark); }
+    .btn-olive { background: var(--olive); border-color: var(--olive); color: #fff; }
+    .btn-olive:hover:not(:disabled) { background: var(--olive-dark); border-color: var(--olive-dark); }
+    .btn-soft { background: var(--surface-soft); border-color: var(--line); color: var(--ink); }
+    .btn-soft:hover:not(:disabled) { background: #ECE5DA; }
+    .btn-danger { color: var(--danger); border-color: #EBC8C8; background: var(--danger-soft); }
+    .btn-danger:hover:not(:disabled) { background: #FAE1E1; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
     /* Filter Toolbar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
 
     .chip {
       display: inline-flex;
@@ -366,10 +277,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .chip:hover {
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
+    .chip:hover { border-color: var(--line-strong); color: var(--ink); }
     .chip.active {
       background: var(--olive);
       border-color: var(--olive);
@@ -386,32 +294,12 @@
       margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
     }
-    .summary-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 0.88rem;
-    }
-    .progress-track {
-      height: 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--olive), #728B70);
-      transition: width 0.3s ease;
-    }
+    .summary-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 0.88rem; }
+    .progress-track { height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--olive), #728B70); transition: width 0.3s ease; }
 
     /* Cards Grid */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 
     .card {
       background: var(--surface);
@@ -426,19 +314,9 @@
       min-width: 0;
       overflow: hidden;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--line-strong);
-    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .badge {
       display: inline-flex;
@@ -452,48 +330,14 @@
       color: var(--ink);
       border: 1px solid var(--line);
     }
-    .badge.status-want {
-      background: var(--terracotta-soft);
-      color: var(--terracotta-dark);
-      border-color: #EBCDBD;
-    }
-    .badge.status-done {
-      background: var(--olive-soft);
-      color: var(--olive);
-      border-color: #C7D7C5;
-    }
-    .badge.owner-me {
-      background: var(--terracotta-soft);
-      color: var(--terracotta-dark);
-      border-color: #EBCDBD;
-    }
-    .badge.owner-partner {
-      background: var(--slate-soft);
-      color: var(--slate);
-      border-color: #CBD7E2;
-    }
-    .badge.owner-both {
-      background: var(--olive-soft);
-      color: var(--olive);
-      border-color: #C7D7C5;
-    }
+    .badge.status-want { background: var(--terracotta-soft); color: var(--terracotta-dark); border-color: #EBCDBD; }
+    .badge.status-done { background: var(--olive-soft); color: var(--olive); border-color: #C7D7C5; }
+    .badge.owner-me { background: var(--terracotta-soft); color: var(--terracotta-dark); border-color: #EBCDBD; }
+    .badge.owner-partner { background: var(--slate-soft); color: var(--slate); border-color: #CBD7E2; }
+    .badge.owner-both { background: var(--olive-soft); color: var(--olive); border-color: #C7D7C5; }
 
-    .card-title {
-      margin: 0;
-      font-size: 1.06rem;
-      font-weight: 700;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .card-meta {
-      font-size: 0.81rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .card-title { margin: 0; font-size: 1.06rem; font-weight: 700; line-height: 1.4; word-break: break-word; }
+    .card-meta { font-size: 0.81rem; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .card-memo {
       margin: 0;
@@ -507,19 +351,8 @@
       border: 1px solid rgba(230, 223, 213, 0.7);
     }
 
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.81rem;
-      font-weight: 600;
-      color: var(--terracotta-dark);
-      text-decoration: none;
-      width: fit-content;
-    }
-    .card-link:hover {
-      text-decoration: underline;
-    }
+    .card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.81rem; font-weight: 600; color: var(--terracotta-dark); text-decoration: none; width: fit-content; }
+    .card-link:hover { text-decoration: underline; }
 
     .card-foot {
       margin-top: auto;
@@ -541,11 +374,6 @@
       border-radius: var(--radius-lg);
       color: var(--muted);
     }
-    .empty-state .emoji {
-      font-size: 1.8rem;
-      display: block;
-      margin-bottom: 8px;
-    }
 
     /* Mobile Bottom Tab Bar */
     .nav-mobile {
@@ -555,7 +383,7 @@
       right: 0;
       bottom: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
@@ -568,31 +396,32 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 6px 4px;
+      padding: 7px 4px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
     }
     .nav-mobile button .nav-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.05rem;
-      line-height: 1.1;
+      line-height: 1.15;
     }
-    .nav-mobile button.active {
-      color: var(--terracotta-dark);
-      background: var(--terracotta-soft);
-    }
+    .nav-mobile button.active { color: var(--terracotta-dark); background: var(--terracotta-soft); }
 
     @media (max-width: 820px) {
       .nav-desktop { display: none; }
       .nav-mobile { display: grid; }
       .sync-pill { display: none; }
       .section-title { font-size: 1.32rem; }
-      .container { padding: 18px 14px 104px; }
+      .container { padding: 18px 14px 96px; }
     }
 
     /* Modal */
@@ -609,13 +438,11 @@
       padding: 16px;
       overflow-y: auto;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: calc(100dvh - 32px);
       overflow-y: auto;
       overflow-x: hidden;
@@ -637,11 +464,7 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .modal-title {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
+    .modal-title { margin: 0; font-size: 1.15rem; font-weight: 700; }
 
     .modal-card {
       background: var(--surface);
@@ -652,20 +475,9 @@
       overflow: hidden;
     }
 
-    .field {
-      margin-bottom: 14px;
-      min-width: 0;
-    }
-    .field:last-child {
-      margin-bottom: 0;
-    }
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
+    .field { margin-bottom: 14px; min-width: 0; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
 
     /* iPhone / Safari の input[type="date"] はみ出し防止 */
     .field input[type="text"],
@@ -689,48 +501,22 @@
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .field input[type="date"] {
-      -webkit-appearance: none;
-      appearance: none;
-      min-height: 44px;
-      text-align: left;
-    }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
+    .field input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 44px; text-align: left; }
+    .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--terracotta);
       box-shadow: 0 0 0 3px rgba(194, 109, 74, 0.14);
     }
-    .field textarea {
-      min-height: 86px;
-      resize: vertical;
-    }
+    .field textarea { min-height: 86px; resize: vertical; }
 
-    .modal-divider {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 16px 0;
-    }
-
-    .modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
+    .modal-divider { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+    .modal-foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 
     /* Category Editor */
-    .cat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .cat-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .cat-row {
       display: grid;
-      grid-template-columns: 60px 1fr auto;
-      gap: 8px;
+      grid-template-columns: 54px 1fr auto;
+      gap: 6px;
       align-items: center;
       padding: 8px;
       border-radius: var(--radius-md);
@@ -747,6 +533,7 @@
       font-family: inherit;
       font-size: 0.9rem;
     }
+    .cat-order-btns { display: inline-flex; gap: 4px; }
 
     /* Toast */
     .toast {
@@ -767,10 +554,7 @@
       box-shadow: var(--shadow-md);
       white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -793,9 +577,9 @@
 
       <div class="header-actions">
         <span class="sync-pill" id="sync-status">ローカル保存</span>
-        <button class="icon-btn" type="button" onclick="syncFromGas(true)" title="最新データを読み込み">↻ 同期</button>
+        <button class="icon-btn" type="button" onclick="syncFromGas(true)" title="最新データを読み込み">同期</button>
         <button class="icon-btn" type="button" onclick="openJsonModal()" title="JSON共有・バックアップ">JSON</button>
-        <button class="icon-btn" type="button" onclick="openSettingsModal()" title="設定・カテゴリ編集">⚙</button>
+        <button class="icon-btn" type="button" onclick="openSettingsModal()" title="設定・カテゴリ編集">設定</button>
       </div>
     </div>
   </header>
@@ -804,13 +588,26 @@
 
   <nav class="nav-mobile" aria-label="モバイルナビゲーション">
     <button class="active" data-sec="places" onclick="switchSection('places')">
-      <span class="nav-ico">📍</span><span>場所</span>
+      <span class="nav-ico">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>
+          <circle cx="12" cy="9.5" r="2.2"/>
+        </svg>
+      </span>
+      <span>場所</span>
     </button>
     <button data-sec="bucket" onclick="switchSection('bucket')">
       <span class="nav-ico">✓</span><span>やりたい</span>
     </button>
     <button data-sec="wishlist" onclick="switchSection('wishlist')">
-      <span class="nav-ico">🎁</span><span>ほしい物</span>
+      <span class="nav-ico">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="13" rx="2"/>
+          <path d="M12 8v13M3 12h18"/>
+          <path d="M12 8c-1.8 0-4-.8-4-2.5S9.7 3 12 8c2.3-5 4-4.2 4-2.5S13.8 8 12 8z"/>
+        </svg>
+      </span>
+      <span>ほしい物</span>
     </button>
     <button data-sec="recs" onclick="switchSection('recs')">
       <span class="nav-ico">♫</span><span>おすすめ</span>
@@ -852,24 +649,8 @@
           placeCategories: DEFAULT_CATEGORIES.map(c => ({ ...c }))
         },
         places: [
-          {
-            id: 'p1',
-            title: '小樽運河＆ルタオ本店',
-            categoryId: 'travel',
-            status: 'want',
-            visitedDate: '',
-            url: '',
-            memo: 'スイーツ食べ歩きしたい'
-          },
-          {
-            id: 'p2',
-            title: '代々木公園ピクニック',
-            categoryId: 'nature',
-            status: 'visited',
-            visitedDate: '2026-12-16',
-            url: '',
-            memo: 'かなり遊び尽くした！'
-          }
+          { id: 'p1', title: '小樽運河＆ルタオ本店', categoryId: 'travel', status: 'want', visitedDate: '', url: '', memo: 'スイーツ食べ歩きしたい' },
+          { id: 'p2', title: '代々木公園ピクニック', categoryId: 'nature', status: 'visited', visitedDate: '2026-12-16', url: '', memo: 'かなり遊び尽くした！' }
         ],
         bucket: [
           { id: 'b1', title: '映画館でレイトショーを見る', done: false, doneNote: '' },
@@ -890,13 +671,7 @@
     let state = loadState();
     let gasConfig = loadGasConfig();
     let currentSection = 'places';
-    let filters = {
-      placesStatus: 'all',
-      placesCat: 'all',
-      wishlistOwner: 'all',
-      recsFrom: 'all',
-      recsKind: 'all'
-    };
+    let filters = { placesStatus: 'all', placesCat: 'all', wishlistOwner: 'all', recsFrom: 'all', recsKind: 'all' };
     let saveTimer = null;
 
     function loadState() {
@@ -904,9 +679,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
         return normalizeState(JSON.parse(raw));
-      } catch {
-        return defaultState();
-      }
+      } catch { return defaultState(); }
     }
 
     function normalizeState(raw) {
@@ -915,7 +688,7 @@
       const cats = Array.isArray(settings.placeCategories) && settings.placeCategories.length
         ? settings.placeCategories.map((c, i) => ({
             id: String(c.id || `cat_${i}_${Date.now()}`),
-            icon: String(c.icon || '📍'),
+            icon: String(c.icon || '⚲'),
             name: String(c.name || 'カテゴリ')
           }))
         : DEFAULT_CATEGORIES.map(c => ({ ...c }));
@@ -947,9 +720,7 @@
         if (!raw) return { url: '', token: '' };
         const parsed = JSON.parse(raw);
         return { url: String(parsed.url || ''), token: String(parsed.token || '') };
-      } catch {
-        return { url: '', token: '' };
-      }
+      } catch { return { url: '', token: '' }; }
     }
 
     function saveGasConfig(cfg) {
@@ -965,10 +736,7 @@
 
     function saveLocalAndScheduleGas() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (!gasConfig.url) {
-        setSyncStatus('', 'ローカル保存');
-        return;
-      }
+      if (!gasConfig.url) { setSyncStatus('', 'ローカル保存'); return; }
       setSyncStatus('busy', '同期待機中');
       clearTimeout(saveTimer);
       saveTimer = setTimeout(pushToGas, 600);
@@ -994,7 +762,7 @@
 
     async function syncFromGas(showMsg = false) {
       if (!gasConfig.url) {
-        if (showMsg) showToast('設定（⚙）からGAS WebアプリURLを入力してください');
+        if (showMsg) showToast('設定からGAS WebアプリURLを入力してください');
         return;
       }
       setSyncStatus('busy', '読み込み中');
@@ -1018,11 +786,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function showToast(msg) {
@@ -1035,24 +799,19 @@
 
     function switchSection(sec) {
       currentSection = sec;
-      document.querySelectorAll('.nav-desktop button, .nav-mobile button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.sec === sec);
-      });
+      document.querySelectorAll('.nav-desktop button, .nav-mobile button').forEach(btn => btn.classList.toggle('active', btn.dataset.sec === sec));
       renderMain();
     }
 
     function renderAll() {
       document.getElementById('app-title-display').textContent = state.settings.appTitle || 'Our Spots & Life';
-      document.getElementById('couple-sub-display').textContent =
-        `${state.settings.nameMe || '私'} & ${state.settings.namePartner || '彼氏'} の共有リスト`;
+      document.getElementById('couple-sub-display').textContent = `${state.settings.nameMe || '私'} & ${state.settings.namePartner || '彼氏'} の共有リスト`;
       if (!gasConfig.url) setSyncStatus('', 'ローカル保存');
       renderMain();
     }
 
     function getCategory(id) {
-      return state.settings.placeCategories.find(c => c.id === id)
-        || state.settings.placeCategories[0]
-        || { id: 'other', icon: '📍', name: 'その他' };
+      return state.settings.placeCategories.find(c => c.id === id) || state.settings.placeCategories[0] || { id: 'other', icon: '⚲', name: 'その他' };
     }
 
     function ownerLabel(owner) {
@@ -1093,9 +852,9 @@
               <span class="badge ${p.status === 'visited' ? 'status-done' : 'status-want'}">${p.status === 'visited' ? '行った' : '行きたい'}</span>
             </div>
             <h3 class="card-title font-serif">${escapeHtml(p.title)}</h3>
-            ${p.visitedDate ? `<div class="card-meta">📅 行った日: ${escapeHtml(p.visitedDate)}</div>` : ''}
+            ${p.visitedDate ? `<div class="card-meta">行った日: ${escapeHtml(p.visitedDate)}</div>` : ''}
             ${p.memo ? `<p class="card-memo">${escapeHtml(p.memo)}</p>` : ''}
-            ${p.url ? `<a class="card-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">↗ リンクを開く</a>` : ''}
+            ${p.url ? `<a class="card-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">リンクを開く</a>` : ''}
             <div class="card-foot">
               <button class="btn btn-sm btn-olive" onclick="openVisitedModal('${p.id}')">${p.status === 'visited' ? '記録を編集' : '行った！にする'}</button>
               <button class="btn btn-sm btn-soft" onclick="openPlaceModal('${p.id}')">編集</button>
@@ -1103,7 +862,7 @@
             </div>
           </article>
         `;
-      }).join('') : `<div class="empty-state"><span class="emoji">🗺️</span>該当する場所がありません。右上のボタンから追加できます。</div>`;
+      }).join('') : `<div class="empty-state">該当する場所がありません。右上のボタンから追加できます。</div>`;
 
       return `
         <div class="section-banner">
@@ -1129,9 +888,7 @@
 
       const cards = state.bucket.length ? state.bucket.map(b => `
         <article class="card">
-          <div class="card-head">
-            <span class="badge ${b.done ? 'status-done' : 'status-want'}">${b.done ? '✓ 達成済み' : 'これから'}</span>
-          </div>
+          <div class="card-head"><span class="badge ${b.done ? 'status-done' : 'status-want'}">${b.done ? '達成済み' : 'これから'}</span></div>
           <h3 class="card-title font-serif">${escapeHtml(b.title)}</h3>
           ${b.doneNote ? `<p class="card-memo">${escapeHtml(b.doneNote)}</p>` : ''}
           <div class="card-foot">
@@ -1140,7 +897,7 @@
             <button class="btn btn-sm btn-danger" onclick="deleteItem('bucket','${b.id}')">削除</button>
           </div>
         </article>
-      `).join('') : `<div class="empty-state"><span class="emoji">✨</span>やりたいことがまだありません。</div>`;
+      `).join('') : `<div class="empty-state">やりたいことがまだありません。</div>`;
 
       return `
         <div class="section-banner">
@@ -1149,15 +906,10 @@
             <h2 class="section-title font-serif">ふたりでやりたいこと</h2>
             <p class="section-desc">小さな楽しみから大きな夢まで、達成しながら増やしていけます。</p>
           </div>
-          <div class="banner-actions">
-            <button class="btn btn-primary btn-sm" onclick="openBucketModal()">+ 追加</button>
-          </div>
+          <div class="banner-actions"><button class="btn btn-primary btn-sm" onclick="openBucketModal()">+ 追加</button></div>
         </div>
         <div class="summary-strip">
-          <div class="summary-top">
-            <span>達成状況</span>
-            <strong>${done} / ${total} 件（${pct}%）</strong>
-          </div>
+          <div class="summary-top"><span>達成状況</span><strong>${done} / ${total} 件（${pct}%）</strong></div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
         <div class="card-grid">${cards}</div>
@@ -1180,16 +932,16 @@
             <span class="badge ${w.bought ? 'status-done' : ''}">${w.bought ? '購入済み' : 'ほしい'}</span>
           </div>
           <h3 class="card-title font-serif">${escapeHtml(w.title)}</h3>
-          ${w.price ? `<div class="card-meta">💰 目安: ${escapeHtml(w.price)}</div>` : ''}
+          ${w.price ? `<div class="card-meta">目安: ${escapeHtml(w.price)}</div>` : ''}
           ${w.memo ? `<p class="card-memo">${escapeHtml(w.memo)}</p>` : ''}
-          ${w.url ? `<a class="card-link" href="${escapeHtml(w.url)}" target="_blank" rel="noopener">↗ 商品ページを見る</a>` : ''}
+          ${w.url ? `<a class="card-link" href="${escapeHtml(w.url)}" target="_blank" rel="noopener">商品ページを見る</a>` : ''}
           <div class="card-foot">
             <button class="btn btn-sm btn-olive" onclick="toggleBought('${w.id}')">${w.bought ? '未購入に戻す' : '買った！'}</button>
             <button class="btn btn-sm btn-soft" onclick="openWishlistModal('${w.id}')">編集</button>
             <button class="btn btn-sm btn-danger" onclick="deleteItem('wishlist','${w.id}')">削除</button>
           </div>
         </article>
-      `).join('') : `<div class="empty-state"><span class="emoji">🎁</span>ほしいものリストが空です。</div>`;
+      `).join('') : `<div class="empty-state">ほしいものリストが空です。</div>`;
 
       return `
         <div class="section-banner">
@@ -1198,9 +950,7 @@
             <h2 class="section-title font-serif">ウィッシュリスト</h2>
             <p class="section-desc">誕生日や記念日のヒント、2人で揃えたいもののメモに。</p>
           </div>
-          <div class="banner-actions">
-            <button class="btn btn-primary btn-sm" onclick="openWishlistModal()">+ 追加</button>
-          </div>
+          <div class="banner-actions"><button class="btn btn-primary btn-sm" onclick="openWishlistModal()">+ 追加</button></div>
         </div>
         <div class="filter-bar">${chips}</div>
         <div class="card-grid">${cards}</div>
@@ -1218,27 +968,27 @@
         ['recsFrom', 'me', `${state.settings.nameMe || '私'}から`],
         ['recsFrom', 'partner', `${state.settings.namePartner || '彼氏'}から`],
         ['recsKind', 'all', '全ジャンル'],
-        ['recsKind', 'music', '🎵 音楽'],
-        ['recsKind', 'work', '🎬 作品']
+        ['recsKind', 'music', '音楽'],
+        ['recsKind', 'work', '作品']
       ].map(([k, v, label]) => `<button class="chip ${filters[k] === v ? 'active' : ''}" onclick="setFilter('${k}','${v}')">${escapeHtml(label)}</button>`).join('');
 
       const cards = list.length ? list.map(r => `
         <article class="card">
           <div class="card-head">
             <span class="badge owner-${r.from}">${escapeHtml(ownerLabel(r.from))}から</span>
-            <span class="badge">${r.kind === 'music' ? '🎵 音楽' : '🎬 作品'}</span>
+            <span class="badge">${r.kind === 'music' ? '音楽' : '作品'}</span>
           </div>
           <h3 class="card-title font-serif">${escapeHtml(r.title)}</h3>
           ${r.creator ? `<div class="card-meta">${escapeHtml(r.creator)}</div>` : ''}
           ${r.note ? `<p class="card-memo">${escapeHtml(r.note)}</p>` : ''}
-          ${r.url ? `<a class="card-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">↗ リンクを開く</a>` : ''}
+          ${r.url ? `<a class="card-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">リンクを開く</a>` : ''}
           <div class="card-foot">
             <button class="btn btn-sm btn-olive" onclick="toggleRecCheck('${r.id}')">${r.checked ? 'チェック解除' : (r.kind === 'music' ? '聴いた！' : '見た！')}</button>
             <button class="btn btn-sm btn-soft" onclick="openRecModal('${r.id}')">編集</button>
             <button class="btn btn-sm btn-danger" onclick="deleteItem('recs','${r.id}')">削除</button>
           </div>
         </article>
-      `).join('') : `<div class="empty-state"><span class="emoji">🎧</span>おすすめがまだありません。</div>`;
+      `).join('') : `<div class="empty-state">おすすめがまだありません。</div>`;
 
       return `
         <div class="section-banner">
@@ -1247,19 +997,14 @@
             <h2 class="section-title font-serif">おすすめの音楽・作品</h2>
             <p class="section-desc">シェアしたい曲や映画・本・漫画を、ひとこと感想と一緒に。</p>
           </div>
-          <div class="banner-actions">
-            <button class="btn btn-primary btn-sm" onclick="openRecModal()">+ 追加</button>
-          </div>
+          <div class="banner-actions"><button class="btn btn-primary btn-sm" onclick="openRecModal()">+ 追加</button></div>
         </div>
         <div class="filter-bar">${chips}</div>
         <div class="card-grid">${cards}</div>
       `;
     }
 
-    function setFilter(key, val) {
-      filters[key] = val;
-      renderMain();
-    }
+    function setFilter(key, val) { filters[key] = val; renderMain(); }
 
     function openModal(title, bodyHtml, footHtml) {
       document.getElementById('modal-title').textContent = title;
@@ -1268,9 +1013,7 @@
       document.getElementById('modal-backdrop').classList.add('open');
     }
 
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.remove('open');
-    }
+    function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
 
     function deleteItem(collection, id) {
       state[collection] = state[collection].filter(item => item.id !== id);
@@ -1293,10 +1036,7 @@
           <div class="field"><label>参考URL</label><input id="f-url" type="url" value="${escapeHtml(item ? item.url : '')}" placeholder="https://..." /></div>
           <div class="field"><label>メモ・感想</label><textarea id="f-memo">${escapeHtml(item ? item.memo : '')}</textarea></div>
         `,
-        `
-          <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
-          <button class="btn btn-primary" onclick="savePlace('${id || ''}')">保存</button>
-        `
+        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="savePlace('${id || ''}')">保存</button>`
       );
     }
 
@@ -1330,10 +1070,7 @@
           <div class="field"><label>行った日</label><input id="v-date" type="date" value="${escapeHtml(p.visitedDate || today)}" /></div>
           <div class="field"><label>思い出・感想メモ</label><textarea id="v-memo">${escapeHtml(p.memo || '')}</textarea></div>
         `,
-        `
-          <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
-          <button class="btn btn-olive" onclick="saveVisited('${id}')">保存</button>
-        `
+        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-olive" onclick="saveVisited('${id}')">保存</button>`
       );
     }
 
@@ -1357,10 +1094,7 @@
           <div class="field"><label>内容</label><input id="b-title" type="text" value="${escapeHtml(b ? b.title : '')}" /></div>
           <div class="field"><label>達成メモ</label><textarea id="b-note">${escapeHtml(b ? b.doneNote : '')}</textarea></div>
         `,
-        `
-          <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
-          <button class="btn btn-primary" onclick="saveBucket('${id || ''}')">保存</button>
-        `
+        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="saveBucket('${id || ''}')">保存</button>`
       );
     }
 
@@ -1368,24 +1102,14 @@
       const title = document.getElementById('b-title').value.trim();
       if (!title) return showToast('内容を入力してください');
       const note = document.getElementById('b-note').value.trim();
-      if (id) {
-        const b = state.bucket.find(x => x.id === id);
-        if (b) { b.title = title; b.doneNote = note; }
-      } else {
-        state.bucket.unshift({ id: 'b_' + Date.now(), title, done: false, doneNote: note });
-      }
+      if (id) { const b = state.bucket.find(x => x.id === id); if (b) { b.title = title; b.doneNote = note; } }
+      else state.bucket.unshift({ id: 'b_' + Date.now(), title, done: false, doneNote: note });
       saveLocalAndScheduleGas();
       closeModal();
       renderMain();
     }
 
-    function toggleBucket(id) {
-      const b = state.bucket.find(x => x.id === id);
-      if (!b) return;
-      b.done = !b.done;
-      saveLocalAndScheduleGas();
-      renderMain();
-    }
+    function toggleBucket(id) { const b = state.bucket.find(x => x.id === id); if (!b) return; b.done = !b.done; saveLocalAndScheduleGas(); renderMain(); }
 
     function openWishlistModal(id = null) {
       const w = id ? state.wishlist.find(x => x.id === id) : null;
@@ -1402,10 +1126,7 @@
           <div class="field"><label>URL</label><input id="w-url" type="url" value="${escapeHtml(w ? w.url : '')}" placeholder="https://..." /></div>
           <div class="field"><label>メモ</label><textarea id="w-memo">${escapeHtml(w ? w.memo : '')}</textarea></div>
         `,
-        `
-          <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
-          <button class="btn btn-primary" onclick="saveWishlist('${id || ''}')">保存</button>
-        `
+        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="saveWishlist('${id || ''}')">保存</button>`
       );
     }
 
@@ -1428,13 +1149,7 @@
       renderMain();
     }
 
-    function toggleBought(id) {
-      const w = state.wishlist.find(x => x.id === id);
-      if (!w) return;
-      w.bought = !w.bought;
-      saveLocalAndScheduleGas();
-      renderMain();
-    }
+    function toggleBought(id) { const w = state.wishlist.find(x => x.id === id); if (!w) return; w.bought = !w.bought; saveLocalAndScheduleGas(); renderMain(); }
 
     function openRecModal(id = null) {
       const r = id ? state.recs.find(x => x.id === id) : null;
@@ -1443,8 +1158,8 @@
         `
           <div class="field"><label>タイトル</label><input id="r-title" type="text" value="${escapeHtml(r ? r.title : '')}" /></div>
           <div class="field"><label>ジャンル</label><select id="r-kind">
-            <option value="music" ${r && r.kind === 'music' ? 'selected' : ''}>🎵 音楽</option>
-            <option value="work" ${!r || r.kind === 'work' ? 'selected' : ''}>🎬 作品（映画・本・漫画・ドラマなど）</option>
+            <option value="music" ${r && r.kind === 'music' ? 'selected' : ''}>音楽</option>
+            <option value="work" ${!r || r.kind === 'work' ? 'selected' : ''}>作品（映画・本・漫画・ドラマなど）</option>
           </select></div>
           <div class="field"><label>誰からのおすすめ</label><select id="r-from">
             <option value="me" ${!r || r.from === 'me' ? 'selected' : ''}>${escapeHtml(state.settings.nameMe || '私')}</option>
@@ -1454,10 +1169,7 @@
           <div class="field"><label>URL</label><input id="r-url" type="url" value="${escapeHtml(r ? r.url : '')}" placeholder="https://..." /></div>
           <div class="field"><label>感想メモ</label><textarea id="r-note">${escapeHtml(r ? r.note : '')}</textarea></div>
         `,
-        `
-          <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
-          <button class="btn btn-primary" onclick="saveRec('${id || ''}')">保存</button>
-        `
+        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="saveRec('${id || ''}')">保存</button>`
       );
     }
 
@@ -1481,23 +1193,51 @@
       renderMain();
     }
 
-    function toggleRecCheck(id) {
-      const r = state.recs.find(x => x.id === id);
-      if (!r) return;
-      r.checked = !r.checked;
-      saveLocalAndScheduleGas();
-      renderMain();
-    }
+    function toggleRecCheck(id) { const r = state.recs.find(x => x.id === id); if (!r) return; r.checked = !r.checked; saveLocalAndScheduleGas(); renderMain(); }
 
-    function openSettingsModal(focus = '') {
-      const rows = state.settings.placeCategories.map(c => `
+    function renderCatRowsHtml(cats) {
+      return cats.map((c, idx) => `
         <div class="cat-row" data-cat-id="${escapeHtml(c.id)}">
           <input type="text" class="cat-icon" value="${escapeHtml(c.icon)}" maxlength="4" aria-label="アイコン" />
           <input type="text" class="cat-name" value="${escapeHtml(c.name)}" aria-label="カテゴリ名" />
-          <button class="btn btn-sm btn-danger" type="button" onclick="removeCatRow(this)" ${state.settings.placeCategories.length <= 1 ? 'disabled' : ''}>削除</button>
+          <div class="cat-order-btns">
+            <button class="btn btn-sm btn-soft" type="button" onclick="moveCatRow(this, -1)" ${idx === 0 ? 'disabled' : ''} title="上へ">↑</button>
+            <button class="btn btn-sm btn-soft" type="button" onclick="moveCatRow(this, 1)" ${idx === cats.length - 1 ? 'disabled' : ''} title="下へ">↓</button>
+            <button class="btn btn-sm btn-danger" type="button" onclick="removeCatRow(this)" ${cats.length <= 1 ? 'disabled' : ''}>削除</button>
+          </div>
         </div>
       `).join('');
+    }
 
+    function collectCatRowsFromDom() {
+      return Array.from(document.querySelectorAll('#cat-editor-list .cat-row')).map(r => ({
+        id: r.dataset.catId || ('cat_' + Math.random().toString(36).slice(2, 7)),
+        icon: (r.querySelector('.cat-icon').value || '⚲').trim(),
+        name: (r.querySelector('.cat-name').value || '').trim()
+      }));
+    }
+
+    function refreshCatEditorButtons() {
+      const list = document.getElementById('cat-editor-list');
+      if (!list) return;
+      Array.from(list.querySelectorAll('.cat-row')).forEach((row, idx, arr) => {
+        const btns = row.querySelectorAll('.cat-order-btns button');
+        if (btns[0]) btns[0].disabled = idx === 0;
+        if (btns[1]) btns[1].disabled = idx === arr.length - 1;
+        if (btns[2]) btns[2].disabled = arr.length <= 1;
+      });
+    }
+
+    function moveCatRow(btn, delta) {
+      const row = btn.closest('.cat-row');
+      const list = document.getElementById('cat-editor-list');
+      if (!row || !list) return;
+      if (delta < 0 && row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+      else if (delta > 0 && row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+      refreshCatEditorButtons();
+    }
+
+    function openSettingsModal(focus = '') {
       openModal(
         '設定・カテゴリ編集',
         `
@@ -1507,52 +1247,35 @@
           <hr class="modal-divider" />
           <div class="field">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <label style="margin:0;">場所カテゴリ（アイコン＋名前）</label>
+              <label style="margin:0;">場所カテゴリ（アイコン＋名前・↑↓で並び替え）</label>
               <button class="btn btn-sm btn-soft" type="button" onclick="addCatRow()">+ 追加</button>
             </div>
-            <div class="cat-list" id="cat-editor-list">${rows}</div>
+            <div class="cat-list" id="cat-editor-list">${renderCatRowsHtml(state.settings.placeCategories)}</div>
           </div>
           <hr class="modal-divider" />
           <div class="field"><label>GAS WebアプリURL（端末内に保存）</label><input id="s-gas-url" type="url" value="${escapeHtml(gasConfig.url)}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
           <div class="field"><label>合言葉 / トークン（端末内に保存）</label><input id="s-gas-token" type="password" value="${escapeHtml(gasConfig.token)}" /></div>
         `,
-        `
-          <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
-          <button class="btn btn-primary" onclick="saveSettings()">保存して同期</button>
-        `
+        `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="saveSettings()">保存して同期</button>`
       );
-      if (focus === 'categories') {
-        document.getElementById('cat-editor-list')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      if (focus === 'categories') document.getElementById('cat-editor-list')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function addCatRow() {
-      const list = document.getElementById('cat-editor-list');
-      const div = document.createElement('div');
-      div.className = 'cat-row';
-      div.dataset.catId = 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-      div.innerHTML = `
-        <input type="text" class="cat-icon" value="✨" maxlength="4" />
-        <input type="text" class="cat-name" value="" placeholder="新しいカテゴリ名" />
-        <button class="btn btn-sm btn-danger" type="button" onclick="removeCatRow(this)">削除</button>
-      `;
-      list.appendChild(div);
+      const current = collectCatRowsFromDom();
+      current.push({ id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), icon: '✦', name: '' });
+      document.getElementById('cat-editor-list').innerHTML = renderCatRowsHtml(current);
     }
 
     function removeCatRow(btn) {
       const list = document.getElementById('cat-editor-list');
       if (list.children.length <= 1) return showToast('カテゴリは最低1つ必要です');
       btn.closest('.cat-row').remove();
+      refreshCatEditorButtons();
     }
 
     function saveSettings() {
-      const rows = Array.from(document.querySelectorAll('#cat-editor-list .cat-row'));
-      const nextCats = rows.map(r => ({
-        id: r.dataset.catId || ('cat_' + Math.random().toString(36).slice(2, 7)),
-        icon: (r.querySelector('.cat-icon').value || '📍').trim(),
-        name: (r.querySelector('.cat-name').value || '').trim()
-      })).filter(c => c.name);
-
+      const nextCats = collectCatRowsFromDom().filter(c => c.name);
       if (!nextCats.length) return showToast('カテゴリ名を1つ以上入力してください');
 
       state.settings.appTitle = (document.getElementById('s-title').value || 'Our Spots & Life').trim();
@@ -1562,15 +1285,9 @@
 
       const fallbackId = nextCats[0].id;
       if (!nextCats.some(c => c.id === filters.placesCat)) filters.placesCat = 'all';
-      state.places.forEach(p => {
-        if (!nextCats.some(c => c.id === p.categoryId)) p.categoryId = fallbackId;
-      });
+      state.places.forEach(p => { if (!nextCats.some(c => c.id === p.categoryId)) p.categoryId = fallbackId; });
 
-      saveGasConfig({
-        url: document.getElementById('s-gas-url').value,
-        token: document.getElementById('s-gas-token').value
-      });
-
+      saveGasConfig({ url: document.getElementById('s-gas-url').value, token: document.getElementById('s-gas-token').value });
       saveLocalAndScheduleGas();
       closeModal();
       renderAll();
@@ -1581,16 +1298,8 @@
       const jsonText = JSON.stringify(state, null, 2);
       openModal(
         'JSONバックアップ / 復元',
-        `
-          <div class="field">
-            <label>現在のデータJSON</label>
-            <textarea id="json-box" style="min-height:200px;font-family:monospace;font-size:0.78rem;">${escapeHtml(jsonText)}</textarea>
-          </div>
-        `,
-        `
-          <button class="btn btn-soft btn-sm" onclick="copyJson()">コピー</button>
-          <button class="btn btn-primary btn-sm" onclick="importJson()">JSONを反映</button>
-        `
+        `<div class="field"><label>現在のデータJSON</label><textarea id="json-box" style="min-height:200px;font-family:monospace;font-size:0.78rem;">${escapeHtml(jsonText)}</textarea></div>`,
+        `<button class="btn btn-soft btn-sm" onclick="copyJson()">コピー</button><button class="btn btn-primary btn-sm" onclick="importJson()">JSONを反映</button>`
       );
     }
 
@@ -1607,14 +1316,10 @@
         closeModal();
         renderAll();
         showToast('JSONを反映しました');
-      } catch {
-        showToast('JSONの形式が正しくありません');
-      }
+      } catch { showToast('JSONの形式が正しくありません'); }
     }
 
-    document.getElementById('modal-backdrop').addEventListener('click', e => {
-      if (e.target.id === 'modal-backdrop') closeModal();
-    });
+    document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
 
     renderAll();
     if (gasConfig.url) syncFromGas(false);
