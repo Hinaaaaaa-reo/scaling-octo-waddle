@@ -508,6 +508,16 @@
     }
     .field textarea { min-height: 86px; resize: vertical; }
 
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cat-header label { margin: 0; }
+    .cat-header .btn { white-space: nowrap; flex-shrink: 0; }
+
     .sync-actions {
       display: flex;
       flex-wrap: wrap;
@@ -518,6 +528,7 @@
       margin: 6px 0 0;
       font-size: 0.77rem;
       color: var(--muted);
+      line-height: 1.55;
     }
 
     .modal-divider { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
@@ -1285,8 +1296,8 @@
           <div class="field"><label>パートナーの名前</label><input id="s-partner" type="text" value="${escapeHtml(state.settings.namePartner)}" /></div>
           <hr class="modal-divider" />
           <div class="field">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <label style="margin:0;">場所カテゴリ（アイコン＋名前・↑↓で並び替え）</label>
+            <div class="cat-header">
+              <label>場所カテゴリ</label>
               <button class="btn btn-sm btn-soft" type="button" onclick="addCatRow()">+ 追加</button>
             </div>
             <div class="cat-list" id="cat-editor-list">${renderCatRowsHtml(state.settings.placeCategories)}</div>
@@ -1299,7 +1310,7 @@
               <button class="btn btn-soft btn-sm" type="button" onclick="fetchLatestFromSettings()">最新情報を取得</button>
               <button class="btn btn-olive btn-sm" type="button" onclick="saveCurrentToGasFromSettings()">現在の変更を保存</button>
             </div>
-            <p class="field-note">最新情報を取得：GASの内容をアプリへ反映 ／ 現在の変更を保存：アプリの内容をGASへ送信</p>
+            <p class="field-note">最新情報を取得：GASの内容をアプリへ反映<br>現在の変更を保存：アプリの内容をGASへ送信</p>
           </div>
         `,
         `<button class="btn btn-soft" onclick="closeModal()">キャンセル</button><button class="btn btn-primary" onclick="saveSettingsOnly()">設定を保存</button>`
@@ -1368,7 +1379,10 @@
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
 
     renderAll();
-    if (gasConfig.url) setSyncStatus('', 'GAS設定済み（未取得）');
+    if (gasConfig.url) {
+      setSyncStatus('busy', '自動取得中...');
+      syncFromGas(false);
+    }
   </script>
 </body>
 </html>
