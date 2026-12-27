@@ -219,7 +219,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .chip-row {
@@ -241,6 +241,12 @@
     .chip.active {
       background: var(--accent);
       border-color: var(--accent);
+      color: #fff;
+    }
+
+    .owner-chip.active {
+      background: var(--olive);
+      border-color: var(--olive);
       color: #fff;
     }
 
@@ -286,6 +292,14 @@
       word-break: break-word;
     }
 
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
     .badge {
       display: inline-block;
       padding: 2px 8px;
@@ -295,6 +309,11 @@
       font-size: 11px;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .badge.owner {
+      background: #ece8e1;
+      color: var(--text);
     }
 
     .badge.done {
@@ -399,6 +418,12 @@
       margin: 0 0 12px;
       font-size: 15px;
       font-weight: 600;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .field {
@@ -664,6 +689,9 @@
         <button type="button" class="btn btn-primary" onclick="openItemModal('wishlist')">+ 追加</button>
       </div>
       <div class="toolbar">
+        <div class="chip-row" id="wishlist-owner-chips"></div>
+      </div>
+      <div class="toolbar">
         <div class="chip-row" id="wishlist-chips">
           <button type="button" class="chip active" data-filter="all" onclick="setFilter('wishlist', 'all')">すべて</button>
           <button type="button" class="chip" data-filter="todo" onclick="setFilter('wishlist', 'todo')">未購入</button>
@@ -700,8 +728,18 @@
           <input id="cfg-title" type="text" />
         </div>
         <div class="field">
-          <label for="cfg-sub">サブタイトル</label>
+          <label for="cfg-sub">サブタイトル（空欄なら「名前1 &amp; 名前2 の共有リスト」を自動表示）</label>
           <input id="cfg-sub" type="text" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cfg-name1">名前1（自分）</label>
+            <input id="cfg-name1" type="text" placeholder="例: 私" />
+          </div>
+          <div class="field">
+            <label for="cfg-name2">名前2（相手）</label>
+            <input id="cfg-name2" type="text" placeholder="例: 彼氏" />
+          </div>
         </div>
         <button type="button" class="btn btn-primary" onclick="saveBasicSettings()">表示設定を保存</button>
       </div>
@@ -798,6 +836,11 @@
           <input id="f-title" type="text" required />
         </div>
 
+        <div class="field" id="f-owner-wrap">
+          <label for="f-owner">誰のほしい物？</label>
+          <select id="f-owner"></select>
+        </div>
+
         <div class="field" id="f-cat-wrap">
           <label for="f-cat">カテゴリ / ジャンル</label>
           <select id="f-cat"></select>
@@ -867,7 +910,9 @@
       return {
         settings: {
           title: 'Our Notes',
-          subtitle: '私 & 彼氏 の共有リスト',
+          subtitle: '',
+          name1: '私',
+          name2: '彼氏',
           gasUrl: '',
           secretToken: '',
           placeCategories: [...DEFAULT_PLACE_CATEGORIES],
@@ -886,8 +931,15 @@
       places: 'all',
       bucket: 'all',
       wishlist: 'all',
+      wishlistOwner: 'all',
       recs: 'all'
     };
+
+    function getNames() {
+      const n1 = (state.settings.name1 || '').trim() || '私';
+      const n2 = (state.settings.name2 || '').trim() || '彼氏';
+      return { n1, n2 };
+    }
 
     function normalizeState(raw) {
       const def = createDefaultState();
@@ -978,10 +1030,34 @@
       renderSection(section);
     }
 
+    function setWishlistOwner(value) {
+      filters.wishlistOwner = value;
+      renderSection('wishlist');
+    }
+
+    function resolveOwnerLabel(ownerVal) {
+      const { n1, n2 } = getNames();
+      if (ownerVal === 'p1') return n1;
+      if (ownerVal === 'p2') return n2;
+      if (ownerVal === n1 || ownerVal === n2) return ownerVal;
+      return '';
+    }
+
+    function matchesOwnerFilter(item, ownerFilter) {
+      if (ownerFilter === 'all') return true;
+      const { n1, n2 } = getNames();
+      const raw = item.owner || '';
+      if (ownerFilter === 'p1') return raw === 'p1' || raw === n1;
+      if (ownerFilter === 'p2') return raw === 'p2' || raw === n2;
+      return true;
+    }
+
     function renderHeader() {
+      const { n1, n2 } = getNames();
       const title = state.settings.title || 'Our Notes';
+      const sub = (state.settings.subtitle || '').trim() || `${n1} & ${n2} の共有リスト`;
       document.getElementById('header-title').textContent = title;
-      document.getElementById('header-sub').textContent = state.settings.subtitle || '';
+      document.getElementById('header-sub').textContent = sub;
       document.title = title;
     }
 
@@ -997,6 +1073,20 @@
           </button>
         `).join('');
       } else {
+        if (section === 'wishlist') {
+          const { n1, n2 } = getNames();
+          const ownerWrap = document.getElementById('wishlist-owner-chips');
+          const cur = filters.wishlistOwner;
+          ownerWrap.innerHTML = [
+            { val: 'all', label: 'ふたりとも' },
+            { val: 'p1', label: n1 },
+            { val: 'p2', label: n2 }
+          ].map(o => `
+            <button type="button" class="chip owner-chip ${cur === o.val ? 'active' : ''}" onclick="setWishlistOwner('${o.val}')">
+              ${escapeHtml(o.label)}
+            </button>
+          `).join('');
+        }
         const container = document.getElementById(`${section}-chips`);
         const current = filters[section];
         container.querySelectorAll('.chip').forEach(btn => {
@@ -1013,13 +1103,14 @@
       const list = (state[section] || []).filter(item => {
         if (section === 'places' && currentFilter !== 'all' && item.category !== currentFilter) return false;
         if (section === 'recs' && currentFilter !== 'all' && item.genre !== currentFilter) return false;
+        if (section === 'wishlist' && !matchesOwnerFilter(item, filters.wishlistOwner)) return false;
         if ((section === 'bucket' || section === 'wishlist') && currentFilter !== 'all') {
           const isDone = Boolean(item.done);
           if (currentFilter === 'todo' && isDone) return false;
           if (currentFilter === 'done' && !isDone) return false;
         }
         if (query) {
-          const hay = [item.title, item.category, item.genre, item.price, item.note].join(' ').toLowerCase();
+          const hay = [item.title, item.category, item.genre, item.price, item.note, resolveOwnerLabel(item.owner)].join(' ').toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -1038,6 +1129,8 @@
             ? (item.genre || 'その他')
             : item.done ? (section === 'bucket' ? '達成済み' : '購入済み') : (section === 'bucket' ? '未達成' : '未購入');
         const badgeClass = (section === 'bucket' || section === 'wishlist') && item.done ? 'badge done' : 'badge';
+        const ownerLabel = section === 'wishlist' ? resolveOwnerLabel(item.owner) : '';
+        const ownerBadgeHtml = ownerLabel ? `<span class="badge owner">${escapeHtml(ownerLabel)}</span>` : '';
         const visitedHtml = section === 'places' && item.visitedDate
           ? `<div class="card-meta">行った日: ${escapeHtml(formatDateSlash(item.visitedDate))}</div>`
           : '';
@@ -1059,7 +1152,10 @@
           <article class="card">
             <div class="card-top">
               <h3 class="card-title">${escapeHtml(item.title)}</h3>
-              <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+              <div class="badges">
+                ${ownerBadgeHtml}
+                <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+              </div>
             </div>
             ${visitedHtml}
             ${priceHtml}
@@ -1092,11 +1188,27 @@
       document.getElementById('f-done').checked = item ? Boolean(item.done) : false;
       document.getElementById('f-note').value = item ? (item.note || '') : '';
 
+      const isWishlist = section === 'wishlist';
       const showCat = section === 'places' || section === 'recs';
+      document.getElementById('f-owner-wrap').style.display = isWishlist ? '' : 'none';
       document.getElementById('f-cat-wrap').style.display = showCat ? '' : 'none';
-      document.getElementById('f-price-wrap').style.display = section === 'wishlist' ? '' : 'none';
+      document.getElementById('f-price-wrap').style.display = isWishlist ? '' : 'none';
       document.getElementById('f-date-wrap').style.display = section === 'places' ? '' : 'none';
-      document.getElementById('f-done-wrap').style.display = (section === 'bucket' || section === 'wishlist') ? '' : 'none';
+      document.getElementById('f-done-wrap').style.display = (section === 'bucket' || isWishlist) ? '' : 'none';
+
+      if (isWishlist) {
+        const { n1, n2 } = getNames();
+        let currentOwner = 'p1';
+        if (item) {
+          currentOwner = (item.owner === 'p2' || item.owner === n2) ? 'p2' : 'p1';
+        } else if (filters.wishlistOwner === 'p2') {
+          currentOwner = 'p2';
+        }
+        document.getElementById('f-owner').innerHTML = `
+          <option value="p1" ${currentOwner === 'p1' ? 'selected' : ''}>${escapeHtml(n1)}</option>
+          <option value="p2" ${currentOwner === 'p2' ? 'selected' : ''}>${escapeHtml(n2)}</option>
+        `;
+      }
 
       if (showCat) {
         const list = section === 'places' ? state.settings.placeCategories : state.settings.recGenres;
@@ -1133,6 +1245,7 @@
       const catVal = document.getElementById('f-cat').value;
       if (section === 'places') next.category = catVal;
       if (section === 'recs') next.genre = catVal;
+      if (section === 'wishlist') next.owner = document.getElementById('f-owner').value;
 
       if (existing) {
         const idx = state[section].findIndex(x => x.id === id);
@@ -1199,6 +1312,8 @@
     function populateSettingsForm() {
       document.getElementById('cfg-title').value = state.settings.title || '';
       document.getElementById('cfg-sub').value = state.settings.subtitle || '';
+      document.getElementById('cfg-name1').value = state.settings.name1 || '私';
+      document.getElementById('cfg-name2').value = state.settings.name2 || '彼氏';
       document.getElementById('cfg-gas-url').value = state.settings.gasUrl || '';
       document.getElementById('cfg-token').value = state.settings.secretToken || '';
       renderPlaceCategoryEditor();
@@ -1208,10 +1323,12 @@
     function saveBasicSettings() {
       state.settings.title = document.getElementById('cfg-title').value.trim() || 'Our Notes';
       state.settings.subtitle = document.getElementById('cfg-sub').value.trim();
+      state.settings.name1 = document.getElementById('cfg-name1').value.trim() || '私';
+      state.settings.name2 = document.getElementById('cfg-name2').value.trim() || '彼氏';
       state.settings.gasUrl = document.getElementById('cfg-gas-url').value.trim();
       state.settings.secretToken = document.getElementById('cfg-token').value.trim();
       saveLocal();
-      renderHeader();
+      renderAll();
       showToast('表示設定を保存しました');
     }
 
