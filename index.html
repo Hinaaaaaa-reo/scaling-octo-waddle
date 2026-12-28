@@ -19,6 +19,7 @@
       --accent-dark: #5e4430;
       --olive: #5f6d56;
       --danger: #9e4747;
+      --heart: #c85a5a;
       --radius: 14px;
       --shadow: 0 6px 22px rgba(47, 42, 36, 0.05);
       --header-h: 66px;
@@ -251,6 +252,12 @@
       color: #fff;
     }
 
+    .fav-chip.active {
+      background: var(--heart);
+      border-color: var(--heart);
+      color: #fff;
+    }
+
     .search-input {
       flex: 1 1 180px;
       min-width: 0;
@@ -345,6 +352,27 @@
       font-size: 15px;
       font-weight: 600;
       word-break: break-word;
+      flex: 1;
+    }
+
+    .fav-btn {
+      border: 0;
+      background: transparent;
+      padding: 0 2px;
+      line-height: 1;
+      font-size: 18px;
+      color: #c5bbb0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s, color 0.12s;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .fav-btn.active {
+      color: var(--heart);
     }
 
     .badges {
@@ -353,6 +381,7 @@
       justify-content: flex-end;
       gap: 4px;
       flex-shrink: 0;
+      align-items: center;
     }
 
     .card-top.stacked .badges {
@@ -768,6 +797,7 @@
           <button type="button" class="chip status-chip" data-status="want" onclick="setPlaceStatus('want')">行きたい</button>
           <button type="button" class="chip status-chip" data-status="visited" onclick="setPlaceStatus('visited')">行った</button>
         </div>
+        <button type="button" class="chip fav-chip" id="places-fav-chip" onclick="togglePlaceFavFilter()">♥ お気に入りのみ</button>
       </div>
       <div class="toolbar">
         <div class="chip-row" id="places-chips"></div>
@@ -865,16 +895,16 @@
       <div class="settings-card">
         <h3>Googleスプレッドシート / GAS 同期</h3>
         <p class="sync-desc">
-          GASから最新データを読み込みます（起動時にも自動取得します）。<br>
+          URLとトークンは入力すると自動で端末に保存されます。<br>
           アプリ側の変更をスプレッドシートへ反映したいときは「現在の変更を保存」を押してください。
         </p>
         <div class="field">
           <label for="cfg-gas-url">GAS Webアプリ URL</label>
-          <input id="cfg-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <input id="cfg-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveGasConfigFromInputs()" />
         </div>
         <div class="field">
           <label for="cfg-token">共有シークレットトークン（SECRET_TOKEN）</label>
-          <input id="cfg-token" type="password" />
+          <input id="cfg-token" type="password" oninput="saveGasConfigFromInputs()" />
         </div>
         <div class="sync-actions">
           <button type="button" class="btn" onclick="pullFromGas(true)">最新情報を取得</button>
@@ -974,6 +1004,13 @@
           <input id="f-area" type="text" placeholder="例: 渋谷、京都、軽井沢" />
         </div>
 
+        <div class="field" id="f-fav-wrap">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input id="f-fav" type="checkbox" />
+            <span>♥ お気に入りにする</span>
+          </label>
+        </div>
+
         <div class="field" id="f-url-wrap">
           <label for="f-url">URL / リンク</label>
           <input id="f-url" type="url" placeholder="https://..." />
@@ -1054,18 +1091,47 @@
 
   <script>
     const STORAGE_KEY = 'shared_couple_app_v1';
+    const STORAGE_KEY_AUTH = 'shared_couple_app_auth_v1';
+
+    // 必要であればここに直接書いておくと、ブラウザの履歴消去後もずっと固定されます（空欄のままでOK）
+    const FIXED_GAS_URL = '';
+    const FIXED_SECRET_TOKEN = '';
+
     const DEFAULT_PLACE_CATEGORIES = ['カフェ', 'ごはん', '旅行', 'おでかけ', 'その他'];
     const DEFAULT_REC_GENRES = ['映画', 'ドラマ', 'アニメ', '本・漫画', '音楽', 'お店・グルメ', '動画・Podcast', 'その他'];
 
+    function loadSavedAuth() {
+      let gasUrl = FIXED_GAS_URL.trim();
+      let secretToken = FIXED_SECRET_TOKEN.trim();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_AUTH) || 'null');
+        if (saved && typeof saved === 'object') {
+          if (saved.gasUrl) gasUrl = String(saved.gasUrl).trim();
+          if (saved.secretToken) secretToken = String(saved.secretToken).trim();
+        }
+      } catch (_) {}
+      return { gasUrl, secretToken };
+    }
+
+    function persistAuth(gasUrl, secretToken) {
+      try {
+        localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify({
+          gasUrl: String(gasUrl || '').trim(),
+          secretToken: String(secretToken || '').trim()
+        }));
+      } catch (_) {}
+    }
+
     function createDefaultState() {
+      const auth = loadSavedAuth();
       return {
         settings: {
           title: 'Our Notes',
           subtitle: '',
           name1: '私',
           name2: '彼氏',
-          gasUrl: '',
-          secretToken: '',
+          gasUrl: auth.gasUrl,
+          secretToken: auth.secretToken,
           placeCategories: [...DEFAULT_PLACE_CATEGORIES],
           recGenres: [...DEFAULT_REC_GENRES]
         },
@@ -1081,6 +1147,7 @@
     const filters = {
       places: 'all',
       placesStatus: 'all',
+      placesFavOnly: false,
       bucket: 'all',
       wishlist: 'all',
       wishlistOwner: 'all',
@@ -1136,6 +1203,7 @@
 
     function normalizeState(raw) {
       const def = createDefaultState();
+      const auth = loadSavedAuth();
       const src = raw && typeof raw === 'object' ? raw : {};
       const rawSettings = src.settings && typeof src.settings === 'object' ? src.settings : {};
       const s = Object.assign({}, def.settings, rawSettings);
@@ -1144,8 +1212,8 @@
       s.subtitle = String(s.subtitle ?? '');
       s.name1 = String(s.name1 ?? '').trim() || '私';
       s.name2 = String(s.name2 ?? '').trim() || '彼氏';
-      s.gasUrl = String(s.gasUrl ?? '').trim();
-      s.secretToken = String(s.secretToken ?? '').trim();
+      s.gasUrl = String(rawSettings.gasUrl ?? '').trim() || auth.gasUrl;
+      s.secretToken = String(rawSettings.secretToken ?? '').trim() || auth.secretToken;
       s.placeCategories = parseArraySetting(rawSettings.placeCategories, DEFAULT_PLACE_CATEGORIES);
       s.recGenres = parseArraySetting(rawSettings.recGenres, DEFAULT_REC_GENRES);
 
@@ -1161,7 +1229,11 @@
     function loadLocal() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        return normalizeState(raw);
+        const normalized = normalizeState(raw);
+        if (normalized.settings.gasUrl || normalized.settings.secretToken) {
+          persistAuth(normalized.settings.gasUrl, normalized.settings.secretToken);
+        }
+        return normalized;
       } catch (_) {
         return createDefaultState();
       }
@@ -1169,6 +1241,7 @@
 
     function saveLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      persistAuth(state.settings.gasUrl, state.settings.secretToken);
     }
 
     function escapeHtml(val) {
@@ -1234,6 +1307,20 @@
       renderSection('places');
     }
 
+    function togglePlaceFavFilter() {
+      filters.placesFavOnly = !filters.placesFavOnly;
+      renderSection('places');
+    }
+
+    function togglePlaceFavorite(id) {
+      const item = (state.places || []).find(x => x.id === id);
+      if (!item) return;
+      item.favorite = !item.favorite;
+      item.updatedAt = new Date().toISOString();
+      saveLocal();
+      renderSection('places');
+    }
+
     function setWishlistOwner(value) {
       filters.wishlistOwner = value;
       renderSection('wishlist');
@@ -1281,7 +1368,7 @@
       const query = (document.getElementById(`${section}-search`).value || '').trim();
       if (query) return false;
       if (section === 'places') {
-        return filters.places === 'all' && filters.placesStatus === 'all';
+        return filters.places === 'all' && filters.placesStatus === 'all' && !filters.placesFavOnly;
       }
       if (section === 'recs') {
         return filters.recs === 'all' && filters.recsDirection === 'all';
@@ -1308,6 +1395,8 @@
           statusWrap.querySelectorAll('.chip').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.status === filters.placesStatus);
           });
+          const favBtn = document.getElementById('places-fav-chip');
+          if (favBtn) favBtn.classList.toggle('active', filters.placesFavOnly);
         }
         if (section === 'recs') {
           const { n1, n2 } = getNames();
@@ -1374,6 +1463,7 @@
           const isVisited = Boolean(item.visitedDate);
           if (filters.placesStatus === 'want' && isVisited) return false;
           if (filters.placesStatus === 'visited' && !isVisited) return false;
+          if (filters.placesFavOnly && !item.favorite) return false;
           if (currentFilter !== 'all' && item.category !== currentFilter) return false;
         }
         if (section === 'recs') {
@@ -1429,6 +1519,10 @@
           if (dirLabel) extraBadgeHtml = `<span class="badge owner">${escapeHtml(dirLabel)}</span>`;
         }
 
+        const favBtnHtml = section === 'places'
+          ? `<button type="button" class="fav-btn ${item.favorite ? 'active' : ''}" onclick="togglePlaceFavorite('${escapeHtml(item.id)}')" title="お気に入り切り替え" aria-label="お気に入り切り替え">${item.favorite ? '♥' : '♡'}</button>`
+          : '';
+
         const isStacked = section === 'wishlist' || section === 'recs';
         const topHtml = section === 'bucket'
           ? `
@@ -1453,6 +1547,7 @@
                 <h3 class="card-title">${escapeHtml(item.title)}</h3>
               </div>
               <div class="badges">
+                ${favBtnHtml}
                 ${extraBadgeHtml}
                 <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
               </div>
@@ -1638,6 +1733,7 @@
       document.getElementById('item-modal-title').textContent = item ? '編集' : '追加';
       document.getElementById('f-title').value = item ? item.title : '';
       document.getElementById('f-area').value = item ? (item.area || '') : '';
+      document.getElementById('f-fav').checked = item ? Boolean(item.favorite) : false;
       document.getElementById('f-url').value = item ? (item.url || '') : '';
       document.getElementById('f-price').value = item ? (item.price || '') : '';
       document.getElementById('f-date').value = item ? toDateInputValue(item.visitedDate) : '';
@@ -1652,6 +1748,7 @@
       document.getElementById('f-rec-from-wrap').style.display = isRecs ? '' : 'none';
       document.getElementById('f-cat-wrap').style.display = showCat ? '' : 'none';
       document.getElementById('f-area-wrap').style.display = isPlaces ? '' : 'none';
+      document.getElementById('f-fav-wrap').style.display = isPlaces ? '' : 'none';
       document.getElementById('f-price-wrap').style.display = isWishlist ? '' : 'none';
       document.getElementById('f-date-wrap').style.display = isPlaces ? '' : 'none';
       document.getElementById('f-done-wrap').style.display = (section === 'bucket' || isWishlist) ? '' : 'none';
@@ -1735,6 +1832,7 @@
       if (section === 'places') {
         next.category = catVal;
         next.area = document.getElementById('f-area').value.trim();
+        next.favorite = document.getElementById('f-fav').checked;
       }
       if (section === 'recs') {
         next.genre = catVal;
@@ -1856,6 +1954,14 @@
       renderRecGenreEditor();
     }
 
+    function saveGasConfigFromInputs() {
+      const urlInput = document.getElementById('cfg-gas-url');
+      const tokenInput = document.getElementById('cfg-token');
+      if (urlInput) state.settings.gasUrl = urlInput.value.trim();
+      if (tokenInput) state.settings.secretToken = tokenInput.value.trim();
+      saveLocal();
+    }
+
     function saveBasicSettings() {
       state.settings.title = document.getElementById('cfg-title').value.trim() || 'Our Notes';
       state.settings.subtitle = document.getElementById('cfg-sub').value.trim();
@@ -1955,13 +2061,18 @@
 
     /* GAS Sync */
     function getGasConfig() {
-      const urlInput = document.getElementById('cfg-gas-url');
-      const tokenInput = document.getElementById('cfg-token');
-      const gasUrl = (urlInput ? urlInput.value : state.settings.gasUrl || '').trim();
-      const secretToken = (tokenInput ? tokenInput.value : state.settings.secretToken || '').trim();
+      if (activeTab === 'settings') {
+        const urlInput = document.getElementById('cfg-gas-url');
+        const tokenInput = document.getElementById('cfg-token');
+        if (urlInput) state.settings.gasUrl = urlInput.value.trim();
+        if (tokenInput) state.settings.secretToken = tokenInput.value.trim();
+        saveLocal();
+      }
+      const auth = loadSavedAuth();
+      const gasUrl = (state.settings.gasUrl || auth.gasUrl || '').trim();
+      const secretToken = (state.settings.secretToken || auth.secretToken || '').trim();
       state.settings.gasUrl = gasUrl;
       state.settings.secretToken = secretToken;
-      saveLocal();
       return { gasUrl, secretToken };
     }
 
@@ -1995,6 +2106,7 @@
 
         filters.places = 'all';
         filters.placesStatus = 'all';
+        filters.placesFavOnly = false;
         filters.bucket = 'all';
         filters.wishlist = 'all';
         filters.wishlistOwner = 'all';
@@ -2006,7 +2118,7 @@
         renderAll();
         if (activeTab === 'settings') populateSettingsForm();
         if (showFeedback) {
-          showToast(`取得完了（recs: ${state.recs.length}件 / ジャンル: ${state.settings.recGenres.length}件）`);
+          showToast(`取得完了（場所: ${state.places.length}件 / おすすめ: ${state.recs.length}件）`);
         }
       } catch (err) {
         console.error('pullFromGas error:', err);
@@ -2080,7 +2192,10 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
+          const auth = loadSavedAuth();
           state = normalizeState(parsed);
+          if (!state.settings.gasUrl) state.settings.gasUrl = auth.gasUrl;
+          if (!state.settings.secretToken) state.settings.secretToken = auth.secretToken;
           saveLocal();
           renderAll();
           if (activeTab === 'settings') populateSettingsForm();
@@ -2093,6 +2208,7 @@
       e.target.value = '';
     }
 
+    populateSettingsForm();
     renderAll();
     if (state.settings.gasUrl) {
       pullFromGas(false);
