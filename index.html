@@ -303,11 +303,18 @@
       gap: 8px;
     }
 
+    .card-top.stacked {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+
     .card-title-wrap {
       display: flex;
       align-items: flex-start;
       gap: 6px;
       min-width: 0;
+      width: 100%;
     }
 
     .drag-handle {
@@ -346,6 +353,37 @@
       justify-content: flex-end;
       gap: 4px;
       flex-shrink: 0;
+    }
+
+    .card-top.stacked .badges {
+      justify-content: flex-start;
+      padding-left: 22px;
+    }
+
+    .bucket-status-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bucket-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bucket-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--olive);
+      cursor: pointer;
+      margin: 0;
     }
 
     .badge {
@@ -688,7 +726,7 @@
         </button>
         <button type="button" class="nav-btn" data-tab="wishlist" onclick="switchTab('wishlist')">
           <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-          <span>ほしい物</span>
+          <span>欲しいもの</span>
         </button>
         <button type="button" class="nav-btn" data-tab="recs" onclick="switchTab('recs')">
           <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.5L21 9.4l-4.5 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L3 9.4l6.3-.9L12 3z"/></svg>
@@ -727,7 +765,7 @@
     <!-- Bucket -->
     <section id="section-bucket" class="tab-section" style="display:none;">
       <div class="section-head">
-        <h2 class="section-title">やりたいこと</h2>
+        <h2 class="section-title">一緒にやりたいこと</h2>
         <button type="button" class="btn btn-primary" onclick="openItemModal('bucket')">+ 追加</button>
       </div>
       <div class="toolbar">
@@ -736,7 +774,7 @@
           <button type="button" class="chip" data-filter="todo" onclick="setFilter('bucket', 'todo')">未達成</button>
           <button type="button" class="chip" data-filter="done" onclick="setFilter('bucket', 'done')">達成済み</button>
         </div>
-        <input type="search" class="search-input" id="bucket-search" placeholder="やりたいことを検索..." oninput="renderSection('bucket')" />
+        <input type="search" class="search-input" id="bucket-search" placeholder="一緒にやりたいことを検索..." oninput="renderSection('bucket')" />
       </div>
       <p class="sort-hint" id="bucket-sort-hint"></p>
       <div class="grid" id="bucket-list"></div>
@@ -745,7 +783,7 @@
     <!-- Wishlist -->
     <section id="section-wishlist" class="tab-section" style="display:none;">
       <div class="section-head">
-        <h2 class="section-title">ほしい物</h2>
+        <h2 class="section-title">お互いの欲しいもの</h2>
         <button type="button" class="btn btn-primary" onclick="openItemModal('wishlist')">+ 追加</button>
       </div>
       <div class="toolbar">
@@ -757,7 +795,7 @@
           <button type="button" class="chip" data-filter="todo" onclick="setFilter('wishlist', 'todo')">未購入</button>
           <button type="button" class="chip" data-filter="done" onclick="setFilter('wishlist', 'done')">購入済み</button>
         </div>
-        <input type="search" class="search-input" id="wishlist-search" placeholder="ほしい物を検索..." oninput="renderSection('wishlist')" />
+        <input type="search" class="search-input" id="wishlist-search" placeholder="欲しいものを検索..." oninput="renderSection('wishlist')" />
       </div>
       <p class="sort-hint" id="wishlist-sort-hint"></p>
       <div class="grid" id="wishlist-list"></div>
@@ -875,7 +913,7 @@
       </button>
       <button type="button" class="bottom-btn" data-tab="wishlist" onclick="switchTab('wishlist')">
         <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-        <span>ほしい物</span>
+        <span>欲しいもの</span>
       </button>
       <button type="button" class="bottom-btn" data-tab="recs" onclick="switchTab('recs')">
         <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.5L21 9.4l-4.5 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L3 9.4l6.3-.9L12 3z"/></svg>
@@ -902,7 +940,7 @@
         </div>
 
         <div class="field" id="f-owner-wrap">
-          <label for="f-owner">誰のほしい物？</label>
+          <label for="f-owner">誰の欲しいもの？</label>
           <select id="f-owner"></select>
         </div>
 
@@ -933,9 +971,14 @@
 
         <div class="field" id="f-done-wrap">
           <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-            <input id="f-done" type="checkbox" />
-            <span>完了・購入済みにする</span>
+            <input id="f-done" type="checkbox" onchange="updateBuyerFieldVisibility()" />
+            <span id="f-done-label">達成済みにする</span>
           </label>
+        </div>
+
+        <div class="field" id="f-buyer-wrap">
+          <label for="f-buyer">購入者</label>
+          <select id="f-buyer"></select>
         </div>
 
         <div class="field">
@@ -964,6 +1007,24 @@
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('visited-modal')">キャンセル</button>
           <button type="submit" class="btn btn-primary">記録</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bought Modal -->
+  <div class="modal-backdrop" id="bought-modal" onclick="closeModalOnBackdrop(event, 'bought-modal')">
+    <div class="modal">
+      <h3>買ったよ！を記録</h3>
+      <form onsubmit="submitBoughtForm(event)">
+        <input type="hidden" id="b-id" />
+        <div class="field">
+          <label for="b-buyer">購入者</label>
+          <select id="b-buyer" required></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('bought-modal')">キャンセル</button>
+          <button type="submit" class="btn btn-primary">記録する</button>
         </div>
       </form>
     </div>
@@ -1163,12 +1224,12 @@
       renderSection('recs');
     }
 
-    function resolveOwnerLabel(ownerVal) {
+    function resolvePersonLabel(val) {
       const { n1, n2 } = getNames();
-      if (ownerVal === 'p1') return n1;
-      if (ownerVal === 'p2') return n2;
-      if (ownerVal === n1 || ownerVal === n2) return ownerVal;
-      return '';
+      if (val === 'p1') return n1;
+      if (val === 'p2') return n2;
+      if (val === n1 || val === n2) return val;
+      return val ? String(val) : '';
     }
 
     function resolveRecDirectionLabel(fromVal) {
@@ -1312,7 +1373,8 @@
             item.genre,
             item.price,
             item.note,
-            resolveOwnerLabel(item.owner),
+            resolvePersonLabel(item.owner),
+            resolvePersonLabel(item.buyer),
             resolveRecDirectionLabel(item.from)
           ].join(' ').toLowerCase();
           if (!hay.includes(query)) return false;
@@ -1336,7 +1398,7 @@
 
         let extraBadgeHtml = '';
         if (section === 'wishlist') {
-          const ownerLabel = resolveOwnerLabel(item.owner);
+          const ownerLabel = resolvePersonLabel(item.owner);
           if (ownerLabel) extraBadgeHtml = `<span class="badge owner">${escapeHtml(ownerLabel)}</span>`;
         } else if (section === 'places') {
           const isVisited = Boolean(item.visitedDate);
@@ -1346,8 +1408,42 @@
           if (dirLabel) extraBadgeHtml = `<span class="badge owner">${escapeHtml(dirLabel)}</span>`;
         }
 
+        const isStacked = section === 'wishlist' || section === 'recs';
+        const topHtml = section === 'bucket'
+          ? `
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <button type="button" class="drag-handle ${canReorder ? '' : 'disabled'}" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
+                <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              </div>
+              <div class="bucket-status-col">
+                <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+                <label class="bucket-check">
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="setBucketDone('${escapeHtml(item.id)}', this.checked)" />
+                  <span>達成</span>
+                </label>
+              </div>
+            </div>
+          `
+          : `
+            <div class="card-top ${isStacked ? 'stacked' : ''}">
+              <div class="card-title-wrap">
+                <button type="button" class="drag-handle ${canReorder ? '' : 'disabled'}" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
+                <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              </div>
+              <div class="badges">
+                ${extraBadgeHtml}
+                <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+              </div>
+            </div>
+          `;
+
         const visitedHtml = section === 'places' && item.visitedDate
           ? `<div class="card-meta">行った日: ${escapeHtml(formatDateSlash(item.visitedDate))}</div>`
+          : '';
+        const buyerLabel = section === 'wishlist' && item.done ? resolvePersonLabel(item.buyer) : '';
+        const buyerHtml = buyerLabel
+          ? `<div class="card-meta">購入者: ${escapeHtml(buyerLabel)}</div>`
           : '';
         const priceHtml = section === 'wishlist' && item.price
           ? `<div class="card-meta">目安: ${escapeHtml(item.price)}</div>`
@@ -1359,23 +1455,17 @@
 
         const extraBtn = section === 'places'
           ? `<button type="button" class="btn btn-sm" onclick="openVisitedModal('${escapeHtml(item.id)}')">行った日</button>`
-          : (section === 'bucket' || section === 'wishlist')
-            ? `<button type="button" class="btn btn-sm" onclick="toggleDone('${section}', '${escapeHtml(item.id)}')">${item.done ? '戻す' : '完了'}</button>`
+          : section === 'wishlist'
+            ? item.done
+              ? `<button type="button" class="btn btn-sm" onclick="unmarkWishlistBought('${escapeHtml(item.id)}')">戻す</button>`
+              : `<button type="button" class="btn btn-sm btn-primary" onclick="openBoughtModal('${escapeHtml(item.id)}')">買ったよ！</button>`
             : '';
 
         return `
           <article class="card" data-id="${escapeHtml(item.id)}" ${canReorder ? 'draggable="true"' : ''}>
-            <div class="card-top">
-              <div class="card-title-wrap">
-                <button type="button" class="drag-handle ${canReorder ? '' : 'disabled'}" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
-                <h3 class="card-title">${escapeHtml(item.title)}</h3>
-              </div>
-              <div class="badges">
-                ${extraBadgeHtml}
-                <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
-              </div>
-            </div>
+            ${topHtml}
             ${visitedHtml}
+            ${buyerHtml}
             ${priceHtml}
             ${urlHtml}
             ${noteHtml}
@@ -1508,6 +1598,12 @@
       ['places', 'bucket', 'wishlist', 'recs'].forEach(renderSection);
     }
 
+    function updateBuyerFieldVisibility() {
+      const section = document.getElementById('f-section').value;
+      const done = document.getElementById('f-done').checked;
+      document.getElementById('f-buyer-wrap').style.display = (section === 'wishlist' && done) ? '' : 'none';
+    }
+
     function openItemModal(section, id = '') {
       const item = id ? (state[section] || []).find(x => x.id === id) : null;
       document.getElementById('f-section').value = section;
@@ -1529,6 +1625,7 @@
       document.getElementById('f-price-wrap').style.display = isWishlist ? '' : 'none';
       document.getElementById('f-date-wrap').style.display = section === 'places' ? '' : 'none';
       document.getElementById('f-done-wrap').style.display = (section === 'bucket' || isWishlist) ? '' : 'none';
+      document.getElementById('f-done-label').textContent = isWishlist ? '購入済みにする' : '達成済みにする';
 
       if (isWishlist) {
         const { n1, n2 } = getNames();
@@ -1542,7 +1639,19 @@
           <option value="p1" ${currentOwner === 'p1' ? 'selected' : ''}>${escapeHtml(n1)}</option>
           <option value="p2" ${currentOwner === 'p2' ? 'selected' : ''}>${escapeHtml(n2)}</option>
         `;
+
+        let currentBuyer = '';
+        if (item && item.buyer) {
+          if (item.buyer === 'p1' || item.buyer === n1) currentBuyer = 'p1';
+          else if (item.buyer === 'p2' || item.buyer === n2) currentBuyer = 'p2';
+        }
+        document.getElementById('f-buyer').innerHTML = `
+          <option value="" ${currentBuyer === '' ? 'selected' : ''}>未設定</option>
+          <option value="p1" ${currentBuyer === 'p1' ? 'selected' : ''}>${escapeHtml(n1)}</option>
+          <option value="p2" ${currentBuyer === 'p2' ? 'selected' : ''}>${escapeHtml(n2)}</option>
+        `;
       }
+      updateBuyerFieldVisibility();
 
       if (isRecs) {
         const { n1, n2 } = getNames();
@@ -1598,7 +1707,10 @@
         next.genre = catVal;
         next.from = document.getElementById('f-rec-from').value;
       }
-      if (section === 'wishlist') next.owner = document.getElementById('f-owner').value;
+      if (section === 'wishlist') {
+        next.owner = document.getElementById('f-owner').value;
+        next.buyer = next.done ? document.getElementById('f-buyer').value : '';
+      }
 
       if (existing) {
         const idx = state[section].findIndex(x => x.id === id);
@@ -1636,13 +1748,51 @@
       showToast('行った日を記録しました');
     }
 
-    function toggleDone(section, id) {
-      const item = (state[section] || []).find(x => x.id === id);
+    function openBoughtModal(id) {
+      const item = (state.wishlist || []).find(x => x.id === id);
       if (!item) return;
-      item.done = !item.done;
+      const { n1, n2 } = getNames();
+      document.getElementById('b-id').value = id;
+      const defaultBuyer = (item.buyer === 'p2' || item.buyer === n2) ? 'p2' : 'p1';
+      document.getElementById('b-buyer').innerHTML = `
+        <option value="p1" ${defaultBuyer === 'p1' ? 'selected' : ''}>${escapeHtml(n1)}</option>
+        <option value="p2" ${defaultBuyer === 'p2' ? 'selected' : ''}>${escapeHtml(n2)}</option>
+      `;
+      document.getElementById('bought-modal').classList.add('open');
+    }
+
+    function submitBoughtForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('b-id').value;
+      const buyer = document.getElementById('b-buyer').value;
+      const item = (state.wishlist || []).find(x => x.id === id);
+      if (!item) return;
+      item.done = true;
+      item.buyer = buyer;
       item.updatedAt = new Date().toISOString();
       saveLocal();
-      renderSection(section);
+      closeModal('bought-modal');
+      renderSection('wishlist');
+      showToast(`買ったよ！を記録しました（${resolvePersonLabel(buyer)}）`);
+    }
+
+    function unmarkWishlistBought(id) {
+      const item = (state.wishlist || []).find(x => x.id === id);
+      if (!item) return;
+      item.done = false;
+      item.buyer = '';
+      item.updatedAt = new Date().toISOString();
+      saveLocal();
+      renderSection('wishlist');
+    }
+
+    function setBucketDone(id, isDone) {
+      const item = (state.bucket || []).find(x => x.id === id);
+      if (!item) return;
+      item.done = Boolean(isDone);
+      item.updatedAt = new Date().toISOString();
+      saveLocal();
+      renderSection('bucket');
     }
 
     function deleteItem(section, id) {
