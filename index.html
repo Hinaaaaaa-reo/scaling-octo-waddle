@@ -442,6 +442,20 @@
       word-break: break-word;
     }
 
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-meta-row a {
+      margin-left: 2px;
+      white-space: nowrap;
+    }
+
     .card-note {
       margin: 0;
       font-size: 13px;
@@ -1540,19 +1554,28 @@
               </div>
             </div>
           `
-          : `
-            <div class="card-top ${isStacked ? 'stacked' : ''}">
-              <div class="card-title-wrap">
-                <button type="button" class="drag-handle ${canReorder ? '' : 'disabled'}" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
-                <h3 class="card-title">${escapeHtml(item.title)}</h3>
-              </div>
-              <div class="badges">
+          : section === 'places'
+            ? `
+              <div class="card-top">
+                <div class="card-title-wrap">
+                  <button type="button" class="drag-handle ${canReorder ? '' : 'disabled'}" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
+                  <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                </div>
                 ${favBtnHtml}
-                ${extraBadgeHtml}
-                <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
               </div>
-            </div>
-          `;
+            `
+            : `
+              <div class="card-top ${isStacked ? 'stacked' : ''}">
+                <div class="card-title-wrap">
+                  <button type="button" class="drag-handle ${canReorder ? '' : 'disabled'}" title="ドラッグして並べ替え" aria-label="ドラッグして並べ替え">⋮⋮</button>
+                  <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                </div>
+                <div class="badges">
+                  ${extraBadgeHtml}
+                  <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+                </div>
+              </div>
+            `;
 
         const visitedHtml = section === 'places' && item.visitedDate
           ? `<div class="card-meta">行った日: ${escapeHtml(formatDateSlash(item.visitedDate))}</div>`
@@ -1564,9 +1587,17 @@
         const priceHtml = section === 'wishlist' && item.price
           ? `<div class="card-meta">目安: ${escapeHtml(item.price)}</div>`
           : '';
-        const urlHtml = item.url
-          ? `<div class="card-meta"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">リンクを開く</a></div>`
-          : '';
+        const urlHtml = section === 'places'
+          ? `
+            <div class="card-meta-row">
+              ${extraBadgeHtml}
+              <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+              ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">リンクを開く</a>` : ''}
+            </div>
+          `
+          : item.url
+            ? `<div class="card-meta"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">リンクを開く</a></div>`
+            : '';
         const noteHtml = item.note ? `<p class="card-note">${escapeHtml(item.note)}</p>` : '';
 
         const extraBtn = section === 'places'
