@@ -426,7 +426,22 @@
       padding-top: 6px;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
+    }
+
+    .card-area {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Buttons & Inputs */
@@ -756,7 +771,7 @@
       </div>
       <div class="toolbar">
         <div class="chip-row" id="places-chips"></div>
-        <input type="search" class="search-input" id="places-search" placeholder="場所を検索..." oninput="renderSection('places')" />
+        <input type="search" class="search-input" id="places-search" placeholder="場所・エリアを検索..." oninput="renderSection('places')" />
       </div>
       <p class="sort-hint" id="places-sort-hint"></p>
       <div class="grid" id="places-list"></div>
@@ -952,6 +967,11 @@
         <div class="field" id="f-cat-wrap">
           <label for="f-cat">カテゴリ / ジャンル</label>
           <select id="f-cat"></select>
+        </div>
+
+        <div class="field" id="f-area-wrap">
+          <label for="f-area">エリア</label>
+          <input id="f-area" type="text" placeholder="例: 渋谷、京都、軽井沢" />
         </div>
 
         <div class="field" id="f-url-wrap">
@@ -1370,6 +1390,7 @@
           const hay = [
             item.title,
             item.category,
+            item.area,
             item.genre,
             item.price,
             item.note,
@@ -1461,6 +1482,11 @@
               : `<button type="button" class="btn btn-sm btn-primary" onclick="openBoughtModal('${escapeHtml(item.id)}')">買ったよ！</button>`
             : '';
 
+        const areaText = section === 'places' && item.area ? String(item.area).trim() : '';
+        const areaHtml = areaText
+          ? `<span class="card-area" title="エリア: ${escapeHtml(areaText)}">📍 ${escapeHtml(areaText)}</span>`
+          : '';
+
         return `
           <article class="card" data-id="${escapeHtml(item.id)}" ${canReorder ? 'draggable="true"' : ''}>
             ${topHtml}
@@ -1473,6 +1499,7 @@
               ${extraBtn}
               <button type="button" class="btn btn-sm" onclick="openItemModal('${section}', '${escapeHtml(item.id)}')">編集</button>
               <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${section}', '${escapeHtml(item.id)}')">削除</button>
+              ${areaHtml}
             </div>
           </article>
         `;
@@ -1610,20 +1637,23 @@
       document.getElementById('f-id').value = item ? item.id : '';
       document.getElementById('item-modal-title').textContent = item ? '編集' : '追加';
       document.getElementById('f-title').value = item ? item.title : '';
+      document.getElementById('f-area').value = item ? (item.area || '') : '';
       document.getElementById('f-url').value = item ? (item.url || '') : '';
       document.getElementById('f-price').value = item ? (item.price || '') : '';
       document.getElementById('f-date').value = item ? toDateInputValue(item.visitedDate) : '';
       document.getElementById('f-done').checked = item ? Boolean(item.done) : false;
       document.getElementById('f-note').value = item ? (item.note || '') : '';
 
+      const isPlaces = section === 'places';
       const isWishlist = section === 'wishlist';
       const isRecs = section === 'recs';
-      const showCat = section === 'places' || isRecs;
+      const showCat = isPlaces || isRecs;
       document.getElementById('f-owner-wrap').style.display = isWishlist ? '' : 'none';
       document.getElementById('f-rec-from-wrap').style.display = isRecs ? '' : 'none';
       document.getElementById('f-cat-wrap').style.display = showCat ? '' : 'none';
+      document.getElementById('f-area-wrap').style.display = isPlaces ? '' : 'none';
       document.getElementById('f-price-wrap').style.display = isWishlist ? '' : 'none';
-      document.getElementById('f-date-wrap').style.display = section === 'places' ? '' : 'none';
+      document.getElementById('f-date-wrap').style.display = isPlaces ? '' : 'none';
       document.getElementById('f-done-wrap').style.display = (section === 'bucket' || isWishlist) ? '' : 'none';
       document.getElementById('f-done-label').textContent = isWishlist ? '購入済みにする' : '達成済みにする';
 
@@ -1670,8 +1700,8 @@
       }
 
       if (showCat) {
-        const list = section === 'places' ? state.settings.placeCategories : state.settings.recGenres;
-        const current = item ? (section === 'places' ? item.category : item.genre) : list[0];
+        const list = isPlaces ? state.settings.placeCategories : state.settings.recGenres;
+        const current = item ? (isPlaces ? item.category : item.genre) : list[0];
         const options = [...list];
         if (current && !options.includes(current)) options.unshift(current);
         document.getElementById('f-cat').innerHTML = options.map(opt =>
@@ -1702,7 +1732,10 @@
       };
 
       const catVal = document.getElementById('f-cat').value;
-      if (section === 'places') next.category = catVal;
+      if (section === 'places') {
+        next.category = catVal;
+        next.area = document.getElementById('f-area').value.trim();
+      }
       if (section === 'recs') {
         next.genre = catVal;
         next.from = document.getElementById('f-rec-from').value;
