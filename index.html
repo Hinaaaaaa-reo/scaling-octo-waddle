@@ -770,6 +770,9 @@
         <button type="button" class="btn btn-primary" onclick="openItemModal('recs')">+ 追加</button>
       </div>
       <div class="toolbar">
+        <div class="chip-row" id="recs-direction-chips"></div>
+      </div>
+      <div class="toolbar">
         <div class="chip-row" id="recs-chips"></div>
         <input type="search" class="search-input" id="recs-search" placeholder="おすすめを検索..." oninput="renderSection('recs')" />
       </div>
@@ -903,6 +906,11 @@
           <select id="f-owner"></select>
         </div>
 
+        <div class="field" id="f-rec-from-wrap">
+          <label for="f-rec-from">誰から誰へのおすすめ？</label>
+          <select id="f-rec-from"></select>
+        </div>
+
         <div class="field" id="f-cat-wrap">
           <label for="f-cat">カテゴリ / ジャンル</label>
           <select id="f-cat"></select>
@@ -995,7 +1003,8 @@
       bucket: 'all',
       wishlist: 'all',
       wishlistOwner: 'all',
-      recs: 'all'
+      recs: 'all',
+      recsDirection: 'all'
     };
 
     const dragState = {
@@ -1149,11 +1158,23 @@
       renderSection('wishlist');
     }
 
+    function setRecDirection(value) {
+      filters.recsDirection = value;
+      renderSection('recs');
+    }
+
     function resolveOwnerLabel(ownerVal) {
       const { n1, n2 } = getNames();
       if (ownerVal === 'p1') return n1;
       if (ownerVal === 'p2') return n2;
       if (ownerVal === n1 || ownerVal === n2) return ownerVal;
+      return '';
+    }
+
+    function resolveRecDirectionLabel(fromVal) {
+      const { n1, n2 } = getNames();
+      if (fromVal === 'p1' || fromVal === n1) return `${n1} → ${n2}`;
+      if (fromVal === 'p2' || fromVal === n2) return `${n2} → ${n1}`;
       return '';
     }
 
@@ -1166,6 +1187,15 @@
       return true;
     }
 
+    function matchesRecDirectionFilter(item, dirFilter) {
+      if (dirFilter === 'all') return true;
+      const { n1, n2 } = getNames();
+      const raw = item.from || '';
+      if (dirFilter === 'p1') return raw === 'p1' || raw === n1;
+      if (dirFilter === 'p2') return raw === 'p2' || raw === n2;
+      return true;
+    }
+
     function isReorderEnabled(section) {
       const query = (document.getElementById(`${section}-search`).value || '').trim();
       if (query) return false;
@@ -1173,7 +1203,7 @@
         return filters.places === 'all' && filters.placesStatus === 'all';
       }
       if (section === 'recs') {
-        return filters.recs === 'all';
+        return filters.recs === 'all' && filters.recsDirection === 'all';
       }
       if (section === 'wishlist') {
         return filters.wishlist === 'all' && filters.wishlistOwner === 'all';
@@ -1197,6 +1227,20 @@
           statusWrap.querySelectorAll('.chip').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.status === filters.placesStatus);
           });
+        }
+        if (section === 'recs') {
+          const { n1, n2 } = getNames();
+          const dirWrap = document.getElementById('recs-direction-chips');
+          const cur = filters.recsDirection;
+          dirWrap.innerHTML = [
+            { val: 'all', label: 'ふたりとも' },
+            { val: 'p1', label: `${n1} → ${n2}` },
+            { val: 'p2', label: `${n2} → ${n1}` }
+          ].map(o => `
+            <button type="button" class="chip owner-chip ${cur === o.val ? 'active' : ''}" onclick="setRecDirection('${o.val}')">
+              ${escapeHtml(o.label)}
+            </button>
+          `).join('');
         }
         const list = section === 'places' ? state.settings.placeCategories : state.settings.recGenres;
         const container = document.getElementById(`${section}-chips`);
@@ -1251,7 +1295,10 @@
           if (filters.placesStatus === 'visited' && !isVisited) return false;
           if (currentFilter !== 'all' && item.category !== currentFilter) return false;
         }
-        if (section === 'recs' && currentFilter !== 'all' && item.genre !== currentFilter) return false;
+        if (section === 'recs') {
+          if (!matchesRecDirectionFilter(item, filters.recsDirection)) return false;
+          if (currentFilter !== 'all' && item.genre !== currentFilter) return false;
+        }
         if (section === 'wishlist' && !matchesOwnerFilter(item, filters.wishlistOwner)) return false;
         if ((section === 'bucket' || section === 'wishlist') && currentFilter !== 'all') {
           const isDone = Boolean(item.done);
@@ -1259,7 +1306,15 @@
           if (currentFilter === 'done' && !isDone) return false;
         }
         if (query) {
-          const hay = [item.title, item.category, item.genre, item.price, item.note, resolveOwnerLabel(item.owner)].join(' ').toLowerCase();
+          const hay = [
+            item.title,
+            item.category,
+            item.genre,
+            item.price,
+            item.note,
+            resolveOwnerLabel(item.owner),
+            resolveRecDirectionLabel(item.from)
+          ].join(' ').toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -1286,6 +1341,9 @@
         } else if (section === 'places') {
           const isVisited = Boolean(item.visitedDate);
           extraBadgeHtml = `<span class="badge ${isVisited ? 'done' : 'owner'}">${isVisited ? '行った' : '行きたい'}</span>`;
+        } else if (section === 'recs') {
+          const dirLabel = resolveRecDirectionLabel(item.from);
+          if (dirLabel) extraBadgeHtml = `<span class="badge owner">${escapeHtml(dirLabel)}</span>`;
         }
 
         const visitedHtml = section === 'places' && item.visitedDate
@@ -1463,8 +1521,10 @@
       document.getElementById('f-note').value = item ? (item.note || '') : '';
 
       const isWishlist = section === 'wishlist';
-      const showCat = section === 'places' || section === 'recs';
+      const isRecs = section === 'recs';
+      const showCat = section === 'places' || isRecs;
       document.getElementById('f-owner-wrap').style.display = isWishlist ? '' : 'none';
+      document.getElementById('f-rec-from-wrap').style.display = isRecs ? '' : 'none';
       document.getElementById('f-cat-wrap').style.display = showCat ? '' : 'none';
       document.getElementById('f-price-wrap').style.display = isWishlist ? '' : 'none';
       document.getElementById('f-date-wrap').style.display = section === 'places' ? '' : 'none';
@@ -1481,6 +1541,22 @@
         document.getElementById('f-owner').innerHTML = `
           <option value="p1" ${currentOwner === 'p1' ? 'selected' : ''}>${escapeHtml(n1)}</option>
           <option value="p2" ${currentOwner === 'p2' ? 'selected' : ''}>${escapeHtml(n2)}</option>
+        `;
+      }
+
+      if (isRecs) {
+        const { n1, n2 } = getNames();
+        let currentFrom = '';
+        if (item && item.from) {
+          if (item.from === 'p1' || item.from === n1) currentFrom = 'p1';
+          else if (item.from === 'p2' || item.from === n2) currentFrom = 'p2';
+        } else if (filters.recsDirection === 'p1' || filters.recsDirection === 'p2') {
+          currentFrom = filters.recsDirection;
+        }
+        document.getElementById('f-rec-from').innerHTML = `
+          <option value="" ${currentFrom === '' ? 'selected' : ''}>未設定</option>
+          <option value="p1" ${currentFrom === 'p1' ? 'selected' : ''}>${escapeHtml(n1)} → ${escapeHtml(n2)}</option>
+          <option value="p2" ${currentFrom === 'p2' ? 'selected' : ''}>${escapeHtml(n2)} → ${escapeHtml(n1)}</option>
         `;
       }
 
@@ -1518,7 +1594,10 @@
 
       const catVal = document.getElementById('f-cat').value;
       if (section === 'places') next.category = catVal;
-      if (section === 'recs') next.genre = catVal;
+      if (section === 'recs') {
+        next.genre = catVal;
+        next.from = document.getElementById('f-rec-from').value;
+      }
       if (section === 'wishlist') next.owner = document.getElementById('f-owner').value;
 
       if (existing) {
@@ -1737,6 +1816,7 @@
         filters.wishlist = 'all';
         filters.wishlistOwner = 'all';
         filters.recs = 'all';
+        filters.recsDirection = 'all';
 
         state = incoming;
         saveLocal();
