@@ -631,6 +631,9 @@
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
       white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -1002,6 +1005,39 @@
       touchActive: false
     };
 
+    function parseArraySetting(val, fallback) {
+      if (Array.isArray(val)) {
+        const cleaned = val.map(v => String(v || '').trim()).filter(Boolean);
+        return cleaned.length ? cleaned : [...fallback];
+      }
+      if (typeof val === 'string' && val.trim()) {
+        try {
+          const parsed = JSON.parse(val);
+          if (Array.isArray(parsed)) {
+            const cleaned = parsed.map(v => String(v || '').trim()).filter(Boolean);
+            if (cleaned.length) return cleaned;
+          }
+        } catch (_) {}
+        const split = val.split(',').map(v => v.trim()).filter(Boolean);
+        if (split.length) return split;
+      }
+      return [...fallback];
+    }
+
+    function normalizeList(val) {
+      if (!Array.isArray(val)) return [];
+      return val.map(item => {
+        if (typeof item === 'string') {
+          try {
+            return JSON.parse(item);
+          } catch (_) {
+            return null;
+          }
+        }
+        return item && typeof item === 'object' ? item : null;
+      }).filter(Boolean);
+    }
+
     function getNames() {
       const n1 = (state.settings.name1 || '').trim() || '私';
       const n2 = (state.settings.name2 || '').trim() || '彼氏';
@@ -1010,19 +1046,25 @@
 
     function normalizeState(raw) {
       const def = createDefaultState();
-      const s = Object.assign({}, def.settings, raw && raw.settings ? raw.settings : {});
-      if (!Array.isArray(s.placeCategories) || s.placeCategories.length === 0) {
-        s.placeCategories = [...DEFAULT_PLACE_CATEGORIES];
-      }
-      if (!Array.isArray(s.recGenres) || s.recGenres.length === 0) {
-        s.recGenres = [...DEFAULT_REC_GENRES];
-      }
+      const src = raw && typeof raw === 'object' ? raw : {};
+      const rawSettings = src.settings && typeof src.settings === 'object' ? src.settings : {};
+      const s = Object.assign({}, def.settings, rawSettings);
+
+      s.title = String(s.title ?? '').trim() || 'Our Notes';
+      s.subtitle = String(s.subtitle ?? '');
+      s.name1 = String(s.name1 ?? '').trim() || '私';
+      s.name2 = String(s.name2 ?? '').trim() || '彼氏';
+      s.gasUrl = String(s.gasUrl ?? '').trim();
+      s.secretToken = String(s.secretToken ?? '').trim();
+      s.placeCategories = parseArraySetting(rawSettings.placeCategories, DEFAULT_PLACE_CATEGORIES);
+      s.recGenres = parseArraySetting(rawSettings.recGenres, DEFAULT_REC_GENRES);
+
       return {
         settings: s,
-        places: Array.isArray(raw && raw.places) ? raw.places : [],
-        bucket: Array.isArray(raw && raw.bucket) ? raw.bucket : [],
-        wishlist: Array.isArray(raw && raw.wishlist) ? raw.wishlist : [],
-        recs: Array.isArray(raw && raw.recs) ? raw.recs : []
+        places: normalizeList(src.places),
+        bucket: normalizeList(src.bucket),
+        wishlist: normalizeList(src.wishlist),
+        recs: normalizeList(src.recs)
       };
     }
 
@@ -1073,7 +1115,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function switchTab(tab) {
@@ -1669,20 +1711,42 @@
       }
       try {
         const sep = gasUrl.includes('?') ? '&' : '?';
-        const res = await fetch(`${gasUrl}${sep}action=getAll&token=${encodeURIComponent(secretToken)}`);
-        const json = await res.json();
-        if (!json || json.ok === false) {
-          throw new Error(json && json.error ? json.error : '取得に失敗しました');
+        const url = `${gasUrl}${sep}action=getAll&token=${encodeURIComponent(secretToken)}&_ts=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store' });
+        const text = await res.text();
+
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (_) {
+          throw new Error(`JSONではない応答: ${text.slice(0, 80)}`);
         }
-        const incoming = normalizeState(json.data || json);
+
+        if (!res.ok || !json || json.ok === false) {
+          throw new Error(json && json.error ? json.error : `HTTP ${res.status}`);
+        }
+
+        const payload = json.data && typeof json.data === 'object' ? json.data : json;
+        const incoming = normalizeState(payload);
         incoming.settings.gasUrl = gasUrl;
         incoming.settings.secretToken = secretToken;
+
+        filters.places = 'all';
+        filters.placesStatus = 'all';
+        filters.bucket = 'all';
+        filters.wishlist = 'all';
+        filters.wishlistOwner = 'all';
+        filters.recs = 'all';
+
         state = incoming;
         saveLocal();
         renderAll();
         if (activeTab === 'settings') populateSettingsForm();
-        if (showFeedback) showToast('最新情報を取得しました');
+        if (showFeedback) {
+          showToast(`取得完了（recs: ${state.recs.length}件 / ジャンル: ${state.settings.recGenres.length}件）`);
+        }
       } catch (err) {
+        console.error('pullFromGas error:', err);
         if (showFeedback) showToast(`取得エラー: ${err.message}`);
       }
     }
@@ -1698,7 +1762,14 @@
           action: 'saveAll',
           token: secretToken,
           data: {
-            settings: state.settings,
+            settings: {
+              title: state.settings.title,
+              subtitle: state.settings.subtitle,
+              name1: state.settings.name1,
+              name2: state.settings.name2,
+              placeCategories: state.settings.placeCategories,
+              recGenres: state.settings.recGenres
+            },
             places: state.places,
             bucket: state.bucket,
             wishlist: state.wishlist,
@@ -1710,12 +1781,21 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const json = await res.json();
-        if (!json || json.ok === false) {
-          throw new Error(json && json.error ? json.error : '保存に失敗しました');
+        const text = await res.text();
+
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (_) {
+          throw new Error(`JSONではない応答: ${text.slice(0, 80)}`);
+        }
+
+        if (!res.ok || !json || json.ok === false) {
+          throw new Error(json && json.error ? json.error : `HTTP ${res.status}`);
         }
         showToast('現在の変更を保存しました');
       } catch (err) {
+        console.error('pushToGas error:', err);
         showToast(`保存エラー: ${err.message}`);
       }
     }
