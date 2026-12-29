@@ -101,40 +101,62 @@
       width: fit-content;
     }
 
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-top: 1px solid #e7e2da;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
 
     .nav-tab {
-      border: 1px solid rgba(43, 39, 37, 0.14);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+      border: none;
+      background: transparent;
+      color: #7c746c;
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.72rem;
       font-weight: 500;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      line-height: 1.15;
     }
 
-    .nav-tab:hover {
-      transform: translateY(-1px);
-      background: #ffffff;
+    .nav-tab svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .nav-tab.active {
-      background: var(--accent-red);
-      color: #ffffff;
-      border-color: var(--accent-red);
+      color: var(--accent-red);
+      font-weight: 700;
     }
 
     .container {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 24px 20px 80px;
+      padding: 24px 20px 104px;
     }
 
     .section-header {
@@ -143,7 +165,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-title {
@@ -153,6 +175,39 @@
       font-size: clamp(1.45rem, 2.8vw, 1.9rem);
       color: var(--heading-gray);
       letter-spacing: 0.02em;
+    }
+
+    /* おすすめ／気になるのノートインデックス */
+    .index-tabs {
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--line);
+      padding-left: 4px;
+      margin-bottom: 16px;
+    }
+
+    .index-tab {
+      position: relative;
+      border: 1.5px solid var(--line);
+      border-bottom: none;
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 8px 18px 7px;
+      border-radius: 14px 14px 0 0;
+      font-family: var(--hand-font);
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transform: translateY(2px);
+    }
+
+    .index-tab.active {
+      background: var(--surface);
+      color: var(--accent-red);
+      border-color: rgba(213, 52, 94, 0.35);
+      border-bottom: 2px solid var(--surface);
+      z-index: 2;
     }
 
     .toolbar {
@@ -211,13 +266,6 @@
       border-radius: 8px;
     }
 
-    .sub-segments {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -270,6 +318,14 @@
       line-height: 1;
     }
 
+    .place-inline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
     .card-memo {
       margin: 0;
       font-size: 0.9rem;
@@ -283,10 +339,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: auto;
       padding-top: 8px;
       border-top: 1px dashed var(--line);
       font-size: 0.82rem;
+    }
+
+    .card-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
     }
 
     .badge-group {
@@ -305,10 +369,24 @@
       border: 1px solid var(--line);
     }
 
+    .owner-badge {
+      background: rgba(213, 52, 94, 0.12);
+      border-color: rgba(213, 52, 94, 0.32);
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
     .area-badge {
       background: rgba(252, 213, 117, 0.35);
       border-color: rgba(213, 52, 94, 0.25);
       color: #4a3520;
+    }
+
+    .price-badge {
+      background: #fff8e7;
+      border-color: #e6cf8b;
+      color: #5b4614;
+      font-weight: 700;
     }
 
     .card-actions {
@@ -316,6 +394,16 @@
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
+    }
+
+    .inline-action-select {
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
     }
 
     .link-anchor {
@@ -343,8 +431,64 @@
       padding: 20px;
       box-shadow: var(--shadow);
       display: grid;
-      gap: 14px;
-      max-width: 680px;
+      gap: 16px;
+      max-width: 720px;
+    }
+
+    .sync-guide {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .sync-guide strong {
+      color: var(--accent-red);
+    }
+
+    .category-editor {
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .category-editor-title {
+      margin: 0;
+      font-family: var(--hand-font);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--heading-gray);
+    }
+
+    .cat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+
+    .cat-pill button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.9rem;
+      line-height: 1;
     }
 
     .field {
@@ -439,13 +583,6 @@
         <h1 class="brand-title">Our Notes</h1>
         <p class="brand-subtitle" id="brand-subtitle">私&amp;彼氏の共有リスト</p>
       </div>
-      <nav class="nav-tabs" aria-label="メニュー">
-        <button class="nav-tab active" data-tab="places">一緒に行きたい場所</button>
-        <button class="nav-tab" data-tab="bucket">一緒にやりたいこと</button>
-        <button class="nav-tab" data-tab="wishlist">お互いの欲しいもの</button>
-        <button class="nav-tab" data-tab="recs">お互いのおすすめ</button>
-        <button class="nav-tab" data-tab="settings">設定</button>
-      </nav>
     </div>
   </header>
 
@@ -453,17 +590,21 @@
     <div class="section-header">
       <h2 class="section-title" id="section-title">一緒に行きたい場所</h2>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span class="status-text" id="sync-status">ローカル保存中</span>
-        <button class="btn small" id="btn-sync">同期</button>
         <button class="btn primary small" id="btn-add">+ 追加</button>
       </div>
     </div>
 
+    <div id="rec-segments" class="index-tabs" role="tablist" aria-label="おすすめ区分" style="display:none;"></div>
     <div id="view-toolbar" class="toolbar"></div>
-    <div id="rec-segments" class="sub-segments" style="display:none;"></div>
     <div id="cards-container" class="cards-grid"></div>
 
     <section id="settings-view" class="settings-panel" style="display:none;">
+      <div class="sync-guide">
+        <strong>スプレッドシート連携の向き：</strong><br />
+        このアプリは<strong>この端末（ブラウザ）からGASへ書き込む（送信・保存）</strong>のが基本です。
+        「GASから読み込む（最新化）」を押すとスプレッドシート側の内容を取り込みます。
+      </div>
+
       <div class="field-row">
         <div class="field">
           <label for="cfg-name1">あなたの名前</label>
@@ -475,20 +616,84 @@
         </div>
       </div>
       <div class="field">
-        <label for="cfg-gas-url">GAS Webアプリ URL</label>
+        <label for="cfg-gas-url">GAS Webアプリ URL（書き込み先・読み込み元）</label>
         <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <div class="field">
         <label for="cfg-token">同期トークン（任意）</label>
         <input type="text" id="cfg-token" placeholder="合言葉やトークン" />
       </div>
+
+      <div class="category-editor">
+        <h3 class="category-editor-title">カテゴリ設定（場所・やりたい・おすすめ）</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="cfg-cat-tab">対象タブ</label>
+            <select id="cfg-cat-tab">
+              <option value="places">場所</option>
+              <option value="bucket">やりたい</option>
+              <option value="recs">おすすめ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfg-cat-input">新しいカテゴリ</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="cfg-cat-input" placeholder="例: 温泉・映画" />
+              <button type="button" class="btn small" id="btn-add-cat">追加</button>
+            </div>
+          </div>
+        </div>
+        <div class="cat-list" id="cfg-cat-list"></div>
+      </div>
+
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
         <button class="btn primary" id="btn-save-settings">設定を保存</button>
-        <button class="btn" id="btn-test-sync">接続テスト＆同期</button>
+        <button class="btn" id="btn-push-sync">GASへ書き込む（送信）</button>
+        <button class="btn" id="btn-pull-sync">GASから読み込む（最新化）</button>
         <span class="status-text" id="settings-msg"></span>
       </div>
     </section>
   </main>
+
+  <nav class="bottom-nav" aria-label="メニュー">
+    <div class="bottom-nav-inner">
+      <button class="nav-tab active" data-tab="places">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z" />
+          <circle cx="12" cy="9.5" r="2.3" />
+        </svg>
+        <span>場所</span>
+      </button>
+      <button class="nav-tab" data-tab="bucket">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path d="m8.5 12.2 2.4 2.4 4.8-5.2" />
+        </svg>
+        <span>やりたい</span>
+      </button>
+      <button class="nav-tab" data-tab="wishlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="9.5" width="17" height="11" rx="2" />
+          <path d="M12 9.5v11M3.5 13.5h17" />
+          <path d="M12 9.5c-1.5-2.6-5-3-5.2-.6-.2 1.8 2.2 2.4 5.2.6Zm0 0c1.5-2.6 5-3 5.2-.6.2 1.8-2.2 2.4-5.2.6Z" />
+        </svg>
+        <span>ほしい物</span>
+      </button>
+      <button class="nav-tab" data-tab="recs">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3.8 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.6l-5.1 2.69.98-5.68L3.75 9.8l5.7-.83L12 3.8Z" />
+        </svg>
+        <span>おすすめ</span>
+      </button>
+      <button class="nav-tab" data-tab="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+        <span>設定</span>
+      </button>
+    </div>
+  </nav>
 
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
@@ -497,13 +702,33 @@
         <label for="f-title">タイトル</label>
         <input type="text" id="f-title" required />
       </div>
+      <div class="field" id="wrap-owner" style="display:none;">
+        <label for="f-owner">だれがほしい？</label>
+        <select id="f-owner"></select>
+      </div>
+      <div class="field" id="wrap-price" style="display:none;">
+        <label for="f-price">参考価格</label>
+        <input type="text" id="f-price" placeholder="例: 約8,000円" />
+      </div>
+      <div class="field" id="wrap-rec-direction" style="display:none;">
+        <div class="field-row">
+          <div class="field">
+            <label for="f-from">だれから</label>
+            <select id="f-from"></select>
+          </div>
+          <div class="field">
+            <label for="f-to">だれへ</label>
+            <select id="f-to"></select>
+          </div>
+        </div>
+      </div>
       <div class="field" id="wrap-area">
         <label for="f-area">エリア</label>
         <input type="text" id="f-area" placeholder="例: 中目黒・鎌倉" />
       </div>
       <div class="field" id="wrap-category">
         <label for="f-category">カテゴリ</label>
-        <input type="text" id="f-category" placeholder="例: カフェ・映画・本" />
+        <select id="f-category"></select>
       </div>
       <div class="field" id="wrap-segment" style="display:none;">
         <label for="f-segment">区分</label>
@@ -554,6 +779,12 @@
 
     const DONE_ACTIONS = ['観た！', '聴いた！', '読んだ！', '食べた！'];
 
+    const DEFAULT_CATEGORIES = {
+      places: ['カフェ', 'お出かけ', 'グルメ', '温泉'],
+      bucket: ['冬', 'おうち', '旅行', '記念日'],
+      recs: ['映画', '音楽', '本', 'グルメ']
+    };
+
     const SAMPLE_DATA = {
       places: [
         { id: 'p1', title: '海辺のベーカリーカフェ', area: '湘南', category: 'カフェ', status: '未', favorite: true, url: 'https://example.com', memo: '朝ごはんに行きたい' },
@@ -564,11 +795,12 @@
         { id: 'b2', title: 'ふたりで手巻き寿司パーティー', category: 'おうち', status: '済', favorite: false, doneDate: '2026-11-18', url: '', memo: 'サーモン多めが正解' }
       ],
       wishlist: [
-        { id: 'w1', title: '耐熱ガラスのティーポット', category: 'キッチン', status: '未', favorite: true, url: '', memo: '紅茶用' }
+        { id: 'w1', title: '耐熱ガラスのティーポット', owner: 'me', price: '約3,500円', status: '未', favorite: true, url: '', memo: '紅茶用' },
+        { id: 'w2', title: 'ノイズキャンセリングイヤホン', owner: 'partner', price: '約28,000円', status: '未', favorite: false, url: '', memo: '' }
       ],
       recs: [
-        { id: 'r1', title: '夜のピクニック', segment: 'recommend', category: '映画', status: '済', doneAction: '観た！', favorite: true, url: '', memo: '音楽が最高' },
-        { id: 'r2', title: '気になってる純喫茶のプリン', segment: 'curious', category: 'グルメ', status: '未', doneAction: '', favorite: false, url: '', memo: '' }
+        { id: 'r1', title: '夜のピクニック', segment: 'recommend', from: 'me', to: 'partner', category: '映画', status: '済', doneAction: '観た！', favorite: true, url: '', memo: '音楽が最高' },
+        { id: 'r2', title: '気になってる純喫茶のプリン', segment: 'curious', from: 'partner', to: 'me', category: 'グルメ', status: '未', doneAction: '', favorite: false, url: '', memo: '' }
       ]
     };
 
@@ -576,6 +808,9 @@
       tab: 'places',
       onlyFav: false,
       statusFilter: 'all',
+      categoryFilter: 'all',
+      ownerFilter: 'all',
+      recDirectionFilter: 'all',
       recSegment: 'recommend',
       editingId: null,
       data: loadData(),
@@ -587,11 +822,22 @@
         const raw = localStorage.getItem(STORAGE_KEY_DATA);
         if (!raw) return structuredClone(SAMPLE_DATA);
         const parsed = JSON.parse(raw);
+        const wishlist = Array.isArray(parsed.wishlist)
+          ? parsed.wishlist.map((x) => ({ owner: x.owner || 'me', price: x.price || '', ...x }))
+          : [];
+        const recs = Array.isArray(parsed.recs)
+          ? parsed.recs.map((x) => ({
+              from: x.from || 'me',
+              to: x.to || 'partner',
+              doneAction: x.doneAction || (x.status === '済' ? '観た！' : ''),
+              ...x
+            }))
+          : [];
         return {
           places: Array.isArray(parsed.places) ? parsed.places : [],
           bucket: Array.isArray(parsed.bucket) ? parsed.bucket : [],
-          wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
-          recs: Array.isArray(parsed.recs) ? parsed.recs : []
+          wishlist,
+          recs
         };
       } catch {
         return structuredClone(SAMPLE_DATA);
@@ -606,14 +852,26 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY_AUTH);
         const parsed = raw ? JSON.parse(raw) : {};
+        const cats = parsed.categories || {};
         return {
           name1: parsed.name1 || '私',
           name2: parsed.name2 || '彼氏',
           gasUrl: parsed.gasUrl || DEFAULT_GAS_URL,
-          token: parsed.token || DEFAULT_TOKEN
+          token: parsed.token || DEFAULT_TOKEN,
+          categories: {
+            places: Array.isArray(cats.places) && cats.places.length ? cats.places : [...DEFAULT_CATEGORIES.places],
+            bucket: Array.isArray(cats.bucket) && cats.bucket.length ? cats.bucket : [...DEFAULT_CATEGORIES.bucket],
+            recs: Array.isArray(cats.recs) && cats.recs.length ? cats.recs : [...DEFAULT_CATEGORIES.recs]
+          }
         };
       } catch {
-        return { name1: '私', name2: '彼氏', gasUrl: DEFAULT_GAS_URL, token: DEFAULT_TOKEN };
+        return {
+          name1: '私',
+          name2: '彼氏',
+          gasUrl: DEFAULT_GAS_URL,
+          token: DEFAULT_TOKEN,
+          categories: structuredClone(DEFAULT_CATEGORIES)
+        };
       }
     }
 
@@ -623,10 +881,25 @@
         name1: (nextAuth.name1 ?? current.name1).trim() || current.name1,
         name2: (nextAuth.name2 ?? current.name2).trim() || current.name2,
         gasUrl: nextAuth.gasUrl !== undefined && nextAuth.gasUrl.trim() !== '' ? nextAuth.gasUrl.trim() : current.gasUrl,
-        token: nextAuth.token !== undefined && nextAuth.token.trim() !== '' ? nextAuth.token.trim() : current.token
+        token: nextAuth.token !== undefined && nextAuth.token.trim() !== '' ? nextAuth.token.trim() : current.token,
+        categories: nextAuth.categories || current.categories
       };
       state.auth = merged;
       localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(merged));
+    }
+
+    function getOwnerLabel(owner) {
+      if (owner === 'partner') return state.auth.name2 || '彼氏';
+      return state.auth.name1 || '私';
+    }
+
+    function getPlaceStatusLabel(status) {
+      return status === '済' ? '行った' : '行きたい';
+    }
+
+    function getRecSelectValue(item) {
+      if (item.status === '未') return '未';
+      return DONE_ACTIONS.includes(item.doneAction) ? item.doneAction : '観た！';
     }
 
     function renderHeader() {
@@ -635,11 +908,40 @@
       document.getElementById('brand-subtitle').textContent = `${n1}&${n2}の共有リスト`;
     }
 
+    function renderCategoryEditor() {
+      const tabKey = document.getElementById('cfg-cat-tab').value;
+      const listEl = document.getElementById('cfg-cat-list');
+      const cats = state.auth.categories[tabKey] || [];
+      listEl.innerHTML = '';
+
+      cats.forEach((cat) => {
+        const pill = document.createElement('span');
+        pill.className = 'cat-pill';
+        const txt = document.createElement('span');
+        txt.textContent = cat;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = '×';
+        del.title = '削除';
+        del.onclick = () => {
+          const nextCats = {
+            ...state.auth.categories,
+            [tabKey]: (state.auth.categories[tabKey] || []).filter((c) => c !== cat)
+          };
+          saveAuth({ categories: nextCats });
+          renderCategoryEditor();
+        };
+        pill.append(txt, del);
+        listEl.appendChild(pill);
+      });
+    }
+
     function populateSettingsForm() {
       document.getElementById('cfg-name1').value = state.auth.name1 || '';
       document.getElementById('cfg-name2').value = state.auth.name2 || '';
       document.getElementById('cfg-gas-url').value = state.auth.gasUrl || '';
       document.getElementById('cfg-token').value = state.auth.token || '';
+      renderCategoryEditor();
     }
 
     function render() {
@@ -661,18 +963,24 @@
         return;
       }
 
-      renderToolbar();
       renderRecSegments();
+      renderToolbar();
       renderCards();
     }
 
     function renderToolbar() {
       const el = document.getElementById('view-toolbar');
-      const statusOptions = [
-        { key: 'all', label: 'すべて' },
-        { key: '未', label: '未' },
-        { key: '済', label: '済' }
-      ];
+      const statusOptions = state.tab === 'places'
+        ? [
+            { key: 'all', label: 'すべて' },
+            { key: '未', label: '行きたい' },
+            { key: '済', label: '行った' }
+          ]
+        : [
+            { key: 'all', label: 'すべて' },
+            { key: '未', label: '未' },
+            { key: '済', label: '済' }
+          ];
 
       el.innerHTML = '';
       statusOptions.forEach((opt) => {
@@ -696,6 +1004,73 @@
         renderToolbar();
       };
       el.appendChild(favBtn);
+
+      if (state.tab === 'wishlist') {
+        [
+          { key: 'all', label: 'だれでも' },
+          { key: 'me', label: state.auth.name1 || '私' },
+          { key: 'partner', label: state.auth.name2 || '彼氏' }
+        ].forEach((opt) => {
+          const b = document.createElement('button');
+          b.className = `chip ${state.ownerFilter === opt.key ? 'active' : ''}`;
+          b.textContent = opt.label;
+          b.onclick = () => {
+            state.ownerFilter = opt.key;
+            renderCards();
+            renderToolbar();
+          };
+          el.appendChild(b);
+        });
+        return;
+      }
+
+      if (state.tab === 'recs') {
+        const n1 = state.auth.name1 || '私';
+        const n2 = state.auth.name2 || '彼氏';
+        [
+          { key: 'all', label: '全員' },
+          { key: 'me_to_partner', label: `${n1}→${n2}` },
+          { key: 'partner_to_me', label: `${n2}→${n1}` }
+        ].forEach((opt) => {
+          const b = document.createElement('button');
+          b.className = `chip ${state.recDirectionFilter === opt.key ? 'active' : ''}`;
+          b.textContent = opt.label;
+          b.onclick = () => {
+            state.recDirectionFilter = opt.key;
+            renderCards();
+            renderToolbar();
+          };
+          el.appendChild(b);
+        });
+      }
+
+      const configuredCats = state.auth.categories[state.tab] || [];
+      const itemCats = (state.data[state.tab] || []).map((x) => x.category).filter(Boolean);
+      const categories = Array.from(new Set([...configuredCats, ...itemCats]));
+
+      if (categories.length) {
+        const allCatBtn = document.createElement('button');
+        allCatBtn.className = `chip ${state.categoryFilter === 'all' ? 'active' : ''}`;
+        allCatBtn.textContent = 'カテゴリ: すべて';
+        allCatBtn.onclick = () => {
+          state.categoryFilter = 'all';
+          renderCards();
+          renderToolbar();
+        };
+        el.appendChild(allCatBtn);
+
+        categories.forEach((cat) => {
+          const b = document.createElement('button');
+          b.className = `chip ${state.categoryFilter === cat ? 'active' : ''}`;
+          b.textContent = cat;
+          b.onclick = () => {
+            state.categoryFilter = state.categoryFilter === cat ? 'all' : cat;
+            renderCards();
+            renderToolbar();
+          };
+          el.appendChild(b);
+        });
+      }
     }
 
     function renderRecSegments() {
@@ -707,10 +1082,13 @@
         { key: 'curious', label: '気になる' }
       ].forEach((seg) => {
         const b = document.createElement('button');
-        b.className = `chip ${state.recSegment === seg.key ? 'active' : ''}`;
+        b.className = `index-tab ${state.recSegment === seg.key ? 'active' : ''}`;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', String(state.recSegment === seg.key));
         b.textContent = seg.label;
         b.onclick = () => {
           state.recSegment = seg.key;
+          state.categoryFilter = 'all';
           render();
         };
         el.appendChild(b);
@@ -724,7 +1102,15 @@
       const filtered = list.filter((item) => {
         if (state.onlyFav && !item.favorite) return false;
         if (state.statusFilter !== 'all' && item.status !== state.statusFilter) return false;
-        if (state.tab === 'recs' && (item.segment || 'recommend') !== state.recSegment) return false;
+        if (state.tab !== 'wishlist' && state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
+        if (state.tab === 'wishlist' && state.ownerFilter !== 'all' && (item.owner || 'me') !== state.ownerFilter) return false;
+        if (state.tab === 'recs') {
+          if ((item.segment || 'recommend') !== state.recSegment) return false;
+          const from = item.from || 'me';
+          const to = item.to || 'partner';
+          if (state.recDirectionFilter === 'me_to_partner' && !(from === 'me' && to === 'partner')) return false;
+          if (state.recDirectionFilter === 'partner_to_me' && !(from === 'partner' && to === 'me')) return false;
+        }
         return true;
       });
 
@@ -781,6 +1167,35 @@
         top.append(handle, title, fav);
         card.appendChild(top);
 
+        if (state.tab === 'places') {
+          const inlineMeta = document.createElement('div');
+          inlineMeta.className = 'place-inline-meta';
+
+          const placeStatus = document.createElement('span');
+          placeStatus.className = 'badge';
+          placeStatus.textContent = getPlaceStatusLabel(item.status);
+          inlineMeta.appendChild(placeStatus);
+
+          if (item.category) {
+            const cat = document.createElement('span');
+            cat.className = 'badge';
+            cat.textContent = item.category;
+            inlineMeta.appendChild(cat);
+          }
+
+          if (item.url) {
+            const a = document.createElement('a');
+            a.className = 'link-anchor';
+            a.href = item.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = 'リンク';
+            inlineMeta.appendChild(a);
+          }
+
+          card.appendChild(inlineMeta);
+        }
+
         if (item.memo) {
           const memo = document.createElement('p');
           memo.className = 'card-memo';
@@ -788,18 +1203,38 @@
           card.appendChild(memo);
         }
 
-        const metaRow = document.createElement('div');
-        metaRow.className = 'card-meta-row';
-
         const badges = document.createElement('div');
         badges.className = 'badge-group';
 
-        const statusBadge = document.createElement('span');
-        statusBadge.className = 'badge';
-        statusBadge.textContent = item.status || '未';
-        badges.appendChild(statusBadge);
+        if (state.tab === 'wishlist') {
+          const ownerBadge = document.createElement('span');
+          ownerBadge.className = 'badge owner-badge';
+          ownerBadge.textContent = getOwnerLabel(item.owner || 'me');
+          badges.appendChild(ownerBadge);
 
-        if (item.category) {
+          if (item.price) {
+            const priceBadge = document.createElement('span');
+            priceBadge.className = 'badge price-badge';
+            priceBadge.textContent = `参考: ${item.price}`;
+            badges.appendChild(priceBadge);
+          }
+        }
+
+        if (state.tab === 'recs') {
+          const dirBadge = document.createElement('span');
+          dirBadge.className = 'badge owner-badge';
+          dirBadge.textContent = `${getOwnerLabel(item.from || 'me')}→${getOwnerLabel(item.to || 'partner')}`;
+          badges.appendChild(dirBadge);
+        }
+
+        if (state.tab !== 'places' && state.tab !== 'recs') {
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'badge';
+          statusBadge.textContent = item.status || '未';
+          badges.appendChild(statusBadge);
+        }
+
+        if (state.tab !== 'places' && state.tab !== 'wishlist' && item.category) {
           const cat = document.createElement('span');
           cat.className = 'badge';
           cat.textContent = item.category;
@@ -813,32 +1248,57 @@
           badges.appendChild(done);
         }
 
-        if (state.tab === 'recs' && item.status === '済' && item.doneAction) {
-          const act = document.createElement('span');
-          act.className = 'badge';
-          act.textContent = item.doneAction;
-          badges.appendChild(act);
+        const rightMeta = document.createElement('div');
+        rightMeta.className = 'card-actions';
+
+        if (state.tab === 'recs') {
+          const sel = document.createElement('select');
+          sel.className = 'inline-action-select';
+          ['未', ...DONE_ACTIONS].forEach((optVal) => {
+            const o = document.createElement('option');
+            o.value = optVal;
+            o.textContent = optVal;
+            sel.appendChild(o);
+          });
+          sel.value = getRecSelectValue(item);
+          sel.onchange = () => {
+            const val = sel.value;
+            if (val === '未') {
+              item.status = '未';
+              item.doneAction = '';
+            } else {
+              item.status = '済';
+              item.doneAction = val;
+            }
+            saveData();
+            renderCards();
+            syncWithGas(false);
+          };
+          rightMeta.appendChild(sel);
         }
 
-        const rightGroup = document.createElement('div');
-        rightGroup.className = 'card-actions';
-
-        if (item.url) {
+        if (state.tab !== 'places' && item.url) {
           const a = document.createElement('a');
           a.className = 'link-anchor';
           a.href = item.url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           a.textContent = 'リンクを開く';
-          rightGroup.appendChild(a);
+          rightMeta.appendChild(a);
         }
 
-        if (state.tab === 'places' && item.area) {
-          const area = document.createElement('span');
-          area.className = 'badge area-badge';
-          area.textContent = item.area;
-          rightGroup.appendChild(area);
+        if (state.tab !== 'places' && (badges.childNodes.length || rightMeta.childNodes.length)) {
+          const metaRow = document.createElement('div');
+          metaRow.className = 'card-meta-row';
+          metaRow.append(badges, rightMeta);
+          card.appendChild(metaRow);
         }
+
+        const footerRow = document.createElement('div');
+        footerRow.className = 'card-footer-row';
+
+        const leftActions = document.createElement('div');
+        leftActions.className = 'card-actions';
 
         const editBtn = document.createElement('button');
         editBtn.className = 'btn small';
@@ -851,13 +1311,21 @@
         delBtn.onclick = () => {
           state.data[state.tab] = state.data[state.tab].filter((x) => x.id !== item.id);
           saveData();
+          renderToolbar();
           renderCards();
         };
 
-        rightGroup.append(editBtn, delBtn);
-        metaRow.append(badges, rightGroup);
-        card.appendChild(metaRow);
+        leftActions.append(editBtn, delBtn);
+        footerRow.appendChild(leftActions);
 
+        if (state.tab === 'places' && item.area) {
+          const area = document.createElement('span');
+          area.className = 'badge area-badge';
+          area.textContent = `📍${item.area}`;
+          footerRow.appendChild(area);
+        }
+
+        card.appendChild(footerRow);
         container.appendChild(card);
       });
     }
@@ -866,32 +1334,74 @@
       state.editingId = item ? item.id : null;
       document.getElementById('modal-title').textContent = item ? '編集' : '追加';
 
+      const isWishlist = state.tab === 'wishlist';
+      const isRecs = state.tab === 'recs';
+      document.getElementById('wrap-owner').style.display = isWishlist ? 'grid' : 'none';
+      document.getElementById('wrap-price').style.display = isWishlist ? 'grid' : 'none';
+      document.getElementById('wrap-rec-direction').style.display = isRecs ? 'grid' : 'none';
       document.getElementById('wrap-area').style.display = state.tab === 'places' ? 'grid' : 'none';
-      document.getElementById('wrap-segment').style.display = state.tab === 'recs' ? 'grid' : 'none';
+      document.getElementById('wrap-category').style.display = isWishlist ? 'none' : 'grid';
+      document.getElementById('wrap-segment').style.display = isRecs ? 'grid' : 'none';
       document.getElementById('wrap-done-date').style.display = state.tab === 'bucket' ? 'grid' : 'none';
+
+      const ownerSelect = document.getElementById('f-owner');
+      const fromSelect = document.getElementById('f-from');
+      const toSelect = document.getElementById('f-to');
+      const personOptions = [
+        { value: 'me', label: state.auth.name1 || '私' },
+        { value: 'partner', label: state.auth.name2 || '彼氏' }
+      ];
+      [ownerSelect, fromSelect, toSelect].forEach((sel) => {
+        sel.innerHTML = '';
+        personOptions.forEach((optData) => {
+          const opt = document.createElement('option');
+          opt.value = optData.value;
+          opt.textContent = optData.label;
+          sel.appendChild(opt);
+        });
+      });
+      ownerSelect.value = item?.owner || (state.ownerFilter === 'partner' ? 'partner' : 'me');
+      fromSelect.value = item?.from || 'me';
+      toSelect.value = item?.to || 'partner';
+
+      const catSelect = document.getElementById('f-category');
+      catSelect.innerHTML = '';
+      const configuredCats = state.auth.categories[state.tab] || [];
+      const allCats = Array.from(new Set([...configuredCats, item?.category].filter(Boolean)));
+      const emptyOpt = document.createElement('option');
+      emptyOpt.value = '';
+      emptyOpt.textContent = '未選択';
+      catSelect.appendChild(emptyOpt);
+      allCats.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      });
 
       const statusSelect = document.getElementById('f-status');
       statusSelect.innerHTML = '';
-      const statuses = state.tab === 'recs' ? ['未', '済', ...DONE_ACTIONS] : ['未', '済'];
+      const statuses = isRecs ? ['未', ...DONE_ACTIONS] : ['未', '済'];
       statuses.forEach((s) => {
         const opt = document.createElement('option');
         opt.value = s;
-        opt.textContent = s;
+        opt.textContent = state.tab === 'places' ? getPlaceStatusLabel(s) : s;
         statusSelect.appendChild(opt);
       });
 
       document.getElementById('f-title').value = item?.title || '';
+      document.getElementById('f-price').value = item?.price || '';
       document.getElementById('f-area').value = item?.area || '';
-      document.getElementById('f-category').value = item?.category || '';
+      catSelect.value = isWishlist ? '' : (item?.category || '');
       document.getElementById('f-segment').value = item?.segment || state.recSegment || 'recommend';
       document.getElementById('f-done-date').value = item?.doneDate || '';
       document.getElementById('f-url').value = item?.url || '';
       document.getElementById('f-memo').value = item?.memo || '';
 
-      if (item?.status && statuses.includes(item.status)) {
+      if (isRecs) {
+        statusSelect.value = item ? getRecSelectValue(item) : '未';
+      } else if (item?.status && statuses.includes(item.status)) {
         statusSelect.value = item.status;
-      } else if (item?.doneAction && DONE_ACTIONS.includes(item.doneAction)) {
-        statusSelect.value = item.doneAction;
       } else {
         statusSelect.value = '未';
       }
@@ -904,36 +1414,39 @@
       state.editingId = null;
     }
 
-    async function syncWithGas(isTest = false) {
-      const statusEl = document.getElementById('sync-status');
+    async function syncWithGas(mode = 'push') {
       const msgEl = document.getElementById('settings-msg');
       if (!state.auth.gasUrl) {
-        statusEl.textContent = 'ローカル保存中';
-        if (isTest && msgEl) msgEl.textContent = 'GAS URLが未設定のためローカル保存のみです。';
+        if (msgEl) msgEl.textContent = 'GAS URLが未設定のためローカル保存のみです。';
         return;
       }
-      statusEl.textContent = '同期中...';
+      if (msgEl) msgEl.textContent = mode === 'pull' ? 'GASから読み込み中...' : 'GASへ書き込み中...';
       try {
+        const bodyPayload = mode === 'pull'
+          ? { action: 'pull', token: state.auth.token }
+          : { action: 'sync', token: state.auth.token, data: state.data };
+
         const res = await fetch(state.auth.gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'sync',
-            token: state.auth.token,
-            data: state.data
-          })
+          body: JSON.stringify(bodyPayload)
         });
         const json = await res.json();
         if (json && json.data) {
           state.data = { ...state.data, ...json.data };
           saveData();
-          renderCards();
+          if (state.tab !== 'settings') {
+            renderToolbar();
+            renderCards();
+          }
         }
-        statusEl.textContent = '同期完了';
-        if (isTest && msgEl) msgEl.textContent = 'GASとの同期に成功しました。';
+        if (msgEl) {
+          msgEl.textContent = mode === 'pull'
+            ? 'GASから最新データを読み込みました。'
+            : 'GASへ書き込みました。';
+        }
       } catch {
-        statusEl.textContent = '同期エラー（ローカル保持）';
-        if (isTest && msgEl) msgEl.textContent = '接続できませんでした。URLやデプロイ設定を確認してください。';
+        if (msgEl) msgEl.textContent = '接続できませんでした。URLやデプロイ設定を確認してください。';
       }
     }
 
@@ -941,8 +1454,31 @@
       btn.addEventListener('click', () => {
         state.tab = btn.dataset.tab;
         state.statusFilter = 'all';
+        state.categoryFilter = 'all';
+        state.ownerFilter = 'all';
+        state.recDirectionFilter = 'all';
         render();
       });
+    });
+
+    document.getElementById('cfg-cat-tab').addEventListener('change', renderCategoryEditor);
+
+    document.getElementById('btn-add-cat').addEventListener('click', () => {
+      const input = document.getElementById('cfg-cat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const tabKey = document.getElementById('cfg-cat-tab').value;
+      const current = state.auth.categories[tabKey] || [];
+      if (!current.includes(val)) {
+        saveAuth({
+          categories: {
+            ...state.auth.categories,
+            [tabKey]: [...current, val]
+          }
+        });
+      }
+      input.value = '';
+      renderCategoryEditor();
     });
 
     document.getElementById('btn-add').addEventListener('click', () => openModal(null));
@@ -958,16 +1494,22 @@
       const title = document.getElementById('f-title').value.trim();
       if (!title) return;
 
+      const isWishlist = state.tab === 'wishlist';
+      const isRecs = state.tab === 'recs';
       const rawStatus = document.getElementById('f-status').value;
       const isDoneAction = DONE_ACTIONS.includes(rawStatus);
-      const status = isDoneAction ? '済' : rawStatus;
-      const doneAction = isDoneAction ? rawStatus : '';
+      const status = isRecs ? (rawStatus === '未' ? '未' : '済') : rawStatus;
+      const doneAction = isRecs ? (isDoneAction ? rawStatus : '') : '';
 
       const payload = {
         id: state.editingId || `${state.tab}_${Date.now()}`,
         title,
+        owner: document.getElementById('f-owner').value || 'me',
+        price: isWishlist ? document.getElementById('f-price').value.trim() : '',
+        from: document.getElementById('f-from').value || 'me',
+        to: document.getElementById('f-to').value || 'partner',
         area: document.getElementById('f-area').value.trim(),
-        category: document.getElementById('f-category').value.trim(),
+        category: isWishlist ? '' : document.getElementById('f-category').value,
         segment: document.getElementById('f-segment').value,
         status,
         doneAction,
@@ -990,8 +1532,9 @@
 
       saveData();
       closeModal();
+      renderToolbar();
       renderCards();
-      syncWithGas(false);
+      syncWithGas('push');
     });
 
     document.getElementById('btn-save-settings').addEventListener('click', () => {
@@ -1003,20 +1546,30 @@
       });
       renderHeader();
       populateSettingsForm();
+      renderToolbar();
+      renderCards();
       document.getElementById('settings-msg').textContent = '設定を保存しました。';
     });
 
-    document.getElementById('btn-test-sync').addEventListener('click', () => {
+    document.getElementById('btn-push-sync').addEventListener('click', () => {
       saveAuth({
         name1: document.getElementById('cfg-name1').value,
         name2: document.getElementById('cfg-name2').value,
         gasUrl: document.getElementById('cfg-gas-url').value,
         token: document.getElementById('cfg-token').value
       });
-      syncWithGas(true);
+      syncWithGas('push');
     });
 
-    document.getElementById('btn-sync').addEventListener('click', () => syncWithGas(false));
+    document.getElementById('btn-pull-sync').addEventListener('click', () => {
+      saveAuth({
+        name1: document.getElementById('cfg-name1').value,
+        name2: document.getElementById('cfg-name2').value,
+        gasUrl: document.getElementById('cfg-gas-url').value,
+        token: document.getElementById('cfg-token').value
+      });
+      syncWithGas('pull');
+    });
 
     render();
   </script>
