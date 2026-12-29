@@ -215,6 +215,38 @@
       font-weight: 600;
     }
 
+    /* Segmented Toggle (おすすめ / 気になる) */
+    .segment-tabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .segment-btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 14px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .segment-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(47, 42, 36, 0.08);
+    }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -471,6 +503,18 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+    }
+
+    .rec-done-select {
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
     }
 
     .card-area {
@@ -863,15 +907,23 @@
     <!-- Recs -->
     <section id="section-recs" class="tab-section" style="display:none;">
       <div class="section-head">
-        <h2 class="section-title">おすすめ</h2>
+        <h2 class="section-title" id="recs-heading">おすすめ</h2>
         <button type="button" class="btn btn-primary" onclick="openItemModal('recs')">+ 追加</button>
       </div>
+      <div class="segment-tabs" id="recs-kind-tabs" role="tablist" aria-label="おすすめ種別切り替え">
+        <button type="button" class="segment-btn active" data-kind="recommend" onclick="setRecKind('recommend')">おすすめ</button>
+        <button type="button" class="segment-btn" data-kind="interested" onclick="setRecKind('interested')">気になる</button>
+      </div>
       <div class="toolbar">
+        <div class="chip-row" id="recs-status-chips">
+          <button type="button" class="chip status-chip active" data-status="todo" onclick="setRecStatus('todo')">未</button>
+          <button type="button" class="chip status-chip" data-status="done" onclick="setRecStatus('done')">済</button>
+        </div>
         <div class="chip-row" id="recs-direction-chips"></div>
       </div>
       <div class="toolbar">
         <div class="chip-row" id="recs-chips"></div>
-        <input type="search" class="search-input" id="recs-search" placeholder="おすすめを検索..." oninput="renderSection('recs')" />
+        <input type="search" class="search-input" id="recs-search" placeholder="タイトル・ジャンルを検索..." oninput="renderSection('recs')" />
       </div>
       <p class="sort-hint" id="recs-sort-hint"></p>
       <div class="grid" id="recs-list"></div>
@@ -1003,9 +1055,28 @@
           <select id="f-owner"></select>
         </div>
 
+        <div class="field" id="f-rec-kind-wrap">
+          <label for="f-rec-kind">種別</label>
+          <select id="f-rec-kind">
+            <option value="recommend">おすすめ</option>
+            <option value="interested">気になる</option>
+          </select>
+        </div>
+
         <div class="field" id="f-rec-from-wrap">
           <label for="f-rec-from">誰から誰へのおすすめ？</label>
           <select id="f-rec-from"></select>
+        </div>
+
+        <div class="field" id="f-rec-action-wrap">
+          <label for="f-rec-action">ステータス（選ぶと「済」に入ります）</label>
+          <select id="f-rec-action">
+            <option value="">未</option>
+            <option value="観た！">観た！</option>
+            <option value="聴いた！">聴いた！</option>
+            <option value="読んだ！">読んだ！</option>
+            <option value="食べた！">食べた！</option>
+          </select>
         </div>
 
         <div class="field" id="f-cat-wrap">
@@ -1036,7 +1107,7 @@
         </div>
 
         <div class="field" id="f-date-wrap">
-          <label for="f-date">行った日（未入力なら「行きたい」）</label>
+          <label for="f-date" id="f-date-label">行った日（未入力なら「行きたい」）</label>
           <input id="f-date" type="date" />
         </div>
 
@@ -1065,11 +1136,12 @@
     </div>
   </div>
 
-  <!-- Visited Date Modal -->
+  <!-- Visited / Done Date Modal -->
   <div class="modal-backdrop" id="visited-modal" onclick="closeModalOnBackdrop(event, 'visited-modal')">
     <div class="modal">
-      <h3>行った日を記録</h3>
+      <h3 id="visited-modal-title">行った日を記録</h3>
       <form onsubmit="submitVisitedForm(event)">
+        <input type="hidden" id="v-section" value="places" />
         <input type="hidden" id="v-id" />
         <div class="field">
           <label for="v-date">日付</label>
@@ -1113,6 +1185,7 @@
 
     const DEFAULT_PLACE_CATEGORIES = ['カフェ', 'ごはん', '旅行', 'おでかけ', 'その他'];
     const DEFAULT_REC_GENRES = ['映画', 'ドラマ', 'アニメ', '本・漫画', '音楽', 'お店・グルメ', '動画・Podcast', 'その他'];
+    const REC_DONE_OPTIONS = ['観た！', '聴いた！', '読んだ！', '食べた！'];
 
     function loadSavedAuth() {
       let gasUrl = FIXED_GAS_URL.trim();
@@ -1166,6 +1239,8 @@
       wishlist: 'all',
       wishlistOwner: 'all',
       recs: 'all',
+      recsKind: 'recommend',
+      recsStatus: 'todo',
       recsDirection: 'all'
     };
 
@@ -1340,9 +1415,31 @@
       renderSection('wishlist');
     }
 
+    function setRecKind(kind) {
+      filters.recsKind = kind;
+      renderSection('recs');
+    }
+
+    function setRecStatus(status) {
+      filters.recsStatus = status;
+      renderSection('recs');
+    }
+
     function setRecDirection(value) {
       filters.recsDirection = value;
       renderSection('recs');
+    }
+
+    function setRecDoneAction(id, actionLabel) {
+      const item = (state.recs || []).find(x => x.id === id);
+      if (!item) return;
+      const val = String(actionLabel || '').trim();
+      item.doneAction = val;
+      item.done = Boolean(val);
+      item.updatedAt = new Date().toISOString();
+      saveLocal();
+      renderSection('recs');
+      showToast(val ? `「${val}」で済に移動しました` : '「未」に戻しました');
     }
 
     function resolvePersonLabel(val) {
@@ -1413,6 +1510,19 @@
           if (favBtn) favBtn.classList.toggle('active', filters.placesFavOnly);
         }
         if (section === 'recs') {
+          const heading = document.getElementById('recs-heading');
+          if (heading) heading.textContent = filters.recsKind === 'interested' ? '気になる' : 'おすすめ';
+
+          const kindWrap = document.getElementById('recs-kind-tabs');
+          kindWrap.querySelectorAll('.segment-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.kind === filters.recsKind);
+          });
+
+          const statusWrap = document.getElementById('recs-status-chips');
+          statusWrap.querySelectorAll('.chip').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.status === filters.recsStatus);
+          });
+
           const { n1, n2 } = getNames();
           const dirWrap = document.getElementById('recs-direction-chips');
           const cur = filters.recsDirection;
@@ -1481,6 +1591,11 @@
           if (currentFilter !== 'all' && item.category !== currentFilter) return false;
         }
         if (section === 'recs') {
+          const itemKind = item.recKind === 'interested' ? 'interested' : 'recommend';
+          if (itemKind !== filters.recsKind) return false;
+          const isDone = Boolean(item.done || item.doneAction);
+          if (filters.recsStatus === 'todo' && isDone) return false;
+          if (filters.recsStatus === 'done' && !isDone) return false;
           if (!matchesRecDirectionFilter(item, filters.recsDirection)) return false;
           if (currentFilter !== 'all' && item.genre !== currentFilter) return false;
         }
@@ -1498,6 +1613,7 @@
             item.genre,
             item.price,
             item.note,
+            item.doneAction,
             resolvePersonLabel(item.owner),
             resolvePersonLabel(item.buyer),
             resolveRecDirectionLabel(item.from)
@@ -1522,6 +1638,7 @@
         const badgeClass = (section === 'bucket' || section === 'wishlist') && item.done ? 'badge done' : 'badge';
 
         let extraBadgeHtml = '';
+        let recDoneBadgeHtml = '';
         if (section === 'wishlist') {
           const ownerLabel = resolvePersonLabel(item.owner);
           if (ownerLabel) extraBadgeHtml = `<span class="badge owner">${escapeHtml(ownerLabel)}</span>`;
@@ -1531,6 +1648,9 @@
         } else if (section === 'recs') {
           const dirLabel = resolveRecDirectionLabel(item.from);
           if (dirLabel) extraBadgeHtml = `<span class="badge owner">${escapeHtml(dirLabel)}</span>`;
+          if (item.done || item.doneAction) {
+            recDoneBadgeHtml = `<span class="badge done">${escapeHtml(item.doneAction || '済')}</span>`;
+          }
         }
 
         const favBtnHtml = section === 'places'
@@ -1571,6 +1691,7 @@
                   <h3 class="card-title">${escapeHtml(item.title)}</h3>
                 </div>
                 <div class="badges">
+                  ${recDoneBadgeHtml}
                   ${extraBadgeHtml}
                   <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
                 </div>
@@ -1579,7 +1700,9 @@
 
         const visitedHtml = section === 'places' && item.visitedDate
           ? `<div class="card-meta">行った日: ${escapeHtml(formatDateSlash(item.visitedDate))}</div>`
-          : '';
+          : section === 'bucket' && item.doneDate
+            ? `<div class="card-meta">やった日: ${escapeHtml(formatDateSlash(item.doneDate))}</div>`
+            : '';
         const buyerLabel = section === 'wishlist' && item.done ? resolvePersonLabel(item.buyer) : '';
         const buyerHtml = buyerLabel
           ? `<div class="card-meta">購入者: ${escapeHtml(buyerLabel)}</div>`
@@ -1600,13 +1723,25 @@
             : '';
         const noteHtml = item.note ? `<p class="card-note">${escapeHtml(item.note)}</p>` : '';
 
-        const extraBtn = section === 'places'
-          ? `<button type="button" class="btn btn-sm" onclick="openVisitedModal('${escapeHtml(item.id)}')">行った日</button>`
-          : section === 'wishlist'
-            ? item.done
-              ? `<button type="button" class="btn btn-sm" onclick="unmarkWishlistBought('${escapeHtml(item.id)}')">戻す</button>`
-              : `<button type="button" class="btn btn-sm btn-primary" onclick="openBoughtModal('${escapeHtml(item.id)}')">買ったよ！</button>`
-            : '';
+        let extraBtn = '';
+        if (section === 'places') {
+          extraBtn = `<button type="button" class="btn btn-sm" onclick="openVisitedModal('places', '${escapeHtml(item.id)}')">行った日</button>`;
+        } else if (section === 'bucket') {
+          extraBtn = `<button type="button" class="btn btn-sm" onclick="openVisitedModal('bucket', '${escapeHtml(item.id)}')">やった日</button>`;
+        } else if (section === 'wishlist') {
+          extraBtn = item.done
+            ? `<button type="button" class="btn btn-sm" onclick="unmarkWishlistBought('${escapeHtml(item.id)}')">戻す</button>`
+            : `<button type="button" class="btn btn-sm btn-primary" onclick="openBoughtModal('${escapeHtml(item.id)}')">買ったよ！</button>`;
+        } else if (section === 'recs') {
+          const isDone = Boolean(item.done || item.doneAction);
+          const currentAction = item.doneAction || '';
+          extraBtn = `
+            <select class="rec-done-select" aria-label="ステータス変更" onchange="setRecDoneAction('${escapeHtml(item.id)}', this.value)">
+              <option value="" ${!isDone ? 'selected' : ''}>${isDone ? '未に戻す' : '済にする ▾'}</option>
+              ${REC_DONE_OPTIONS.map(opt => `<option value="${opt}" ${currentAction === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+          `;
+        }
 
         const areaText = section === 'places' && item.area ? String(item.area).trim() : '';
         const areaHtml = areaText
@@ -1767,22 +1902,30 @@
       document.getElementById('f-fav').checked = item ? Boolean(item.favorite) : false;
       document.getElementById('f-url').value = item ? (item.url || '') : '';
       document.getElementById('f-price').value = item ? (item.price || '') : '';
-      document.getElementById('f-date').value = item ? toDateInputValue(item.visitedDate) : '';
+      document.getElementById('f-date').value = item
+        ? toDateInputValue(section === 'bucket' ? item.doneDate : item.visitedDate)
+        : '';
       document.getElementById('f-done').checked = item ? Boolean(item.done) : false;
       document.getElementById('f-note').value = item ? (item.note || '') : '';
 
       const isPlaces = section === 'places';
+      const isBucket = section === 'bucket';
       const isWishlist = section === 'wishlist';
       const isRecs = section === 'recs';
       const showCat = isPlaces || isRecs;
       document.getElementById('f-owner-wrap').style.display = isWishlist ? '' : 'none';
+      document.getElementById('f-rec-kind-wrap').style.display = isRecs ? '' : 'none';
       document.getElementById('f-rec-from-wrap').style.display = isRecs ? '' : 'none';
+      document.getElementById('f-rec-action-wrap').style.display = isRecs ? '' : 'none';
       document.getElementById('f-cat-wrap').style.display = showCat ? '' : 'none';
       document.getElementById('f-area-wrap').style.display = isPlaces ? '' : 'none';
       document.getElementById('f-fav-wrap').style.display = isPlaces ? '' : 'none';
       document.getElementById('f-price-wrap').style.display = isWishlist ? '' : 'none';
-      document.getElementById('f-date-wrap').style.display = isPlaces ? '' : 'none';
-      document.getElementById('f-done-wrap').style.display = (section === 'bucket' || isWishlist) ? '' : 'none';
+      document.getElementById('f-date-wrap').style.display = (isPlaces || isBucket) ? '' : 'none';
+      document.getElementById('f-date-label').textContent = isBucket
+        ? 'やった日（入力すると自動で達成済みになります）'
+        : '行った日（未入力なら「行きたい」）';
+      document.getElementById('f-done-wrap').style.display = (isBucket || isWishlist) ? '' : 'none';
       document.getElementById('f-done-label').textContent = isWishlist ? '購入済みにする' : '達成済みにする';
 
       if (isWishlist) {
@@ -1812,6 +1955,12 @@
       updateBuyerFieldVisibility();
 
       if (isRecs) {
+        const currentKind = item
+          ? (item.recKind === 'interested' ? 'interested' : 'recommend')
+          : filters.recsKind;
+        document.getElementById('f-rec-kind').value = currentKind;
+        document.getElementById('f-rec-action').value = item ? (item.doneAction || '') : '';
+
         const { n1, n2 } = getNames();
         let currentFrom = '';
         if (item && item.from) {
@@ -1848,12 +1997,12 @@
       if (!title) return;
 
       const existing = id ? (state[section] || []).find(x => x.id === id) : null;
+      const dateInputVal = document.getElementById('f-date').value || '';
       const next = {
         id: existing ? existing.id : `${section}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         title,
         url: document.getElementById('f-url').value.trim(),
         price: document.getElementById('f-price').value.trim(),
-        visitedDate: document.getElementById('f-date').value || '',
         done: document.getElementById('f-done').checked,
         note: document.getElementById('f-note').value.trim(),
         updatedAt: new Date().toISOString()
@@ -1864,10 +2013,18 @@
         next.category = catVal;
         next.area = document.getElementById('f-area').value.trim();
         next.favorite = document.getElementById('f-fav').checked;
+        next.visitedDate = dateInputVal;
+      }
+      if (section === 'bucket') {
+        next.doneDate = dateInputVal;
+        if (dateInputVal) next.done = true;
       }
       if (section === 'recs') {
         next.genre = catVal;
+        next.recKind = document.getElementById('f-rec-kind').value;
         next.from = document.getElementById('f-rec-from').value;
+        next.doneAction = document.getElementById('f-rec-action').value;
+        next.done = Boolean(next.doneAction);
       }
       if (section === 'wishlist') {
         next.owner = document.getElementById('f-owner').value;
@@ -1887,27 +2044,37 @@
       showToast('保存しました');
     }
 
-    function openVisitedModal(id) {
-      const item = (state.places || []).find(x => x.id === id);
+    function openVisitedModal(section, id) {
+      const item = (state[section] || []).find(x => x.id === id);
       if (!item) return;
       const today = new Date().toISOString().slice(0, 10);
+      const isBucket = section === 'bucket';
+      document.getElementById('v-section').value = section;
       document.getElementById('v-id').value = id;
-      document.getElementById('v-date').value = toDateInputValue(item.visitedDate) || today;
+      document.getElementById('visited-modal-title').textContent = isBucket ? 'やった日を記録' : '行った日を記録';
+      const currentVal = isBucket ? item.doneDate : item.visitedDate;
+      document.getElementById('v-date').value = toDateInputValue(currentVal) || today;
       document.getElementById('visited-modal').classList.add('open');
     }
 
     function submitVisitedForm(e) {
       e.preventDefault();
+      const section = document.getElementById('v-section').value || 'places';
       const id = document.getElementById('v-id').value;
       const dateVal = document.getElementById('v-date').value;
-      const item = (state.places || []).find(x => x.id === id);
+      const item = (state[section] || []).find(x => x.id === id);
       if (!item) return;
-      item.visitedDate = dateVal;
+      if (section === 'bucket') {
+        item.doneDate = dateVal;
+        item.done = true;
+      } else {
+        item.visitedDate = dateVal;
+      }
       item.updatedAt = new Date().toISOString();
       saveLocal();
       closeModal('visited-modal');
-      renderSection('places');
-      showToast('行った日を記録しました');
+      renderSection(section);
+      showToast(section === 'bucket' ? 'やった日を記録しました' : '行った日を記録しました');
     }
 
     function openBoughtModal(id) {
@@ -2142,6 +2309,8 @@
         filters.wishlist = 'all';
         filters.wishlistOwner = 'all';
         filters.recs = 'all';
+        filters.recsKind = 'recommend';
+        filters.recsStatus = 'todo';
         filters.recsDirection = 'all';
 
         state = incoming;
