@@ -23,9 +23,7 @@
       --hand-font: 'Yomogi', 'Zen Kurenaido', 'Klee One', cursive, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -43,16 +41,8 @@
       border-bottom: 2px solid rgba(213, 52, 94, 0.25);
       background-color: #ffffff;
       background-image:
-        repeating-linear-gradient(
-          90deg,
-          rgba(213, 52, 94, 0.42) 0 24px,
-          transparent 24px 48px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          rgba(252, 213, 117, 0.58) 0 24px,
-          transparent 24px 48px
-        );
+        repeating-linear-gradient(90deg, rgba(213, 52, 94, 0.42) 0 24px, transparent 24px 48px),
+        repeating-linear-gradient(0deg, rgba(252, 213, 117, 0.58) 0 24px, transparent 24px 48px);
     }
 
     .header-inner {
@@ -66,11 +56,7 @@
       gap: 12px;
     }
 
-    .brand-group {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .brand-group { display: flex; flex-direction: column; gap: 2px; }
 
     .brand-title {
       margin: 0;
@@ -81,9 +67,7 @@
       color: #2b2725;
       paint-order: stroke fill;
       -webkit-text-stroke: 1px #ffffff;
-      text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.95),
-        0 2px 6px rgba(255, 255, 255, 0.9);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(255, 255, 255, 0.9);
     }
 
     .brand-subtitle {
@@ -91,8 +75,6 @@
       font-family: var(--hand-font);
       font-weight: 700;
       font-size: 0.95rem;
-      letter-spacing: 0;
-      word-spacing: 0;
       color: #3a3430;
       background: rgba(255, 255, 255, 0.86);
       padding: 2px 10px;
@@ -103,9 +85,7 @@
 
     .bottom-nav {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       z-index: 30;
       background: #ffffff;
       border-top: 1px solid #e7e2da;
@@ -139,33 +119,18 @@
     }
 
     .nav-tab svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.65;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 21px; height: 21px;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
     }
 
-    .nav-tab.active {
-      color: var(--accent-red);
-      font-weight: 700;
-    }
+    .nav-tab.active { color: var(--accent-red); font-weight: 700; }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 24px 20px 104px;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 104px; }
 
     .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
     }
 
     .section-title {
@@ -177,403 +142,133 @@
       letter-spacing: 0.02em;
     }
 
-    /* おすすめ／気になるのノートインデックス */
     .index-tabs {
-      display: flex;
-      gap: 6px;
-      align-items: flex-end;
-      border-bottom: 2px solid var(--line);
-      padding-left: 4px;
-      margin-bottom: 16px;
+      display: flex; gap: 6px; align-items: flex-end;
+      border-bottom: 2px solid var(--line); padding-left: 4px; margin-bottom: 16px;
     }
 
     .index-tab {
-      position: relative;
-      border: 1.5px solid var(--line);
-      border-bottom: none;
-      background: var(--surface-soft);
-      color: var(--muted);
-      padding: 8px 18px 7px;
-      border-radius: 14px 14px 0 0;
-      font-family: var(--hand-font);
-      font-weight: 700;
-      font-size: 1.02rem;
-      cursor: pointer;
-      transform: translateY(2px);
+      position: relative; border: 1.5px solid var(--line); border-bottom: none;
+      background: var(--surface-soft); color: var(--muted);
+      padding: 8px 18px 7px; border-radius: 14px 14px 0 0;
+      font-family: var(--hand-font); font-weight: 700; font-size: 1.02rem;
+      cursor: pointer; transform: translateY(2px);
     }
 
     .index-tab.active {
-      background: var(--surface);
-      color: var(--accent-red);
-      border-color: rgba(213, 52, 94, 0.35);
-      border-bottom: 2px solid var(--surface);
-      z-index: 2;
+      background: var(--surface); color: var(--accent-red);
+      border-color: rgba(213, 52, 94, 0.35); border-bottom: 2px solid var(--surface); z-index: 2;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
 
-    .chip,
-    .btn,
-    select,
-    input[type="text"],
-    input[type="url"],
-    input[type="date"],
-    textarea {
-      font-family: inherit;
-      font-size: 0.9rem;
+    .chip, .btn, select, input[type="text"], input[type="url"], input[type="date"], textarea {
+      font-family: inherit; font-size: 0.9rem;
     }
 
     .chip {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--accent-yellow);
-      border-color: #e4b648;
-      font-weight: 700;
-    }
+    .chip.active { background: var(--accent-yellow); border-color: #e4b648; font-weight: 700; }
 
     .btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 500;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 500;
     }
 
-    .btn.primary {
-      background: var(--accent-red);
-      border-color: var(--accent-red);
-      color: #ffffff;
-    }
+    .btn.primary { background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; }
+    .btn.small { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
 
-    .btn.small {
-      padding: 5px 10px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
     }
 
-    .card.dragging {
-      opacity: 0.55;
-      outline: 2px dashed var(--accent-red);
+    .card.dragging { opacity: 0.55; outline: 2px dashed var(--accent-red); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+
+    .card-title, .card .card-title, .item-title {
+      margin: 0; font-family: var(--hand-font) !important; font-weight: 700;
+      font-size: 1.2rem; color: var(--muted) !important; line-height: 1.35; flex: 1;
     }
 
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card-title,
-    .card .card-title,
-    .item-title {
-      margin: 0;
-      font-family: var(--hand-font) !important;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--muted) !important;
-      line-height: 1.35;
-      flex: 1;
-    }
-
-    .fav-btn {
-      border: none;
-      background: transparent;
-      color: var(--accent-red);
-      font-size: 1.25rem;
-      cursor: pointer;
-      padding: 0 4px;
-      line-height: 1;
-    }
-
-    .place-inline-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-    }
-
-    .card-memo {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--ink);
-      white-space: pre-wrap;
-    }
+    .fav-btn { border: none; background: transparent; color: var(--accent-red); font-size: 1.25rem; cursor: pointer; padding: 0 4px; line-height: 1; }
+    .place-inline-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .card-memo { margin: 0; font-size: 0.9rem; color: var(--ink); white-space: pre-wrap; }
 
     .card-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-      font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 0.82rem;
     }
 
-    .card-footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    .badge-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .badge {
-      background: var(--surface-soft);
-      color: var(--ink);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      border: 1px solid var(--line);
-    }
-
-    .owner-badge {
-      background: rgba(213, 52, 94, 0.12);
-      border-color: rgba(213, 52, 94, 0.32);
-      color: var(--accent-red);
-      font-weight: 700;
-    }
-
-    .area-badge {
-      background: rgba(252, 213, 117, 0.35);
-      border-color: rgba(213, 52, 94, 0.25);
-      color: #4a3520;
-    }
-
-    .price-badge {
-      background: #fff8e7;
-      border-color: #e6cf8b;
-      color: #5b4614;
-      font-weight: 700;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .card-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+    .badge-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge { background: var(--surface-soft); color: var(--ink); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--line); }
+    .owner-badge { background: rgba(213, 52, 94, 0.12); border-color: rgba(213, 52, 94, 0.32); color: var(--accent-red); font-weight: 700; }
+    .area-badge { background: rgba(252, 213, 117, 0.35); border-color: rgba(213, 52, 94, 0.25); color: #4a3520; }
+    .price-badge { background: #fff8e7; border-color: #e6cf8b; color: #5b4614; font-weight: 700; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .inline-action-select {
-      padding: 4px 8px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink);
-      cursor: pointer;
+      padding: 4px 8px; font-size: 0.8rem; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); cursor: pointer;
     }
 
-    .link-anchor {
-      color: var(--accent-red);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.84rem;
-    }
-
-    .link-anchor:hover {
-      text-decoration: underline;
-    }
-
-    .drag-handle {
-      cursor: grab;
-      color: var(--muted);
-      font-size: 0.95rem;
-      user-select: none;
-    }
+    .link-anchor { color: var(--accent-red); text-decoration: none; font-weight: 500; font-size: 0.84rem; }
+    .link-anchor:hover { text-decoration: underline; }
+    .drag-handle { cursor: grab; color: var(--muted); font-size: 0.95rem; user-select: none; }
 
     .settings-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 16px;
-      max-width: 720px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); display: grid; gap: 16px; max-width: 720px;
     }
 
     .sync-guide {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
-      color: var(--ink);
-      line-height: 1.65;
+      background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.84rem; color: var(--ink); line-height: 1.65;
     }
+    .sync-guide strong { color: var(--accent-red); }
 
-    .sync-guide strong {
-      color: var(--accent-red);
-    }
-
-    .category-editor {
-      border-top: 1px dashed var(--line);
-      padding-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .category-editor-title {
-      margin: 0;
-      font-family: var(--hand-font);
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--heading-gray);
-    }
-
-    .cat-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .category-editor { border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 10px; }
+    .category-editor-title { margin: 0; font-family: var(--hand-font); font-weight: 700; font-size: 1.15rem; color: var(--heading-gray); }
+    .cat-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .cat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px;
+      padding: 4px 10px; font-size: 0.82rem;
+    }
+    .cat-pill button { border: none; background: transparent; color: var(--muted); cursor: pointer; padding: 0; font-size: 0.9rem; line-height: 1; }
+
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    input[type="text"], input[type="url"], input[type="date"], select, textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
     }
 
-    .cat-pill button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 0;
-      font-size: 0.9rem;
-      line-height: 1;
-    }
-
-    .field {
-      display: grid;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    input[type="text"],
-    input[type="url"],
-    input[type="date"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .status-text {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .status-text { font-size: 0.85rem; color: var(--muted); }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(25, 20, 18, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(25, 20, 18, 0.45);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 500px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
-      display: grid;
-      gap: 12px;
-      max-height: 90vh;
-      overflow-y: auto;
+      background: var(--surface); border-radius: var(--radius); width: 100%; max-width: 500px;
+      padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      display: grid; gap: 12px; max-height: 90vh; overflow-y: auto;
     }
 
-    .modal-title {
-      margin: 0;
-      font-family: var(--hand-font);
-      font-weight: 700;
-      font-size: 1.35rem;
-      color: var(--heading-gray);
-    }
+    .modal-title { margin: 0; font-family: var(--hand-font); font-weight: 700; font-size: 1.35rem; color: var(--heading-gray); }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
 
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    @media (max-width: 640px) {
-      .field-row {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 640px) { .field-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -602,7 +297,7 @@
       <div class="sync-guide">
         <strong>スプレッドシート連携の向き：</strong><br />
         このアプリは<strong>この端末（ブラウザ）からGASへ書き込む（送信・保存）</strong>のが基本です。
-        「GASから読み込む（最新化）」を押すとスプレッドシート側の内容を取り込みます。
+        「GASから読み込む（最新化）」を押すとスプレッドシート側の内容を取り込みます（未取得のまま空データで上書きしないよう保護しています）。
       </div>
 
       <div class="field-row">
@@ -648,8 +343,8 @@
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
         <button class="btn primary" id="btn-save-settings">設定を保存</button>
-        <button class="btn" id="btn-push-sync">GASへ書き込む（送信）</button>
         <button class="btn" id="btn-pull-sync">GASから読み込む（最新化）</button>
+        <button class="btn" id="btn-push-sync">GASへ書き込む（送信）</button>
         <span class="status-text" id="settings-msg"></span>
       </div>
     </section>
@@ -785,24 +480,7 @@
       recs: ['映画', '音楽', '本', 'グルメ']
     };
 
-    const SAMPLE_DATA = {
-      places: [
-        { id: 'p1', title: '海辺のベーカリーカフェ', area: '湘南', category: 'カフェ', status: '未', favorite: true, url: 'https://example.com', memo: '朝ごはんに行きたい' },
-        { id: 'p2', title: 'プラネタリウム', area: '渋谷', category: 'お出かけ', status: '済', favorite: false, url: '', memo: 'シートがふかふかだった' }
-      ],
-      bucket: [
-        { id: 'b1', title: '夜景ドライブでホットココア', category: '冬', status: '未', favorite: true, doneDate: '', url: '', memo: '' },
-        { id: 'b2', title: 'ふたりで手巻き寿司パーティー', category: 'おうち', status: '済', favorite: false, doneDate: '2026-11-18', url: '', memo: 'サーモン多めが正解' }
-      ],
-      wishlist: [
-        { id: 'w1', title: '耐熱ガラスのティーポット', owner: 'me', price: '約3,500円', status: '未', favorite: true, url: '', memo: '紅茶用' },
-        { id: 'w2', title: 'ノイズキャンセリングイヤホン', owner: 'partner', price: '約28,000円', status: '未', favorite: false, url: '', memo: '' }
-      ],
-      recs: [
-        { id: 'r1', title: '夜のピクニック', segment: 'recommend', from: 'me', to: 'partner', category: '映画', status: '済', doneAction: '観た！', favorite: true, url: '', memo: '音楽が最高' },
-        { id: 'r2', title: '気になってる純喫茶のプリン', segment: 'curious', from: 'partner', to: 'me', category: 'グルメ', status: '未', doneAction: '', favorite: false, url: '', memo: '' }
-      ]
-    };
+    const EMPTY_DATA = { places: [], bucket: [], wishlist: [], recs: [] };
 
     let state = {
       tab: 'places',
@@ -813,34 +491,102 @@
       recDirectionFilter: 'all',
       recSegment: 'recommend',
       editingId: null,
+      hasPulledFromGas: false,
       data: loadData(),
       auth: loadAuth()
     };
 
+    function normalizeData(rawObj) {
+      if (!rawObj) return structuredClone(EMPTY_DATA);
+      const base = rawObj.data && typeof rawObj.data === 'object' ? rawObj.data : rawObj;
+
+      // 配列（シート行など）で返ってきた場合の簡易吸収
+      if (Array.isArray(base)) {
+        const bucketed = structuredClone(EMPTY_DATA);
+        base.forEach((row) => {
+          if (!row || typeof row !== 'object') return;
+          const t = row.tab || row.type || row.sheet || 'places';
+          if (t === 'bucket' || t === 'wishlist' || t === 'recs' || t === 'places') {
+            bucketed[t].push(row);
+          }
+        });
+        return normalizeData(bucketed);
+      }
+
+      const wishlist = Array.isArray(base.wishlist)
+        ? base.wishlist.map((x, i) => ({
+            id: x.id || `w_${i}`,
+            title: x.title || '',
+            owner: x.owner || 'me',
+            price: x.price || '',
+            status: x.status || '未',
+            favorite: Boolean(x.favorite),
+            url: x.url || '',
+            memo: x.memo || ''
+          }))
+        : [];
+
+      const recs = Array.isArray(base.recs)
+        ? base.recs.map((x, i) => ({
+            id: x.id || `r_${i}`,
+            title: x.title || '',
+            segment: x.segment === 'curious' ? 'curious' : 'recommend',
+            from: x.from || 'me',
+            to: x.to || 'partner',
+            category: x.category || '',
+            status: x.status === '済' ? '済' : '未',
+            doneAction: x.doneAction || (x.status === '済' ? '観た！' : ''),
+            favorite: Boolean(x.favorite),
+            url: x.url || '',
+            memo: x.memo || ''
+          }))
+        : [];
+
+      const places = Array.isArray(base.places)
+        ? base.places.map((x, i) => ({
+            id: x.id || `p_${i}`,
+            title: x.title || '',
+            area: x.area || '',
+            category: x.category || '',
+            status: x.status === '済' ? '済' : '未',
+            favorite: Boolean(x.favorite),
+            url: x.url || '',
+            memo: x.memo || ''
+          }))
+        : [];
+
+      const bucket = Array.isArray(base.bucket)
+        ? base.bucket.map((x, i) => ({
+            id: x.id || `b_${i}`,
+            title: x.title || '',
+            category: x.category || '',
+            status: x.status === '済' ? '済' : '未',
+            favorite: Boolean(x.favorite),
+            doneDate: x.doneDate || '',
+            url: x.url || '',
+            memo: x.memo || ''
+          }))
+        : [];
+
+      return { places, bucket, wishlist, recs };
+    }
+
+    function hasAnyItems(d) {
+      return Boolean(
+        (d.places && d.places.length) ||
+        (d.bucket && d.bucket.length) ||
+        (d.wishlist && d.wishlist.length) ||
+        (d.recs && d.recs.length)
+      );
+    }
+
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_DATA);
-        if (!raw) return structuredClone(SAMPLE_DATA);
-        const parsed = JSON.parse(raw);
-        const wishlist = Array.isArray(parsed.wishlist)
-          ? parsed.wishlist.map((x) => ({ owner: x.owner || 'me', price: x.price || '', ...x }))
-          : [];
-        const recs = Array.isArray(parsed.recs)
-          ? parsed.recs.map((x) => ({
-              from: x.from || 'me',
-              to: x.to || 'partner',
-              doneAction: x.doneAction || (x.status === '済' ? '観た！' : ''),
-              ...x
-            }))
-          : [];
-        return {
-          places: Array.isArray(parsed.places) ? parsed.places : [],
-          bucket: Array.isArray(parsed.bucket) ? parsed.bucket : [],
-          wishlist,
-          recs
-        };
+        if (!raw) return structuredClone(EMPTY_DATA);
+        return normalizeData(JSON.parse(raw));
       } catch {
-        return structuredClone(SAMPLE_DATA);
+        return structuredClone(EMPTY_DATA);
       }
     }
 
@@ -866,10 +612,7 @@
         };
       } catch {
         return {
-          name1: '私',
-          name2: '彼氏',
-          gasUrl: DEFAULT_GAS_URL,
-          token: DEFAULT_TOKEN,
+          name1: '私', name2: '彼氏', gasUrl: DEFAULT_GAS_URL, token: DEFAULT_TOKEN,
           categories: structuredClone(DEFAULT_CATEGORIES)
         };
       }
@@ -889,8 +632,7 @@
     }
 
     function getOwnerLabel(owner) {
-      if (owner === 'partner') return state.auth.name2 || '彼氏';
-      return state.auth.name1 || '私';
+      return owner === 'partner' ? (state.auth.name2 || '彼氏') : (state.auth.name1 || '私');
     }
 
     function getPlaceStatusLabel(status) {
@@ -922,7 +664,6 @@
         const del = document.createElement('button');
         del.type = 'button';
         del.textContent = '×';
-        del.title = '削除';
         del.onclick = () => {
           const nextCats = {
             ...state.auth.categories,
@@ -971,38 +712,22 @@
     function renderToolbar() {
       const el = document.getElementById('view-toolbar');
       const statusOptions = state.tab === 'places'
-        ? [
-            { key: 'all', label: 'すべて' },
-            { key: '未', label: '行きたい' },
-            { key: '済', label: '行った' }
-          ]
-        : [
-            { key: 'all', label: 'すべて' },
-            { key: '未', label: '未' },
-            { key: '済', label: '済' }
-          ];
+        ? [{ key: 'all', label: 'すべて' }, { key: '未', label: '行きたい' }, { key: '済', label: '行った' }]
+        : [{ key: 'all', label: 'すべて' }, { key: '未', label: '未' }, { key: '済', label: '済' }];
 
       el.innerHTML = '';
       statusOptions.forEach((opt) => {
         const b = document.createElement('button');
         b.className = `chip ${state.statusFilter === opt.key ? 'active' : ''}`;
         b.textContent = opt.label;
-        b.onclick = () => {
-          state.statusFilter = opt.key;
-          renderCards();
-          renderToolbar();
-        };
+        b.onclick = () => { state.statusFilter = opt.key; renderCards(); renderToolbar(); };
         el.appendChild(b);
       });
 
       const favBtn = document.createElement('button');
       favBtn.className = `chip ${state.onlyFav ? 'active' : ''}`;
       favBtn.textContent = '♥ お気に入りのみ';
-      favBtn.onclick = () => {
-        state.onlyFav = !state.onlyFav;
-        renderCards();
-        renderToolbar();
-      };
+      favBtn.onclick = () => { state.onlyFav = !state.onlyFav; renderCards(); renderToolbar(); };
       el.appendChild(favBtn);
 
       if (state.tab === 'wishlist') {
@@ -1014,11 +739,7 @@
           const b = document.createElement('button');
           b.className = `chip ${state.ownerFilter === opt.key ? 'active' : ''}`;
           b.textContent = opt.label;
-          b.onclick = () => {
-            state.ownerFilter = opt.key;
-            renderCards();
-            renderToolbar();
-          };
+          b.onclick = () => { state.ownerFilter = opt.key; renderCards(); renderToolbar(); };
           el.appendChild(b);
         });
         return;
@@ -1035,11 +756,7 @@
           const b = document.createElement('button');
           b.className = `chip ${state.recDirectionFilter === opt.key ? 'active' : ''}`;
           b.textContent = opt.label;
-          b.onclick = () => {
-            state.recDirectionFilter = opt.key;
-            renderCards();
-            renderToolbar();
-          };
+          b.onclick = () => { state.recDirectionFilter = opt.key; renderCards(); renderToolbar(); };
           el.appendChild(b);
         });
       }
@@ -1052,11 +769,7 @@
         const allCatBtn = document.createElement('button');
         allCatBtn.className = `chip ${state.categoryFilter === 'all' ? 'active' : ''}`;
         allCatBtn.textContent = 'カテゴリ: すべて';
-        allCatBtn.onclick = () => {
-          state.categoryFilter = 'all';
-          renderCards();
-          renderToolbar();
-        };
+        allCatBtn.onclick = () => { state.categoryFilter = 'all'; renderCards(); renderToolbar(); };
         el.appendChild(allCatBtn);
 
         categories.forEach((cat) => {
@@ -1065,8 +778,7 @@
           b.textContent = cat;
           b.onclick = () => {
             state.categoryFilter = state.categoryFilter === cat ? 'all' : cat;
-            renderCards();
-            renderToolbar();
+            renderCards(); renderToolbar();
           };
           el.appendChild(b);
         });
@@ -1086,11 +798,7 @@
         b.setAttribute('role', 'tab');
         b.setAttribute('aria-selected', String(state.recSegment === seg.key));
         b.textContent = seg.label;
-        b.onclick = () => {
-          state.recSegment = seg.key;
-          state.categoryFilter = 'all';
-          render();
-        };
+        b.onclick = () => { state.recSegment = seg.key; state.categoryFilter = 'all'; render(); };
         el.appendChild(b);
       });
     }
@@ -1116,7 +824,10 @@
 
       container.innerHTML = '';
       if (!filtered.length) {
-        container.innerHTML = '<p class="status-text">該当するアイテムがありません。</p>';
+        const msg = !state.auth.gasUrl && !hasAnyItems(state.data)
+          ? 'データがありません。設定タブからGAS URLを入力して「GASから読み込む」を押すか、「+ 追加」で作成してください。'
+          : '該当するアイテムがありません。';
+        container.innerHTML = `<p class="status-text">${msg}</p>`;
         return;
       }
 
@@ -1149,7 +860,6 @@
         const handle = document.createElement('span');
         handle.className = 'drag-handle';
         handle.textContent = '⋮⋮';
-        handle.title = 'ドラッグで並べ替え';
 
         const title = document.createElement('h3');
         title.className = 'card-title';
@@ -1162,6 +872,7 @@
           item.favorite = !item.favorite;
           saveData();
           renderCards();
+          syncWithGas('push');
         };
 
         top.append(handle, title, fav);
@@ -1192,7 +903,6 @@
             a.textContent = 'リンク';
             inlineMeta.appendChild(a);
           }
-
           card.appendChild(inlineMeta);
         }
 
@@ -1263,16 +973,11 @@
           sel.value = getRecSelectValue(item);
           sel.onchange = () => {
             const val = sel.value;
-            if (val === '未') {
-              item.status = '未';
-              item.doneAction = '';
-            } else {
-              item.status = '済';
-              item.doneAction = val;
-            }
+            if (val === '未') { item.status = '未'; item.doneAction = ''; }
+            else { item.status = '済'; item.doneAction = val; }
             saveData();
             renderCards();
-            syncWithGas(false);
+            syncWithGas('push');
           };
           rightMeta.appendChild(sel);
         }
@@ -1313,6 +1018,7 @@
           saveData();
           renderToolbar();
           renderCards();
+          syncWithGas('push');
         };
 
         leftActions.append(editBtn, delBtn);
@@ -1398,13 +1104,9 @@
       document.getElementById('f-url').value = item?.url || '';
       document.getElementById('f-memo').value = item?.memo || '';
 
-      if (isRecs) {
-        statusSelect.value = item ? getRecSelectValue(item) : '未';
-      } else if (item?.status && statuses.includes(item.status)) {
-        statusSelect.value = item.status;
-      } else {
-        statusSelect.value = '未';
-      }
+      if (isRecs) statusSelect.value = item ? getRecSelectValue(item) : '未';
+      else if (item?.status && statuses.includes(item.status)) statusSelect.value = item.status;
+      else statusSelect.value = '未';
 
       document.getElementById('modal-backdrop').classList.add('open');
     }
@@ -1414,39 +1116,91 @@
       state.editingId = null;
     }
 
+    async function tryPullFromGas() {
+      const url = state.auth.gasUrl;
+      if (!url) return { ok: false, reason: 'no_url' };
+
+      // 1) GET (doGet) を試す
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const q = `${sep}action=pull${state.auth.token ? `&token=${encodeURIComponent(state.auth.token)}` : ''}`;
+        const res = await fetch(url + q, { method: 'GET' });
+        if (res.ok) {
+          const json = await res.json();
+          const normalized = normalizeData(json);
+          if (hasAnyItems(normalized) || (json && json.ok)) {
+            return { ok: true, data: normalized };
+          }
+        }
+      } catch {}
+
+      // 2) POST (pull / load / get) を順に試す
+      for (const action of ['pull', 'load', 'get']) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, token: state.auth.token })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const normalized = normalizeData(json);
+            if (hasAnyItems(normalized) || (json && json.ok)) {
+              return { ok: true, data: normalized };
+            }
+          }
+        } catch {}
+      }
+
+      return { ok: false, reason: 'fetch_failed' };
+    }
+
     async function syncWithGas(mode = 'push') {
       const msgEl = document.getElementById('settings-msg');
       if (!state.auth.gasUrl) {
         if (msgEl) msgEl.textContent = 'GAS URLが未設定のためローカル保存のみです。';
         return;
       }
-      if (msgEl) msgEl.textContent = mode === 'pull' ? 'GASから読み込み中...' : 'GASへ書き込み中...';
-      try {
-        const bodyPayload = mode === 'pull'
-          ? { action: 'pull', token: state.auth.token }
-          : { action: 'sync', token: state.auth.token, data: state.data };
 
+      if (mode === 'pull') {
+        if (msgEl) msgEl.textContent = 'GASから読み込み中...';
+        const res = await tryPullFromGas();
+        if (res.ok) {
+          state.data = res.data;
+          state.hasPulledFromGas = true;
+          saveData();
+          if (state.tab !== 'settings') { renderToolbar(); renderCards(); }
+          if (msgEl) msgEl.textContent = 'GASから最新データを読み込みました。';
+        } else {
+          if (msgEl) msgEl.textContent = '読み込みできませんでした。GASの公開設定（全員）やURLを確認してください。';
+        }
+        return;
+      }
+
+      // 空データでの誤上書き防止
+      if (!state.hasPulledFromGas && !hasAnyItems(state.data)) {
+        if (msgEl) msgEl.textContent = '未取得のまま空データで上書きしないよう送信を止めました。先に「GASから読み込む」をお試しください。';
+        return;
+      }
+
+      if (msgEl) msgEl.textContent = 'GASへ書き込み中...';
+      try {
         const res = await fetch(state.auth.gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(bodyPayload)
+          body: JSON.stringify({ action: 'sync', token: state.auth.token, data: state.data })
         });
         const json = await res.json();
-        if (json && json.data) {
-          state.data = { ...state.data, ...json.data };
+        const normalized = normalizeData(json);
+        if (hasAnyItems(normalized)) {
+          state.data = normalized;
+          state.hasPulledFromGas = true;
           saveData();
-          if (state.tab !== 'settings') {
-            renderToolbar();
-            renderCards();
-          }
+          if (state.tab !== 'settings') { renderToolbar(); renderCards(); }
         }
-        if (msgEl) {
-          msgEl.textContent = mode === 'pull'
-            ? 'GASから最新データを読み込みました。'
-            : 'GASへ書き込みました。';
-        }
+        if (msgEl) msgEl.textContent = 'GASへ書き込みました。';
       } catch {
-        if (msgEl) msgEl.textContent = '接続できませんでした。URLやデプロイ設定を確認してください。';
+        if (msgEl) msgEl.textContent = '書き込みに失敗しました。URLやデプロイ設定を確認してください。';
       }
     }
 
@@ -1462,7 +1216,6 @@
     });
 
     document.getElementById('cfg-cat-tab').addEventListener('change', renderCategoryEditor);
-
     document.getElementById('btn-add-cat').addEventListener('click', () => {
       const input = document.getElementById('cfg-cat-input');
       const val = input.value.trim();
@@ -1470,12 +1223,7 @@
       const tabKey = document.getElementById('cfg-cat-tab').value;
       const current = state.auth.categories[tabKey] || [];
       if (!current.includes(val)) {
-        saveAuth({
-          categories: {
-            ...state.auth.categories,
-            [tabKey]: [...current, val]
-          }
-        });
+        saveAuth({ categories: { ...state.auth.categories, [tabKey]: [...current, val] } });
       }
       input.value = '';
       renderCategoryEditor();
@@ -1537,7 +1285,7 @@
       syncWithGas('push');
     });
 
-    document.getElementById('btn-save-settings').addEventListener('click', () => {
+    document.getElementById('btn-save-settings').addEventListener('click', async () => {
       saveAuth({
         name1: document.getElementById('cfg-name1').value,
         name2: document.getElementById('cfg-name2').value,
@@ -1546,19 +1294,8 @@
       });
       renderHeader();
       populateSettingsForm();
-      renderToolbar();
-      renderCards();
-      document.getElementById('settings-msg').textContent = '設定を保存しました。';
-    });
-
-    document.getElementById('btn-push-sync').addEventListener('click', () => {
-      saveAuth({
-        name1: document.getElementById('cfg-name1').value,
-        name2: document.getElementById('cfg-name2').value,
-        gasUrl: document.getElementById('cfg-gas-url').value,
-        token: document.getElementById('cfg-token').value
-      });
-      syncWithGas('push');
+      document.getElementById('settings-msg').textContent = '設定を保存しました。GASから読み込みを確認中...';
+      await syncWithGas('pull');
     });
 
     document.getElementById('btn-pull-sync').addEventListener('click', () => {
@@ -1571,7 +1308,20 @@
       syncWithGas('pull');
     });
 
+    document.getElementById('btn-push-sync').addEventListener('click', () => {
+      saveAuth({
+        name1: document.getElementById('cfg-name1').value,
+        name2: document.getElementById('cfg-name2').value,
+        gasUrl: document.getElementById('cfg-gas-url').value,
+        token: document.getElementById('cfg-token').value
+      });
+      syncWithGas('push');
+    });
+
     render();
+    if (state.auth.gasUrl) {
+      syncWithGas('pull');
+    }
   </script>
 </body>
 </html>
