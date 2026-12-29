@@ -518,7 +518,10 @@
       </div>
       <div class="field" id="wrap-done-date" style="display:none;">
         <label for="f-done-date">やった日</label>
-        <input type="date" id="f-done-date" />
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="date" id="f-done-date" />
+          <button type="button" class="btn small" id="btn-clear-done-date">クリア</button>
+        </div>
       </div>
       <div class="field">
         <label for="f-url">リンク（URL）</label>
@@ -944,6 +947,9 @@
 
     document.getElementById('btn-add').addEventListener('click', () => openModal(null));
     document.getElementById('btn-cancel').addEventListener('click', closeModal);
+    document.getElementById('btn-clear-done-date').addEventListener('click', () => {
+      document.getElementById('f-done-date').value = '';
+    });
     document.getElementById('modal-backdrop').addEventListener('click', (e) => {
       if (e.target.id === 'modal-backdrop') closeModal();
     });
@@ -965,7 +971,7 @@
         segment: document.getElementById('f-segment').value,
         status,
         doneAction,
-        doneDate: document.getElementById('f-done-date').value,
+        doneDate: document.getElementById('f-done-date').value.trim(),
         url: document.getElementById('f-url').value.trim(),
         memo: document.getElementById('f-memo').value.trim(),
         favorite: false
