@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Notes</title>
+  <title>Good Things Club</title>
+  <meta name="apple-mobile-web-app-title" content="Good Things Club" />
+  <meta name="theme-color" content="#D5345E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D5345E'/%3E%3Cstop offset='100%25' stop-color='%23FCD575'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23g)'/%3E%3Ctext x='90' y='118' font-family='sans-serif' font-size='88' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D5345E'/%3E%3Cstop offset='100%25' stop-color='%23FCD575'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23g)'/%3E%3Ctext x='90' y='118' font-family='sans-serif' font-size='88' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E" />
   <!-- Google Fonts: Klee One, Yomogi, Zen Kurenaido, Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,11 +32,21 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background: #e9e4dc;
       color: var(--ink);
       font-family: 'Noto Sans JP', sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* スマホ幅プレビュー用フレーム（本番では削除または 100% に戻してください） */
+    .mobile-preview-frame {
+      max-width: 390px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 32px rgba(43, 39, 37, 0.14);
+      position: relative;
     }
 
     /* Flat 3-color gingham check header (#D5345E, #FCD575, #FFFFFF) */
@@ -58,23 +72,29 @@
       gap: 12px;
     }
 
-    .brand-group { display: flex; flex-direction: column; gap: 2px; }
+    .site-header.has-logo .header-inner {
+      max-width: 100%;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 2px; width: 100%; }
 
     .brand-logo-wrap {
       display: none;
       align-items: center;
+      justify-content: center;
       width: 100%;
-      max-width: 560px;
     }
 
     .brand-logo-img {
       display: block;
       width: 100%;
-      max-height: 112px;
+      max-height: 150px;
       object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 6px 18px rgba(43, 39, 37, 0.14);
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
     }
 
     .brand-title {
@@ -91,8 +111,10 @@
 
     .bottom-nav {
       position: fixed;
-      left: 0;
-      right: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 390px;
       bottom: 0;
       z-index: 30;
       background: #ffffff;
@@ -371,13 +393,14 @@
   </style>
 </head>
 <body>
+  <div class="mobile-preview-frame">
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
         <div class="brand-logo-wrap" id="brand-logo-wrap">
           <img class="brand-logo-img" id="brand-logo-img" alt="Header Logo" />
         </div>
-        <h1 class="brand-title" id="brand-title">Our Notes</h1>
+        <h1 class="brand-title" id="brand-title">Good Things Club</h1>
       </div>
     </div>
   </header>
@@ -405,7 +428,7 @@
 
       <div class="field">
         <label for="cfg-title">アプリタイトル（settings.title）</label>
-        <input type="text" id="cfg-title" placeholder="例: Our Notes" />
+        <input type="text" id="cfg-title" placeholder="例: Good Things Club" />
       </div>
       <div class="field-row">
         <div class="field">
@@ -460,9 +483,8 @@
       </div>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <button class="btn primary" id="btn-save-settings">設定を保存</button>
+        <button class="btn primary" id="btn-push-sync">保存してGASへ送信</button>
         <button class="btn" id="btn-pull-sync">GASから読み込む（最新化）</button>
-        <button class="btn" id="btn-push-sync">GASへ書き込む（送信）</button>
         <span class="status-text" id="settings-msg"></span>
       </div>
     </section>
@@ -507,6 +529,7 @@
       </button>
     </div>
   </nav>
+  </div>
 
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
@@ -585,6 +608,17 @@
     const STORAGE_KEY_AUTH = 'our_notes_auth_v1';
     const DEFAULT_GAS_URL = '';
     const DEFAULT_TOKEN = '20261101';
+    const DEFAULT_HEADER_LOGO_URL = 'https://lh3.googleusercontent.com/d/13j6X_rPS1Oia9NPjo46DwwzpFSWzrFyp';
+
+    function normalizeLogoUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '';
+      const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/i) || trimmed.match(/[?&]id=([^&]+)/i);
+      if (driveFileMatch) {
+        return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`;
+      }
+      return trimmed;
+    }
 
     const TAB_TITLES = {
       places: '一緒に行きたい場所',
@@ -791,8 +825,8 @@
         const parsed = raw ? JSON.parse(raw) : {};
         const cats = parsed.categories || {};
         return {
-          title: parsed.title || 'Our Notes',
-          headerLogoUrl: parsed.headerLogoUrl || '',
+          title: parsed.title || 'Good Things Club',
+          headerLogoUrl: parsed.headerLogoUrl || DEFAULT_HEADER_LOGO_URL,
           name1: parsed.name1 || '緋那子',
           name2: parsed.name2 || '雅貴',
           gasUrl: parsed.gasUrl || DEFAULT_GAS_URL,
@@ -805,8 +839,8 @@
         };
       } catch {
         return {
-          title: 'Our Notes',
-          headerLogoUrl: '',
+          title: 'Good Things Club',
+          headerLogoUrl: DEFAULT_HEADER_LOGO_URL,
           name1: '緋那子',
           name2: '雅貴',
           gasUrl: DEFAULT_GAS_URL,
@@ -819,8 +853,8 @@
     function saveAuth(nextAuth) {
       const current = loadAuth();
       const merged = {
-        title: nextAuth.title !== undefined ? (String(nextAuth.title).trim() || 'Our Notes') : current.title,
-        headerLogoUrl: nextAuth.headerLogoUrl !== undefined ? String(nextAuth.headerLogoUrl).trim() : current.headerLogoUrl,
+        title: nextAuth.title !== undefined ? (String(nextAuth.title).trim() || 'Good Things Club') : current.title,
+        headerLogoUrl: nextAuth.headerLogoUrl !== undefined ? normalizeLogoUrl(nextAuth.headerLogoUrl) : current.headerLogoUrl,
         name1: (nextAuth.name1 ?? current.name1).trim() || current.name1,
         name2: (nextAuth.name2 ?? current.name2).trim() || current.name2,
         gasUrl: nextAuth.gasUrl !== undefined && nextAuth.gasUrl.trim() !== '' ? nextAuth.gasUrl.trim() : current.gasUrl,
@@ -843,26 +877,30 @@
     }
 
     function renderHeader() {
+      const headerEl = document.querySelector('.site-header');
       const titleEl = document.getElementById('brand-title');
       const logoWrap = document.getElementById('brand-logo-wrap');
       const logoImg = document.getElementById('brand-logo-img');
-      const titleText = state.auth.title || 'Our Notes';
-      const logoUrl = (state.auth.headerLogoUrl || '').trim();
+      const titleText = state.auth.title || 'Good Things Club';
+      const logoUrl = normalizeLogoUrl(state.auth.headerLogoUrl || DEFAULT_HEADER_LOGO_URL);
 
       titleEl.textContent = titleText;
       document.title = titleText;
 
       if (logoUrl) {
         logoImg.onload = () => {
+          headerEl.classList.add('has-logo');
           logoWrap.style.display = 'flex';
           titleEl.style.display = 'none';
         };
         logoImg.onerror = () => {
+          headerEl.classList.remove('has-logo');
           logoWrap.style.display = 'none';
           titleEl.style.display = 'block';
         };
         logoImg.src = logoUrl;
       } else {
+        headerEl.classList.remove('has-logo');
         logoImg.removeAttribute('src');
         logoWrap.style.display = 'none';
         titleEl.style.display = 'block';
@@ -897,7 +935,7 @@
     }
 
     function populateSettingsForm() {
-      document.getElementById('cfg-title').value = state.auth.title || 'Our Notes';
+      document.getElementById('cfg-title').value = state.auth.title || 'Good Things Club';
       document.getElementById('cfg-name1').value = state.auth.name1 || '';
       document.getElementById('cfg-name2').value = state.auth.name2 || '';
       document.getElementById('cfg-header-logo-url').value = state.auth.headerLogoUrl || '';
@@ -1414,7 +1452,7 @@
     function buildGasDataPayload() {
       return {
         settings: {
-          title: state.auth.title || 'Our Notes',
+          title: state.auth.title || 'Good Things Club',
           headerLogoUrl: state.auth.headerLogoUrl || '',
           name1: state.auth.name1 || '緋那子',
           name2: state.auth.name2 || '雅貴',
@@ -1632,7 +1670,20 @@
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('btn-save-settings').addEventListener('click', async () => {
+    document.getElementById('btn-pull-sync').addEventListener('click', () => {
+      saveAuth({
+        title: document.getElementById('cfg-title').value,
+        name1: document.getElementById('cfg-name1').value,
+        name2: document.getElementById('cfg-name2').value,
+        headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
+        gasUrl: document.getElementById('cfg-gas-url').value,
+        token: document.getElementById('cfg-token').value
+      });
+      renderHeader();
+      syncWithGas('pull');
+    });
+
+    document.getElementById('btn-push-sync').addEventListener('click', async () => {
       saveAuth({
         title: document.getElementById('cfg-title').value,
         name1: document.getElementById('cfg-name1').value,
@@ -1643,32 +1694,7 @@
       });
       renderHeader();
       populateSettingsForm();
-      document.getElementById('settings-msg').textContent = '設定を保存しました。GASから読み込みを確認中...';
-      await syncWithGas('pull');
-    });
-
-    document.getElementById('btn-pull-sync').addEventListener('click', () => {
-      saveAuth({
-        title: document.getElementById('cfg-title').value,
-        name1: document.getElementById('cfg-name1').value,
-        name2: document.getElementById('cfg-name2').value,
-        headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
-        gasUrl: document.getElementById('cfg-gas-url').value,
-        token: document.getElementById('cfg-token').value
-      });
-      syncWithGas('pull');
-    });
-
-    document.getElementById('btn-push-sync').addEventListener('click', () => {
-      saveAuth({
-        title: document.getElementById('cfg-title').value,
-        name1: document.getElementById('cfg-name1').value,
-        name2: document.getElementById('cfg-name2').value,
-        headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
-        gasUrl: document.getElementById('cfg-gas-url').value,
-        token: document.getElementById('cfg-token').value
-      });
-      syncWithGas('push');
+      await syncWithGas('push');
     });
 
     render();
