@@ -336,7 +336,19 @@
 
     .link-anchor { color: var(--accent-red); text-decoration: none; font-weight: 500; font-size: 0.84rem; }
     .link-anchor:hover { text-decoration: underline; }
-    .drag-handle { cursor: grab; color: var(--muted); font-size: 0.95rem; user-select: none; }
+    .drag-handle {
+      cursor: grab;
+      color: var(--muted);
+      font-size: 1.05rem;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      padding: 2px 6px 2px 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    .drag-handle:active { cursor: grabbing; color: var(--accent-red); }
+    .card.drag-over { outline: 2px solid var(--accent-yellow); }
 
     .settings-panel {
       background: var(--surface);
@@ -357,6 +369,44 @@
       font-size: 0.84rem;
       color: var(--ink);
       line-height: 1.65;
+    }
+
+    .sync-guide summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--accent-red);
+      user-select: none;
+    }
+
+    .sync-guide summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .sync-guide-chevron {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent-red);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .sync-guide[open] .sync-guide-chevron {
+      transform: rotate(180deg);
+    }
+
+    .sync-guide-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
     }
 
     .sync-guide strong { color: var(--accent-red); }
@@ -439,29 +489,33 @@
     <div id="cards-container" class="cards-grid"></div>
 
     <section id="settings-view" class="settings-panel" style="display:none;">
-      <div class="sync-guide">
-        <strong>スプレッドシート連携の向き：</strong><br />
-        このアプリは<strong>この端末（ブラウザ）からGASへ書き込む（<code>saveAll</code>）</strong>のが基本です。
-        「GASから読み込む（最新化）」を押すと <code>getAll</code> で各シートの <code>json</code> 列と <code>settings</code> を取り込みます（未取得のまま空データで上書きしないよう保護しています）。<br />
-        ※ <code>headerLogoUrl</code> も <code>settings</code> シートで読み書きされます（直リンクまたは Drive 公開URL推奨）。
+      <details class="sync-guide">
+        <summary>
+          <span>スプレッドシート連携の向き・説明</span>
+          <svg class="sync-guide-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <div class="sync-guide-body">
+          このアプリは<strong>この端末（ブラウザ）からGASへ書き込む（<code>saveAll</code>）</strong>のが基本です。
+          「GASから読み込む（最新化）」を押すと <code>getAll</code> で各シートの <code>json</code> 列と <code>settings</code> を取り込みます（未取得のまま空データで上書きしないよう保護しています）。<br />
+          ※ <code>headerLogoUrl</code> も <code>settings</code> シートで読み書きされます（直リンクまたは Drive 公開URL推奨）。
+        </div>
+      </details>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="cfg-name1">名前1</label>
+          <input type="text" id="cfg-name1" placeholder="名前1" />
+        </div>
+        <div class="field">
+          <label for="cfg-name2">名前2</label>
+          <input type="text" id="cfg-name2" placeholder="名前2" />
+        </div>
       </div>
 
       <div class="field">
-        <label for="cfg-title">アプリタイトル（settings.title）</label>
-        <input type="text" id="cfg-title" placeholder="例: Good Things Club" />
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="cfg-name1">あなたの名前（p1）</label>
-          <input type="text" id="cfg-name1" placeholder="例: 緋那子" />
-        </div>
-        <div class="field">
-          <label for="cfg-name2">相手の名前（p2）</label>
-          <input type="text" id="cfg-name2" placeholder="例: 雅貴" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="cfg-header-logo-url">ヘッダーロゴ画像URL（settings.headerLogoUrl）</label>
+        <label for="cfg-header-logo-url">ヘッダーロゴ画像URL</label>
         <input type="url" id="cfg-header-logo-url" placeholder="https://...（未設定ならギンガム＋タイトル表示）" />
       </div>
       <div class="field">
@@ -481,14 +535,14 @@
       </div>
 
       <div class="category-editor">
-        <h3 class="category-editor-title">カテゴリ・ジャンル設定（settings シート連携）</h3>
+        <h3 class="category-editor-title">カテゴリ・ジャンル設定</h3>
         <div class="field-row">
           <div class="field">
             <label for="cfg-cat-tab">対象タブ</label>
             <select id="cfg-cat-tab">
-              <option value="places">場所（placeCategories）</option>
+              <option value="places">場所</option>
               <option value="bucket">やりたい</option>
-              <option value="recs">おすすめ（recGenres）</option>
+              <option value="recs">おすすめ</option>
             </select>
           </div>
           <div class="field">
@@ -955,7 +1009,6 @@
     }
 
     function populateSettingsForm() {
-      document.getElementById('cfg-title').value = state.auth.title || 'Good Things Club';
       document.getElementById('cfg-name1').value = state.auth.name1 || '';
       document.getElementById('cfg-name2').value = state.auth.name2 || '';
       document.getElementById('cfg-header-logo-url').value = state.auth.headerLogoUrl || '';
@@ -1119,21 +1172,45 @@
         card.draggable = true;
         card.dataset.id = item.id;
 
-        card.addEventListener('dragstart', () => card.classList.add('dragging'));
-        card.addEventListener('dragend', () => card.classList.remove('dragging'));
-        card.addEventListener('dragover', (e) => e.preventDefault());
-        card.addEventListener('drop', (e) => {
-          e.preventDefault();
-          const dragging = container.querySelector('.dragging');
-          if (!dragging || dragging.dataset.id === item.id) return;
+        const reorderCards = (fromId, toId) => {
+          if (!fromId || !toId || fromId === toId) return;
           const arr = state.data[state.tab];
-          const fromIdx = arr.findIndex((x) => x.id === dragging.dataset.id);
-          const toIdx = arr.findIndex((x) => x.id === item.id);
+          const fromIdx = arr.findIndex((x) => x.id === fromId);
+          const toIdx = arr.findIndex((x) => x.id === toId);
           if (fromIdx < 0 || toIdx < 0) return;
           const [moved] = arr.splice(fromIdx, 1);
           arr.splice(toIdx, 0, moved);
           saveData();
           renderCards();
+          syncWithGas('push');
+        };
+
+        // PC用 ドラッグ＆ドロップ
+        card.addEventListener('dragstart', (e) => {
+          card.classList.add('dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', item.id);
+          }
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          container.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+        });
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          const dragging = container.querySelector('.dragging');
+          if (dragging && dragging !== card) card.classList.add('drag-over');
+        });
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('drag-over');
+        });
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          const dragging = container.querySelector('.dragging');
+          const fromId = (dragging && dragging.dataset.id) || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          reorderCards(fromId, item.id);
         });
 
         const top = document.createElement('div');
@@ -1141,6 +1218,37 @@
         const handle = document.createElement('span');
         handle.className = 'drag-handle';
         handle.textContent = '⋮⋮';
+        handle.title = 'ドラッグして並べ替え';
+
+        // スマホ・タッチ端末用 並べ替え（⋮⋮ハンドルを長押し/ドラッグ）
+        let touchTargetId = null;
+        handle.addEventListener('touchstart', () => {
+          card.classList.add('dragging');
+          touchTargetId = null;
+        }, { passive: true });
+        handle.addEventListener('touchmove', (e) => {
+          const touch = e.touches && e.touches[0];
+          if (!touch) return;
+          e.preventDefault();
+          const el = document.elementFromPoint(touch.clientX, touch.clientY);
+          const overCard = el ? el.closest('.card') : null;
+          container.querySelectorAll('.drag-over').forEach((c) => c.classList.remove('drag-over'));
+          if (overCard && overCard !== card && container.contains(overCard)) {
+            overCard.classList.add('drag-over');
+            touchTargetId = overCard.dataset.id;
+          } else {
+            touchTargetId = null;
+          }
+        }, { passive: false });
+        handle.addEventListener('touchend', () => {
+          card.classList.remove('dragging');
+          container.querySelectorAll('.drag-over').forEach((c) => c.classList.remove('drag-over'));
+          if (touchTargetId && touchTargetId !== item.id) {
+            reorderCards(item.id, touchTargetId);
+          }
+          touchTargetId = null;
+        });
+
         const title = document.createElement('h3');
         title.className = 'card-title';
         title.textContent = item.title;
@@ -1712,7 +1820,7 @@
 
     document.getElementById('btn-pull-sync').addEventListener('click', () => {
       saveAuth({
-        title: document.getElementById('cfg-title').value,
+        title: 'Good Things Club',
         name1: document.getElementById('cfg-name1').value,
         name2: document.getElementById('cfg-name2').value,
         headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
@@ -1725,7 +1833,7 @@
 
     document.getElementById('btn-push-sync').addEventListener('click', async () => {
       saveAuth({
-        title: document.getElementById('cfg-title').value,
+        title: 'Good Things Club',
         name1: document.getElementById('cfg-name1').value,
         name2: document.getElementById('cfg-name2').value,
         headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
