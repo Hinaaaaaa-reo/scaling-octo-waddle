@@ -1404,6 +1404,9 @@
       document.getElementById('wrap-done-date').style.display = showDateField ? 'grid' : 'none';
       const doneDateLabel = document.querySelector('label[for="f-done-date"]');
       if (doneDateLabel) doneDateLabel.textContent = state.tab === 'places' ? '行った日' : 'やった日';
+
+      const ownerSelect = document.getElementById('f-owner');
+      const buyerSelect = document.getElementById('f-buyer');
       const fromSelect = document.getElementById('f-from');
       const toSelect = document.getElementById('f-to');
       const personOptions = [
