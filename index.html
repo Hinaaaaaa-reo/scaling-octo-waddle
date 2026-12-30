@@ -279,7 +279,20 @@
     }
 
     .fav-btn { border: none; background: transparent; color: var(--accent-red); font-size: 1.25rem; cursor: pointer; padding: 0 4px; line-height: 1; }
-    .place-inline-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .place-inline-meta {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .place-date-row {
+      display: flex;
+      align-items: center;
+      font-size: 0.82rem;
+    }
     .card-memo { margin: 0; font-size: 0.9rem; color: var(--ink); white-space: pre-wrap; }
 
     .card-meta-row {
@@ -560,6 +573,16 @@
         <button class="btn primary" id="btn-push-sync">保存してGASへ送信</button>
         <button class="btn" id="btn-pull-sync">GASから読み込む（最新化）</button>
         <span class="status-text" id="settings-msg"></span>
+      </div>
+
+      <div class="category-editor">
+        <h3 class="category-editor-title">バックアップ・復元</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn small" id="btn-download-backup">バックアップJSONをダウンロード</button>
+          <button type="button" class="btn small" id="btn-copy-backup">JSONをコピー</button>
+          <label class="btn small" for="cfg-restore-file" style="margin:0;">バックアップから復元</label>
+          <input type="file" id="cfg-restore-file" accept="application/json,.json" style="display:none;" />
+        </div>
       </div>
     </section>
   </main>
@@ -943,7 +966,7 @@
       return normalizePersonId(owner, 'p1') === 'p2' ? (state.auth.name2 || '雅貴') : (state.auth.name1 || '緋那子');
     }
 
-    function getPlaceStatusLabel(status) { return status === '済' ? '行った' : '行きたい'; }
+    function getPlaceStatusLabel(status) { return status === '済' ? '行った！' : '行きたい！'; }
     function getWishlistStatusLabel(status) { return status === '済' ? '購入済み' : '未購入'; }
     function getRecSelectValue(item) {
       if (item.status === '未') return '未';
@@ -1277,22 +1300,16 @@
         if (state.tab === 'places') {
           const inlineMeta = document.createElement('div');
           inlineMeta.className = 'place-inline-meta';
-          const placeStatus = document.createElement('span');
-          placeStatus.className = 'badge';
-          placeStatus.textContent = getPlaceStatusLabel(item.status);
-          inlineMeta.appendChild(placeStatus);
           if (item.category) {
             const cat = document.createElement('span');
             cat.className = 'badge';
             cat.textContent = item.category;
             inlineMeta.appendChild(cat);
           }
-          if (item.visitedDate) {
-            const visited = document.createElement('span');
-            visited.className = 'badge';
-            visited.textContent = `行った日: ${item.visitedDate}`;
-            inlineMeta.appendChild(visited);
-          }
+          const placeStatus = document.createElement('span');
+          placeStatus.className = 'badge';
+          placeStatus.textContent = getPlaceStatusLabel(item.status);
+          inlineMeta.appendChild(placeStatus);
           if (item.url) {
             const a = document.createElement('a');
             a.className = 'link-anchor';
@@ -1303,36 +1320,15 @@
             inlineMeta.appendChild(a);
           }
           card.appendChild(inlineMeta);
-        }
 
-        if (item.memo) {
-          const memo = document.createElement('p');
-          memo.className = 'card-memo';
-          memo.textContent = item.memo;
-          card.appendChild(memo);
-        }
-
-        const badges = document.createElement('div');
-        badges.className = 'badge-group';
-
-        if (state.tab === 'wishlist') {
-          const ownerBadge = document.createElement('span');
-          ownerBadge.className = 'badge owner-badge';
-          ownerBadge.textContent = getOwnerLabel(item.owner || 'p1');
-          badges.appendChild(ownerBadge);
-
-          if (item.price) {
-            const priceBadge = document.createElement('span');
-            priceBadge.className = 'badge price-badge';
-            priceBadge.textContent = `参考: ${item.price}`;
-            badges.appendChild(priceBadge);
-          }
-
-          if (item.status === '済' && item.buyer) {
-            const buyerBadge = document.createElement('span');
-            buyerBadge.className = 'badge buyer-badge';
-            buyerBadge.textContent = `買った人: ${getOwnerLabel(item.buyer)}`;
-            badges.appendChild(buyerBadge);
+          if (item.visitedDate) {
+            const dateRow = document.createElement('div');
+            dateRow.className = 'place-date-row';
+            const visited = document.createElement('span');
+            visited.className = 'badge';
+            visited.textContent = `行った日: ${item.visitedDate}`;
+            dateRow.appendChild(visited);
+            card.appendChild(dateRow);
           }
         }
 
@@ -1843,6 +1839,89 @@
       renderHeader();
       populateSettingsForm();
       await syncWithGas('push');
+    });
+
+    function buildBackupJson() {
+      return JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        app: 'Good Things Club',
+        auth: state.auth,
+        data: state.data
+      }, null, 2);
+    }
+
+    document.getElementById('btn-download-backup').addEventListener('click', () => {
+      const msgEl = document.getElementById('settings-msg');
+      try {
+        const jsonStr = buildBackupJson();
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `good-things-club-backup-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = 'バックアップJSONをダウンロードしました。';
+      } catch {
+        if (msgEl) msgEl.textContent = 'バックアップのダウンロードに失敗しました。';
+      }
+    });
+
+    document.getElementById('btn-copy-backup').addEventListener('click', () => {
+      const msgEl = document.getElementById('settings-msg');
+      try {
+        const jsonStr = buildBackupJson();
+        const ta = document.createElement('textarea');
+        ta.value = jsonStr;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        if (msgEl) msgEl.textContent = 'バックアップJSONをクリップボードにコピーしました。';
+      } catch {
+        if (msgEl) msgEl.textContent = 'JSONのコピーに失敗しました。';
+      }
+    });
+
+    document.getElementById('cfg-restore-file').addEventListener('change', (e) => {
+      const msgEl = document.getElementById('settings-msg');
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const nextData = normalizeData(parsed.data || parsed);
+          if (!hasAnyItems(nextData)) {
+            if (msgEl) msgEl.textContent = '復元できるデータが見つかりませんでした。';
+            return;
+          }
+          state.data = nextData;
+          saveData();
+          if (parsed.auth && typeof parsed.auth === 'object') {
+            saveAuth({
+              title: 'Good Things Club',
+              name1: parsed.auth.name1,
+              name2: parsed.auth.name2,
+              headerLogoUrl: parsed.auth.headerLogoUrl,
+              categories: parsed.auth.categories
+            });
+            populateSettingsForm();
+          }
+          renderHeader();
+          if (msgEl) msgEl.textContent = 'バックアップから復元しました（必要なら「保存してGASへ送信」を押してください）。';
+        } catch {
+          if (msgEl) msgEl.textContent = 'JSONの読み込みに失敗しました。形式を確認してください。';
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
     });
 
     render();
