@@ -778,7 +778,21 @@
       if (!Array.isArray(rows)) return [];
       const out = [];
       rows.forEach((entry) => {
-        if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+        if (entry === null || entry === undefined) return;
+        if (Array.isArray(entry)) {
+          const cell = entry[0];
+          if (!cell || cell === 'json') return;
+          if (typeof cell === 'string') {
+            try {
+              const parsed = JSON.parse(cell);
+              if (parsed && typeof parsed === 'object') out.push(parsed);
+            } catch {}
+          } else if (typeof cell === 'object') {
+            out.push(cell);
+          }
+          return;
+        }
+        if (typeof entry === 'object') {
           if (typeof entry.json === 'string') {
             try {
               const parsed = JSON.parse(entry.json);
@@ -1174,9 +1188,10 @@
         if (state.tab !== 'wishlist' && state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
         if (state.tab === 'wishlist' && normalizePersonId(item.owner, 'p1') !== state.wishlistOwnerTab) return false;
         if (state.tab === 'recs') {
-          if ((item.segment || 'recommend') !== state.recSegment) return false;
+          const seg = item.segment || 'recommend';
+          if (seg !== state.recSegment) return false;
           const from = normalizePersonId(item.from, 'p1');
-          const to = normalizePersonId(item.to, from === 'p1' ? 'p2' : 'p1');
+          const to = normalizePersonId(item.to, 'p2');
           if (state.recDirectionFilter === 'p1_to_p2' && !(from === 'p1' && to === 'p2')) return false;
           if (state.recDirectionFilter === 'p2_to_p1' && !(from === 'p2' && to === 'p1')) return false;
         }
@@ -1296,6 +1311,9 @@
           top.appendChild(statusBadge);
         }
         card.appendChild(top);
+
+        const badges = document.createElement('div');
+        badges.className = 'badge-group';
 
         if (state.tab === 'places') {
           const inlineMeta = document.createElement('div');
@@ -1681,7 +1699,8 @@
           renderHeader();
           if (state.tab === 'settings') populateSettingsForm();
           else { renderToolbar(); renderCards(); }
-          if (msgEl) msgEl.textContent = 'GASから最新データを読み込みました。';
+          const counts = `場所:${state.data.places.length} / やりたい:${state.data.bucket.length} / ほしい物:${state.data.wishlist.length} / おすすめ:${state.data.recs.length}`;
+          if (msgEl) msgEl.textContent = `GASから読み込みました（${counts}）。`;
         } else {
           if (msgEl) msgEl.textContent = `読み込みに失敗しました（${res.reason}）。URL・トークン・公開設定を確認してください。`;
         }
