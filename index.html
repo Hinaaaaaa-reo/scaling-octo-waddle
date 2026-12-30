@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Notes</title>
+  <!-- Google Fonts: Klee One, Yomogi, Zen Kurenaido, Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&family=Zen+Kurenaido&display=swap" rel="stylesheet" />
@@ -34,6 +35,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Flat 3-color gingham check header (#D5345E, #FCD575, #FFFFFF) */
     .site-header {
       position: sticky;
       top: 0;
@@ -58,6 +60,23 @@
 
     .brand-group { display: flex; flex-direction: column; gap: 2px; }
 
+    .brand-logo-wrap {
+      display: none;
+      align-items: center;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .brand-logo-img {
+      display: block;
+      width: 100%;
+      max-height: 112px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 18px rgba(43, 39, 37, 0.14);
+    }
+
     .brand-title {
       margin: 0;
       font-family: 'Klee One', cursive, sans-serif;
@@ -68,21 +87,6 @@
       paint-order: stroke fill;
       -webkit-text-stroke: 1px #ffffff;
       text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(255, 255, 255, 0.9);
-    }
-
-    .brand-subtitle {
-      margin: 0;
-      font-family: var(--hand-font);
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0;
-      word-spacing: 0;
-      color: #3a3430;
-      background: rgba(255, 255, 255, 0.86);
-      padding: 2px 10px;
-      border-radius: 999px;
-      display: inline-block;
-      width: fit-content;
     }
 
     .bottom-nav {
@@ -234,13 +238,14 @@
     .card.dragging { opacity: 0.55; outline: 2px dashed var(--accent-red); }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 
+    /* Match card title font and color to card memos for legibility */
     .card-title, .card .card-title, .item-title {
       margin: 0;
-      font-family: var(--hand-font) !important;
+      font-family: 'Noto Sans JP', sans-serif !important;
       font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--muted) !important;
-      line-height: 1.35;
+      font-size: 1.02rem;
+      color: var(--ink) !important;
+      line-height: 1.45;
       flex: 1;
     }
 
@@ -369,8 +374,10 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
+        <div class="brand-logo-wrap" id="brand-logo-wrap">
+          <img class="brand-logo-img" id="brand-logo-img" alt="Header Logo" />
+        </div>
         <h1 class="brand-title" id="brand-title">Our Notes</h1>
-        <p class="brand-subtitle" id="brand-subtitle">緋那子&amp;雅貴の共有リスト</p>
       </div>
     </div>
   </header>
@@ -383,6 +390,7 @@
       </div>
     </div>
 
+    <div id="wishlist-segments" class="index-tabs" role="tablist" aria-label="欲しいもの区分" style="display:none;"></div>
     <div id="rec-segments" class="index-tabs" role="tablist" aria-label="おすすめ区分" style="display:none;"></div>
     <div id="view-toolbar" class="toolbar"></div>
     <div id="cards-container" class="cards-grid"></div>
@@ -391,9 +399,14 @@
       <div class="sync-guide">
         <strong>スプレッドシート連携の向き：</strong><br />
         このアプリは<strong>この端末（ブラウザ）からGASへ書き込む（<code>saveAll</code>）</strong>のが基本です。
-        「GASから読み込む（最新化）」を押すと <code>getAll</code> で各シートの <code>json</code> 列と <code>settings</code> を取り込みます（未取得のまま空データで上書きしないよう保護しています）。
+        「GASから読み込む（最新化）」を押すと <code>getAll</code> で各シートの <code>json</code> 列と <code>settings</code> を取り込みます（未取得のまま空データで上書きしないよう保護しています）。<br />
+        ※ <code>headerLogoUrl</code> も <code>settings</code> シートで読み書きされます（直リンクまたは Drive 公開URL推奨）。
       </div>
 
+      <div class="field">
+        <label for="cfg-title">アプリタイトル（settings.title）</label>
+        <input type="text" id="cfg-title" placeholder="例: Our Notes" />
+      </div>
       <div class="field-row">
         <div class="field">
           <label for="cfg-name1">あなたの名前（p1）</label>
@@ -402,6 +415,17 @@
         <div class="field">
           <label for="cfg-name2">相手の名前（p2）</label>
           <input type="text" id="cfg-name2" placeholder="例: 雅貴" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="cfg-header-logo-url">ヘッダーロゴ画像URL（settings.headerLogoUrl）</label>
+        <input type="url" id="cfg-header-logo-url" placeholder="https://...（未設定ならギンガム＋タイトル表示）" />
+      </div>
+      <div class="field">
+        <label for="cfg-header-logo-file">または端末から画像を選択（プレビュー・ローカル保存用）</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="file" id="cfg-header-logo-file" accept="image/*" />
+          <button type="button" class="btn small" id="btn-clear-logo">ロゴを解除</button>
         </div>
       </div>
       <div class="field">
@@ -578,18 +602,23 @@
       recs: ['映画', 'ドラマ', 'アニメ', '本・漫画', '音楽', 'お店・グルメ', '動画・Podcast', 'その他']
     };
 
+    // Sample data for immediate preview across all tabs
     const SAMPLE_DATA = {
       places: [
-        { id: 'p1', title: '海辺のベーカリーカフェ', area: '湘南', category: 'カフェ', status: '未', favorite: true, url: 'https://example.com', memo: '朝ごはんに行きたい' }
+        { id: 'p1', title: '海辺のベーカリーカフェ', area: '湘南', category: 'カフェ', status: '未', favorite: true, url: 'https://example.com', memo: '朝ごはんに行きたい', visitedDate: '', updatedAt: '2026-12-28T10:00:00.000Z' },
+        { id: 'p2', title: '鎌倉・長谷寺', area: '鎌倉', category: 'おでかけ', status: '済', favorite: false, url: '', memo: '海が見えてよかった', visitedDate: '2026-12-10', updatedAt: '2026-12-10T15:30:00.000Z' }
       ],
       bucket: [
-        { id: 'b1', title: '夜景ドライブでホットココア', category: '冬', status: '未', favorite: false, doneDate: '', url: '', memo: '' }
+        { id: 'b1', title: '夜景ドライブでホットココア', category: '冬', status: '未', favorite: false, doneDate: '', url: '', memo: '', updatedAt: '2026-12-28T12:00:00.000Z' },
+        { id: 'b2', title: '手巻き寿司パーティー', category: 'おうち', status: '済', favorite: false, doneDate: '2026-12-24', url: '', memo: '', updatedAt: '2026-12-24T20:00:00.000Z' }
       ],
       wishlist: [
-        { id: 'w1', title: '耐熱ガラスのティーポット', owner: 'p1', buyer: '', price: '約3,500円', status: '未', favorite: false, url: '', memo: '紅茶用' }
+        { id: 'w1', title: '耐熱ガラスのティーポット', owner: 'p1', buyer: '', price: '約3,500円', status: '未', favorite: false, url: '', memo: '紅茶用', visitedDate: '', updatedAt: '2026-12-28T09:00:00.000Z' },
+        { id: 'w2', title: 'カルディ 黒猫ワイン', owner: 'p1', buyer: 'p2', price: '1,500円', status: '済', favorite: false, url: 'https://www.kaldi.co.jp/', memo: '', visitedDate: '', updatedAt: '2026-12-29T05:03:45.701Z' }
       ],
       recs: [
-        { id: 'r1', title: '夜のピクニック', segment: 'recommend', from: 'p1', to: 'p2', category: '映画', status: '済', doneAction: '観た！', favorite: false, url: '', memo: '音楽が最高' }
+        { id: 'r1', title: '夜のピクニック', segment: 'recommend', from: 'p1', to: 'p2', category: '映画', status: '済', doneAction: '観た！', favorite: false, url: '', memo: '音楽が最高', visitedDate: '', updatedAt: '2026-12-27T18:00:00.000Z' },
+        { id: 'r2', title: '純喫茶のプリン', segment: 'curious', from: 'p2', to: 'p1', category: 'お店・グルメ', status: '未', doneAction: '', favorite: false, url: '', memo: '', visitedDate: '', updatedAt: '2026-12-29T10:00:00.000Z' }
       ]
     };
 
@@ -599,6 +628,7 @@
       statusFilter: 'all',
       categoryFilter: 'all',
       ownerFilter: 'all',
+      wishlistOwnerTab: 'p1',
       recDirectionFilter: 'all',
       recSegment: 'recommend',
       editingId: null,
@@ -691,7 +721,7 @@
         title: x.title || '',
         category: x.category || '',
         status: x.done === true || x.status === '済' ? '済' : '未',
-        favorite: Boolean(x.favorite),
+        favorite: false,
         doneDate: x.doneDate || x.visitedDate || '',
         url: x.url || '',
         memo: x.note ?? x.memo ?? '',
@@ -705,7 +735,7 @@
         buyer: x.buyer ? normalizePersonId(x.buyer, '') : '',
         price: x.price || '',
         status: x.done === true || x.status === '済' ? '済' : '未',
-        favorite: Boolean(x.favorite),
+        favorite: false,
         url: x.url || '',
         memo: x.note ?? x.memo ?? '',
         visitedDate: x.visitedDate || '',
@@ -721,7 +751,7 @@
         category: x.genre || x.category || '',
         status: x.done === true || x.status === '済' || Boolean(x.doneAction) ? '済' : '未',
         doneAction: x.doneAction || (x.done === true ? '観た！' : ''),
-        favorite: Boolean(x.favorite),
+        favorite: false,
         url: x.url || '',
         memo: x.note ?? x.memo ?? '',
         visitedDate: x.visitedDate || '',
@@ -762,7 +792,7 @@
         const cats = parsed.categories || {};
         return {
           title: parsed.title || 'Our Notes',
-          subtitle: parsed.subtitle || '',
+          headerLogoUrl: parsed.headerLogoUrl || '',
           name1: parsed.name1 || '緋那子',
           name2: parsed.name2 || '雅貴',
           gasUrl: parsed.gasUrl || DEFAULT_GAS_URL,
@@ -776,7 +806,7 @@
       } catch {
         return {
           title: 'Our Notes',
-          subtitle: '',
+          headerLogoUrl: '',
           name1: '緋那子',
           name2: '雅貴',
           gasUrl: DEFAULT_GAS_URL,
@@ -789,8 +819,8 @@
     function saveAuth(nextAuth) {
       const current = loadAuth();
       const merged = {
-        title: nextAuth.title !== undefined ? nextAuth.title : current.title,
-        subtitle: nextAuth.subtitle !== undefined ? nextAuth.subtitle : current.subtitle,
+        title: nextAuth.title !== undefined ? (String(nextAuth.title).trim() || 'Our Notes') : current.title,
+        headerLogoUrl: nextAuth.headerLogoUrl !== undefined ? String(nextAuth.headerLogoUrl).trim() : current.headerLogoUrl,
         name1: (nextAuth.name1 ?? current.name1).trim() || current.name1,
         name2: (nextAuth.name2 ?? current.name2).trim() || current.name2,
         gasUrl: nextAuth.gasUrl !== undefined && nextAuth.gasUrl.trim() !== '' ? nextAuth.gasUrl.trim() : current.gasUrl,
@@ -813,10 +843,30 @@
     }
 
     function renderHeader() {
-      const n1 = (state.auth.name1 || '緋那子').replace(/\s+/g, '');
-      const n2 = (state.auth.name2 || '雅貴').replace(/\s+/g, '');
-      document.getElementById('brand-title').textContent = state.auth.title || 'Our Notes';
-      document.getElementById('brand-subtitle').textContent = state.auth.subtitle || `${n1}&${n2}の共有リスト`;
+      const titleEl = document.getElementById('brand-title');
+      const logoWrap = document.getElementById('brand-logo-wrap');
+      const logoImg = document.getElementById('brand-logo-img');
+      const titleText = state.auth.title || 'Our Notes';
+      const logoUrl = (state.auth.headerLogoUrl || '').trim();
+
+      titleEl.textContent = titleText;
+      document.title = titleText;
+
+      if (logoUrl) {
+        logoImg.onload = () => {
+          logoWrap.style.display = 'flex';
+          titleEl.style.display = 'none';
+        };
+        logoImg.onerror = () => {
+          logoWrap.style.display = 'none';
+          titleEl.style.display = 'block';
+        };
+        logoImg.src = logoUrl;
+      } else {
+        logoImg.removeAttribute('src');
+        logoWrap.style.display = 'none';
+        titleEl.style.display = 'block';
+      }
     }
 
     function renderCategoryEditor() {
@@ -847,8 +897,10 @@
     }
 
     function populateSettingsForm() {
+      document.getElementById('cfg-title').value = state.auth.title || 'Our Notes';
       document.getElementById('cfg-name1').value = state.auth.name1 || '';
       document.getElementById('cfg-name2').value = state.auth.name2 || '';
+      document.getElementById('cfg-header-logo-url').value = state.auth.headerLogoUrl || '';
       document.getElementById('cfg-gas-url').value = state.auth.gasUrl || '';
       document.getElementById('cfg-token').value = state.auth.token || '';
       renderCategoryEditor();
@@ -866,9 +918,11 @@
       document.getElementById('view-toolbar').style.display = isSettings ? 'none' : 'flex';
       document.getElementById('cards-container').style.display = isSettings ? 'none' : 'grid';
       document.getElementById('btn-add').style.display = isSettings ? 'none' : 'inline-block';
+      document.getElementById('wishlist-segments').style.display = state.tab === 'wishlist' ? 'flex' : 'none';
       document.getElementById('rec-segments').style.display = state.tab === 'recs' ? 'flex' : 'none';
 
       if (isSettings) { populateSettingsForm(); return; }
+      renderWishlistSegments();
       renderRecSegments();
       renderToolbar();
       renderCards();
@@ -901,17 +955,6 @@
       }
 
       if (state.tab === 'wishlist') {
-        [
-          { key: 'all', label: 'だれでも' },
-          { key: 'p1', label: state.auth.name1 || '緋那子' },
-          { key: 'p2', label: state.auth.name2 || '雅貴' }
-        ].forEach((opt) => {
-          const b = document.createElement('button');
-          b.className = `chip ${state.ownerFilter === opt.key ? 'active' : ''}`;
-          b.textContent = opt.label;
-          b.onclick = () => { state.ownerFilter = opt.key; renderCards(); renderToolbar(); };
-          el.appendChild(b);
-        });
         return;
       }
 
@@ -952,6 +995,26 @@
       }
     }
 
+    function renderWishlistSegments() {
+      const el = document.getElementById('wishlist-segments');
+      if (state.tab !== 'wishlist') return;
+      el.innerHTML = '';
+      const n1 = state.auth.name1 || '緋那子';
+      const n2 = state.auth.name2 || '雅貴';
+      [
+        { key: 'p1', label: `${n1}の欲しいもの` },
+        { key: 'p2', label: `${n2}の欲しいもの` }
+      ].forEach((seg) => {
+        const b = document.createElement('button');
+        b.className = `index-tab ${state.wishlistOwnerTab === seg.key ? 'active' : ''}`;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', String(state.wishlistOwnerTab === seg.key));
+        b.textContent = seg.label;
+        b.onclick = () => { state.wishlistOwnerTab = seg.key; render(); };
+        el.appendChild(b);
+      });
+    }
+
     function renderRecSegments() {
       const el = document.getElementById('rec-segments');
       if (state.tab !== 'recs') return;
@@ -975,7 +1038,7 @@
         if (state.tab === 'places' && state.onlyFav && !item.favorite) return false;
         if (state.statusFilter !== 'all' && item.status !== state.statusFilter) return false;
         if (state.tab !== 'wishlist' && state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
-        if (state.tab === 'wishlist' && state.ownerFilter !== 'all' && normalizePersonId(item.owner, 'p1') !== state.ownerFilter) return false;
+        if (state.tab === 'wishlist' && normalizePersonId(item.owner, 'p1') !== state.wishlistOwnerTab) return false;
         if (state.tab === 'recs') {
           if ((item.segment || 'recommend') !== state.recSegment) return false;
           const from = normalizePersonId(item.from, 'p1');
@@ -1037,6 +1100,11 @@
             syncWithGas('push');
           };
           top.appendChild(fav);
+        } else if (state.tab === 'bucket') {
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'badge';
+          statusBadge.textContent = item.status || '未';
+          top.appendChild(statusBadge);
         }
         card.appendChild(top);
 
@@ -1103,7 +1171,7 @@
           badges.appendChild(dirBadge);
         }
 
-        if (state.tab !== 'places' && state.tab !== 'recs') {
+        if (state.tab !== 'places' && state.tab !== 'recs' && state.tab !== 'bucket') {
           const statusBadge = document.createElement('span');
           statusBadge.className = 'badge';
           statusBadge.textContent = state.tab === 'wishlist' ? getWishlistStatusLabel(item.status) : (item.status || '未');
@@ -1290,7 +1358,7 @@
         buyerSelect.appendChild(opt);
       });
 
-      ownerSelect.value = normalizePersonId(item?.owner, state.ownerFilter === 'p2' ? 'p2' : 'p1');
+      ownerSelect.value = normalizePersonId(item?.owner, state.wishlistOwnerTab || 'p1');
       buyerSelect.value = item?.buyer ? normalizePersonId(item.buyer, '') : '';
       fromSelect.value = normalizePersonId(item?.from, 'p1');
       toSelect.value = normalizePersonId(item?.to, 'p2');
@@ -1347,7 +1415,7 @@
       return {
         settings: {
           title: state.auth.title || 'Our Notes',
-          subtitle: state.auth.subtitle || '',
+          headerLogoUrl: state.auth.headerLogoUrl || '',
           name1: state.auth.name1 || '緋那子',
           name2: state.auth.name2 || '雅貴',
           placeCategories: state.auth.categories.places || [],
@@ -1385,7 +1453,7 @@
       if (Array.isArray(s.recGenres) && s.recGenres.length) nextCats.recs = s.recGenres;
       saveAuth({
         title: s.title !== undefined ? String(s.title) : state.auth.title,
-        subtitle: s.subtitle !== undefined ? String(s.subtitle) : state.auth.subtitle,
+        headerLogoUrl: s.headerLogoUrl !== undefined ? String(s.headerLogoUrl) : state.auth.headerLogoUrl,
         name1: s.name1 ? String(s.name1) : state.auth.name1,
         name2: s.name2 ? String(s.name2) : state.auth.name2,
         categories: nextCats
@@ -1544,10 +1612,32 @@
       syncWithGas('push');
     });
 
+    document.getElementById('btn-clear-logo').addEventListener('click', () => {
+      document.getElementById('cfg-header-logo-url').value = '';
+      document.getElementById('cfg-header-logo-file').value = '';
+      saveAuth({ headerLogoUrl: '' });
+      renderHeader();
+    });
+
+    document.getElementById('cfg-header-logo-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+        document.getElementById('cfg-header-logo-url').value = dataUrl;
+        saveAuth({ headerLogoUrl: dataUrl });
+        renderHeader();
+      };
+      reader.readAsDataURL(file);
+    });
+
     document.getElementById('btn-save-settings').addEventListener('click', async () => {
       saveAuth({
+        title: document.getElementById('cfg-title').value,
         name1: document.getElementById('cfg-name1').value,
         name2: document.getElementById('cfg-name2').value,
+        headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
         gasUrl: document.getElementById('cfg-gas-url').value,
         token: document.getElementById('cfg-token').value
       });
@@ -1559,8 +1649,10 @@
 
     document.getElementById('btn-pull-sync').addEventListener('click', () => {
       saveAuth({
+        title: document.getElementById('cfg-title').value,
         name1: document.getElementById('cfg-name1').value,
         name2: document.getElementById('cfg-name2').value,
+        headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
         gasUrl: document.getElementById('cfg-gas-url').value,
         token: document.getElementById('cfg-token').value
       });
@@ -1569,8 +1661,10 @@
 
     document.getElementById('btn-push-sync').addEventListener('click', () => {
       saveAuth({
+        title: document.getElementById('cfg-title').value,
         name1: document.getElementById('cfg-name1').value,
         name2: document.getElementById('cfg-name2').value,
+        headerLogoUrl: document.getElementById('cfg-header-logo-url').value,
         gasUrl: document.getElementById('cfg-gas-url').value,
         token: document.getElementById('cfg-token').value
       });
