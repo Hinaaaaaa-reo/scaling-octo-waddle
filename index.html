@@ -1618,6 +1618,7 @@
           name1: state.auth.name1 || '緋那子',
           name2: state.auth.name2 || '雅貴',
           placeCategories: state.auth.categories.places || [],
+          bucketCategories: state.auth.categories.bucket || [],
           recGenres: state.auth.categories.recs || []
         },
         places: (state.data.places || []).map((x) => ({
@@ -1649,6 +1650,7 @@
       const s = extractSettingsFromResponse(json);
       const nextCats = { ...state.auth.categories };
       if (Array.isArray(s.placeCategories) && s.placeCategories.length) nextCats.places = s.placeCategories;
+      if (Array.isArray(s.bucketCategories) && s.bucketCategories.length) nextCats.bucket = s.bucketCategories;
       if (Array.isArray(s.recGenres) && s.recGenres.length) nextCats.recs = s.recGenres;
       saveAuth({
         title: s.title !== undefined ? String(s.title) : state.auth.title,
