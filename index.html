@@ -78,6 +78,12 @@
       justify-content: center;
     }
 
+    .site-header.has-logo {
+      background-color: #FCD575;
+      background-image: none;
+      border-bottom: none;
+    }
+
     .brand-group { display: flex; flex-direction: column; gap: 2px; width: 100%; }
 
     .brand-logo-wrap {
@@ -195,11 +201,12 @@
       border-bottom: none;
       background: var(--surface-soft);
       color: var(--muted);
-      padding: 8px 18px 7px;
+      padding: 8px 12px 7px;
       border-radius: 14px 14px 0 0;
       font-family: var(--hand-font);
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: clamp(0.84rem, 3.6vw, 1.02rem);
+      white-space: nowrap;
       cursor: pointer;
       transform: translateY(2px);
     }
@@ -284,6 +291,19 @@
       padding-top: 8px;
       border-top: 1px dashed var(--line);
       font-size: 0.82rem;
+    }
+
+    .card-meta-row.rec-meta-row {
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+
+    .card-meta-row.rec-meta-row .badge-group {
+      min-width: 0;
+    }
+
+    .card-meta-row.rec-meta-row .inline-action-select {
+      flex-shrink: 0;
     }
 
     .card-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
@@ -1159,6 +1179,12 @@
             cat.textContent = item.category;
             inlineMeta.appendChild(cat);
           }
+          if (item.visitedDate) {
+            const visited = document.createElement('span');
+            visited.className = 'badge';
+            visited.textContent = `行った日: ${item.visitedDate}`;
+            inlineMeta.appendChild(visited);
+          }
           if (item.url) {
             const a = document.createElement('a');
             a.className = 'link-anchor';
@@ -1255,7 +1281,7 @@
           rightMeta.appendChild(sel);
         }
 
-        if (state.tab !== 'places' && item.url) {
+        if (state.tab !== 'places' && item.url && state.tab !== 'recs') {
           const a = document.createElement('a');
           a.className = 'link-anchor';
           a.href = item.url;
@@ -1267,7 +1293,7 @@
 
         if (state.tab !== 'places' && (badges.childNodes.length || rightMeta.childNodes.length)) {
           const metaRow = document.createElement('div');
-          metaRow.className = 'card-meta-row';
+          metaRow.className = state.tab === 'recs' ? 'card-meta-row rec-meta-row' : 'card-meta-row';
           metaRow.append(badges, rightMeta);
           card.appendChild(metaRow);
         }
@@ -1339,6 +1365,16 @@
         leftActions.append(editBtn, delBtn);
         footerRow.appendChild(leftActions);
 
+        if (state.tab === 'recs' && item.url) {
+          const a = document.createElement('a');
+          a.className = 'link-anchor';
+          a.href = item.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = 'リンクを開く';
+          footerRow.appendChild(a);
+        }
+
         if (state.tab === 'places' && item.area) {
           const area = document.createElement('span');
           area.className = 'badge area-badge';
@@ -1364,10 +1400,10 @@
       document.getElementById('wrap-area').style.display = state.tab === 'places' ? 'grid' : 'none';
       document.getElementById('wrap-category').style.display = isWishlist ? 'none' : 'grid';
       document.getElementById('wrap-segment').style.display = isRecs ? 'grid' : 'none';
-      document.getElementById('wrap-done-date').style.display = state.tab === 'bucket' ? 'grid' : 'none';
-
-      const ownerSelect = document.getElementById('f-owner');
-      const buyerSelect = document.getElementById('f-buyer');
+      const showDateField = state.tab === 'bucket' || state.tab === 'places';
+      document.getElementById('wrap-done-date').style.display = showDateField ? 'grid' : 'none';
+      const doneDateLabel = document.querySelector('label[for="f-done-date"]');
+      if (doneDateLabel) doneDateLabel.textContent = state.tab === 'places' ? '行った日' : 'やった日';
       const fromSelect = document.getElementById('f-from');
       const toSelect = document.getElementById('f-to');
       const personOptions = [
@@ -1433,7 +1469,7 @@
       document.getElementById('f-area').value = item?.area || '';
       catSelect.value = isWishlist ? '' : (item?.category || '');
       document.getElementById('f-segment').value = item?.segment || state.recSegment || 'recommend';
-      document.getElementById('f-done-date').value = item?.doneDate || '';
+      document.getElementById('f-done-date').value = state.tab === 'places' ? (item?.visitedDate || '') : (item?.doneDate || '');
       document.getElementById('f-url').value = item?.url || '';
       document.getElementById('f-memo').value = item?.memo || '';
 
@@ -1625,7 +1661,8 @@
         segment: document.getElementById('f-segment').value,
         status,
         doneAction,
-        doneDate: document.getElementById('f-done-date').value.trim(),
+        doneDate: state.tab === 'bucket' ? document.getElementById('f-done-date').value.trim() : '',
+        visitedDate: state.tab === 'places' ? document.getElementById('f-done-date').value.trim() : '',
         url: document.getElementById('f-url').value.trim(),
         memo: document.getElementById('f-memo').value.trim(),
         updatedAt: new Date().toISOString(),
