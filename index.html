@@ -75,6 +75,8 @@
       font-family: var(--hand-font);
       font-weight: 700;
       font-size: 0.95rem;
+      letter-spacing: 0;
+      word-spacing: 0;
       color: #3a3430;
       background: rgba(255, 255, 255, 0.86);
       padding: 2px 10px;
@@ -85,7 +87,9 @@
 
     .bottom-nav {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 30;
       background: #ffffff;
       border-top: 1px solid #e7e2da;
@@ -119,9 +123,13 @@
     }
 
     .nav-tab svg {
-      width: 21px; height: 21px;
-      stroke: currentColor; fill: none;
-      stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .nav-tab.active { color: var(--accent-red); font-weight: 700; }
@@ -129,8 +137,12 @@
     .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 104px; }
 
     .section-header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .section-title {
@@ -143,39 +155,63 @@
     }
 
     .index-tabs {
-      display: flex; gap: 6px; align-items: flex-end;
-      border-bottom: 2px solid var(--line); padding-left: 4px; margin-bottom: 16px;
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--line);
+      padding-left: 4px;
+      margin-bottom: 16px;
     }
 
     .index-tab {
-      position: relative; border: 1.5px solid var(--line); border-bottom: none;
-      background: var(--surface-soft); color: var(--muted);
-      padding: 8px 18px 7px; border-radius: 14px 14px 0 0;
-      font-family: var(--hand-font); font-weight: 700; font-size: 1.02rem;
-      cursor: pointer; transform: translateY(2px);
+      position: relative;
+      border: 1.5px solid var(--line);
+      border-bottom: none;
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 8px 18px 7px;
+      border-radius: 14px 14px 0 0;
+      font-family: var(--hand-font);
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transform: translateY(2px);
     }
 
     .index-tab.active {
-      background: var(--surface); color: var(--accent-red);
-      border-color: rgba(213, 52, 94, 0.35); border-bottom: 2px solid var(--surface); z-index: 2;
+      background: var(--surface);
+      color: var(--accent-red);
+      border-color: rgba(213, 52, 94, 0.35);
+      border-bottom: 2px solid var(--surface);
+      z-index: 2;
     }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
 
     .chip, .btn, select, input[type="text"], input[type="url"], input[type="date"], textarea {
-      font-family: inherit; font-size: 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
     }
 
     .chip {
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     .chip.active { background: var(--accent-yellow); border-color: #e4b648; font-weight: 700; }
 
     .btn {
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 500;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
     }
 
     .btn.primary { background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; }
@@ -184,16 +220,28 @@
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 
     .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
     }
 
     .card.dragging { opacity: 0.55; outline: 2px dashed var(--accent-red); }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 
     .card-title, .card .card-title, .item-title {
-      margin: 0; font-family: var(--hand-font) !important; font-weight: 700;
-      font-size: 1.2rem; color: var(--muted) !important; line-height: 1.35; flex: 1;
+      margin: 0;
+      font-family: var(--hand-font) !important;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--muted) !important;
+      line-height: 1.35;
+      flex: 1;
     }
 
     .fav-btn { border: none; background: transparent; color: var(--accent-red); font-size: 1.25rem; cursor: pointer; padding: 0 4px; line-height: 1; }
@@ -201,21 +249,42 @@
     .card-memo { margin: 0; font-size: 0.9rem; color: var(--ink); white-space: pre-wrap; }
 
     .card-meta-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.82rem;
     }
 
     .card-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
     .badge-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge { background: var(--surface-soft); color: var(--ink); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--line); }
+
+    .badge {
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--line);
+    }
+
     .owner-badge { background: rgba(213, 52, 94, 0.12); border-color: rgba(213, 52, 94, 0.32); color: var(--accent-red); font-weight: 700; }
+    .buyer-badge { background: #e8f5e9; border-color: #b8dfb9; color: #26592a; font-weight: 700; }
     .area-badge { background: rgba(252, 213, 117, 0.35); border-color: rgba(213, 52, 94, 0.25); color: #4a3520; }
     .price-badge { background: #fff8e7; border-color: #e6cf8b; color: #5b4614; font-weight: 700; }
     .card-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .inline-action-select {
-      padding: 4px 8px; font-size: 0.8rem; border-radius: 8px;
-      border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); cursor: pointer;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
     }
 
     .link-anchor { color: var(--accent-red); text-decoration: none; font-weight: 500; font-size: 0.84rem; }
@@ -223,46 +292,71 @@
     .drag-handle { cursor: grab; color: var(--muted); font-size: 0.95rem; user-select: none; }
 
     .settings-panel {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 20px; box-shadow: var(--shadow); display: grid; gap: 16px; max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+      max-width: 720px;
     }
 
     .sync-guide {
-      background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px 14px; font-size: 0.84rem; color: var(--ink); line-height: 1.65;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.65;
     }
-    .sync-guide strong { color: var(--accent-red); }
 
+    .sync-guide strong { color: var(--accent-red); }
     .category-editor { border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 10px; }
     .category-editor-title { margin: 0; font-family: var(--hand-font); font-weight: 700; font-size: 1.15rem; color: var(--heading-gray); }
     .cat-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px;
-      padding: 4px 10px; font-size: 0.82rem;
-    }
+    .cat-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; }
     .cat-pill button { border: none; background: transparent; color: var(--muted); cursor: pointer; padding: 0; font-size: 0.9rem; line-height: 1; }
-
     .field { display: grid; gap: 6px; }
     .field label { font-size: 0.86rem; font-weight: 700; color: var(--muted); }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     input[type="text"], input[type="url"], input[type="date"], select, textarea {
-      width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
     }
 
     .status-text { font-size: 0.85rem; color: var(--muted); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(25, 20, 18, 0.45);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 18, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
+
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface); border-radius: var(--radius); width: 100%; max-width: 500px;
-      padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
-      display: grid; gap: 12px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 500px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      display: grid;
+      gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-title { margin: 0; font-family: var(--hand-font); font-weight: 700; font-size: 1.35rem; color: var(--heading-gray); }
@@ -275,8 +369,8 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <h1 class="brand-title">Our Notes</h1>
-        <p class="brand-subtitle" id="brand-subtitle">私&amp;彼氏の共有リスト</p>
+        <h1 class="brand-title" id="brand-title">Our Notes</h1>
+        <p class="brand-subtitle" id="brand-subtitle">緋那子&amp;雅貴の共有リスト</p>
       </div>
     </div>
   </header>
@@ -296,18 +390,18 @@
     <section id="settings-view" class="settings-panel" style="display:none;">
       <div class="sync-guide">
         <strong>スプレッドシート連携の向き：</strong><br />
-        このアプリは<strong>この端末（ブラウザ）からGASへ書き込む（送信・保存）</strong>のが基本です。
-        「GASから読み込む（最新化）」を押すとスプレッドシート側の内容を取り込みます（未取得のまま空データで上書きしないよう保護しています）。
+        このアプリは<strong>この端末（ブラウザ）からGASへ書き込む（<code>saveAll</code>）</strong>のが基本です。
+        「GASから読み込む（最新化）」を押すと <code>getAll</code> で各シートの <code>json</code> 列と <code>settings</code> を取り込みます（未取得のまま空データで上書きしないよう保護しています）。
       </div>
 
       <div class="field-row">
         <div class="field">
-          <label for="cfg-name1">あなたの名前</label>
-          <input type="text" id="cfg-name1" placeholder="例: 私" />
+          <label for="cfg-name1">あなたの名前（p1）</label>
+          <input type="text" id="cfg-name1" placeholder="例: 緋那子" />
         </div>
         <div class="field">
-          <label for="cfg-name2">相手の名前</label>
-          <input type="text" id="cfg-name2" placeholder="例: 彼氏" />
+          <label for="cfg-name2">相手の名前（p2）</label>
+          <input type="text" id="cfg-name2" placeholder="例: 雅貴" />
         </div>
       </div>
       <div class="field">
@@ -315,23 +409,23 @@
         <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <div class="field">
-        <label for="cfg-token">同期トークン（任意）</label>
-        <input type="text" id="cfg-token" placeholder="合言葉やトークン" />
+        <label for="cfg-token">同期トークン（SECRET_TOKEN）</label>
+        <input type="text" id="cfg-token" placeholder="20261101" />
       </div>
 
       <div class="category-editor">
-        <h3 class="category-editor-title">カテゴリ設定（場所・やりたい・おすすめ）</h3>
+        <h3 class="category-editor-title">カテゴリ・ジャンル設定（settings シート連携）</h3>
         <div class="field-row">
           <div class="field">
             <label for="cfg-cat-tab">対象タブ</label>
             <select id="cfg-cat-tab">
-              <option value="places">場所</option>
+              <option value="places">場所（placeCategories）</option>
               <option value="bucket">やりたい</option>
-              <option value="recs">おすすめ</option>
+              <option value="recs">おすすめ（recGenres）</option>
             </select>
           </div>
           <div class="field">
-            <label for="cfg-cat-input">新しいカテゴリ</label>
+            <label for="cfg-cat-input">新しいカテゴリ / ジャンル</label>
             <div style="display:flex;gap:8px;">
               <input type="text" id="cfg-cat-input" placeholder="例: 温泉・映画" />
               <button type="button" class="btn small" id="btn-add-cat">追加</button>
@@ -401,9 +495,13 @@
         <label for="f-owner">だれがほしい？</label>
         <select id="f-owner"></select>
       </div>
+      <div class="field" id="wrap-buyer" style="display:none;">
+        <label for="f-buyer">買った人</label>
+        <select id="f-buyer"></select>
+      </div>
       <div class="field" id="wrap-price" style="display:none;">
         <label for="f-price">参考価格</label>
-        <input type="text" id="f-price" placeholder="例: 約8,000円" />
+        <input type="text" id="f-price" placeholder="例: 1,500円" />
       </div>
       <div class="field" id="wrap-rec-direction" style="display:none;">
         <div class="field-row">
@@ -422,7 +520,7 @@
         <input type="text" id="f-area" placeholder="例: 中目黒・鎌倉" />
       </div>
       <div class="field" id="wrap-category">
-        <label for="f-category">カテゴリ</label>
+        <label for="f-category">カテゴリ / ジャンル</label>
         <select id="f-category"></select>
       </div>
       <div class="field" id="wrap-segment" style="display:none;">
@@ -462,7 +560,7 @@
     const STORAGE_KEY_DATA = 'our_notes_data_v1';
     const STORAGE_KEY_AUTH = 'our_notes_auth_v1';
     const DEFAULT_GAS_URL = '';
-    const DEFAULT_TOKEN = '';
+    const DEFAULT_TOKEN = '20261101';
 
     const TAB_TITLES = {
       places: '一緒に行きたい場所',
@@ -475,12 +573,25 @@
     const DONE_ACTIONS = ['観た！', '聴いた！', '読んだ！', '食べた！'];
 
     const DEFAULT_CATEGORIES = {
-      places: ['カフェ', 'お出かけ', 'グルメ', '温泉'],
+      places: ['カフェ', 'ごはん', '旅行', 'おでかけ', 'その他'],
       bucket: ['冬', 'おうち', '旅行', '記念日'],
-      recs: ['映画', '音楽', '本', 'グルメ']
+      recs: ['映画', 'ドラマ', 'アニメ', '本・漫画', '音楽', 'お店・グルメ', '動画・Podcast', 'その他']
     };
 
-    const EMPTY_DATA = { places: [], bucket: [], wishlist: [], recs: [] };
+    const SAMPLE_DATA = {
+      places: [
+        { id: 'p1', title: '海辺のベーカリーカフェ', area: '湘南', category: 'カフェ', status: '未', favorite: true, url: 'https://example.com', memo: '朝ごはんに行きたい' }
+      ],
+      bucket: [
+        { id: 'b1', title: '夜景ドライブでホットココア', category: '冬', status: '未', favorite: false, doneDate: '', url: '', memo: '' }
+      ],
+      wishlist: [
+        { id: 'w1', title: '耐熱ガラスのティーポット', owner: 'p1', buyer: '', price: '約3,500円', status: '未', favorite: false, url: '', memo: '紅茶用' }
+      ],
+      recs: [
+        { id: 'r1', title: '夜のピクニック', segment: 'recommend', from: 'p1', to: 'p2', category: '映画', status: '済', doneAction: '観た！', favorite: false, url: '', memo: '音楽が最高' }
+      ]
+    };
 
     let state = {
       tab: 'places',
@@ -496,77 +607,126 @@
       auth: loadAuth()
     };
 
-    function normalizeData(rawObj) {
-      if (!rawObj) return structuredClone(EMPTY_DATA);
-      const base = rawObj.data && typeof rawObj.data === 'object' ? rawObj.data : rawObj;
+    function normalizePersonId(v, fallback = 'p1') {
+      if (v === 'p2' || v === 'partner') return 'p2';
+      if (v === 'p1' || v === 'me') return 'p1';
+      return fallback;
+    }
 
-      // 配列（シート行など）で返ってきた場合の簡易吸収
-      if (Array.isArray(base)) {
-        const bucketed = structuredClone(EMPTY_DATA);
-        base.forEach((row) => {
-          if (!row || typeof row !== 'object') return;
-          const t = row.tab || row.type || row.sheet || 'places';
-          if (t === 'bucket' || t === 'wishlist' || t === 'recs' || t === 'places') {
-            bucketed[t].push(row);
+    function parseJsonRows(rows) {
+      if (!Array.isArray(rows)) return [];
+      const out = [];
+      rows.forEach((entry) => {
+        if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+          if (typeof entry.json === 'string') {
+            try {
+              const parsed = JSON.parse(entry.json);
+              if (parsed && typeof parsed === 'object') out.push(parsed);
+            } catch {}
+          } else {
+            out.push(entry);
           }
-        });
-        return normalizeData(bucketed);
-      }
+        } else if (typeof entry === 'string') {
+          const trimmed = entry.trim();
+          if (!trimmed || trimmed === 'json') return;
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (parsed && typeof parsed === 'object') out.push(parsed);
+          } catch {}
+        }
+      });
+      return out;
+    }
 
-      const wishlist = Array.isArray(base.wishlist)
-        ? base.wishlist.map((x, i) => ({
-            id: x.id || `w_${i}`,
-            title: x.title || '',
-            owner: x.owner || 'me',
-            price: x.price || '',
-            status: x.status || '未',
-            favorite: Boolean(x.favorite),
-            url: x.url || '',
-            memo: x.memo || ''
-          }))
-        : [];
+    function extractSettingsFromResponse(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object') return {};
+      const candidate =
+        rawObj.data && typeof rawObj.data === 'object' && rawObj.data.settings && typeof rawObj.data.settings === 'object'
+          ? rawObj.data.settings
+          : rawObj.settings && typeof rawObj.settings === 'object'
+          ? rawObj.settings
+          : {};
 
-      const recs = Array.isArray(base.recs)
-        ? base.recs.map((x, i) => ({
-            id: x.id || `r_${i}`,
-            title: x.title || '',
-            segment: x.segment === 'curious' ? 'curious' : 'recommend',
-            from: x.from || 'me',
-            to: x.to || 'partner',
-            category: x.category || '',
-            status: x.status === '済' ? '済' : '未',
-            doneAction: x.doneAction || (x.status === '済' ? '観た！' : ''),
-            favorite: Boolean(x.favorite),
-            url: x.url || '',
-            memo: x.memo || ''
-          }))
-        : [];
+      if (!Array.isArray(candidate)) return candidate;
 
-      const places = Array.isArray(base.places)
-        ? base.places.map((x, i) => ({
-            id: x.id || `p_${i}`,
-            title: x.title || '',
-            area: x.area || '',
-            category: x.category || '',
-            status: x.status === '済' ? '済' : '未',
-            favorite: Boolean(x.favorite),
-            url: x.url || '',
-            memo: x.memo || ''
-          }))
-        : [];
+      const settingsObj = {};
+      candidate.forEach((row) => {
+        if (!row) return;
+        const key = Array.isArray(row) ? String(row[0] ?? '').trim() : String(row.key ?? '').trim();
+        const val = Array.isArray(row) ? row[1] : row.value;
+        if (!key || key === 'key') return;
+        if (typeof val === 'string') {
+          const t = val.trim();
+          if ((t.startsWith('[') && t.endsWith(']')) || (t.startsWith('{') && t.endsWith('}'))) {
+            try { settingsObj[key] = JSON.parse(t); return; } catch {}
+          }
+        }
+        settingsObj[key] = val;
+      });
+      return settingsObj;
+    }
 
-      const bucket = Array.isArray(base.bucket)
-        ? base.bucket.map((x, i) => ({
-            id: x.id || `b_${i}`,
-            title: x.title || '',
-            category: x.category || '',
-            status: x.status === '済' ? '済' : '未',
-            favorite: Boolean(x.favorite),
-            doneDate: x.doneDate || '',
-            url: x.url || '',
-            memo: x.memo || ''
-          }))
-        : [];
+    function normalizeData(rawObj) {
+      if (!rawObj) return structuredClone(SAMPLE_DATA);
+      const src =
+        rawObj.data && typeof rawObj.data === 'object' ? rawObj.data :
+        rawObj.sheets && typeof rawObj.sheets === 'object' ? rawObj.sheets :
+        rawObj;
+
+      const places = parseJsonRows(src.places).map((x, i) => ({
+        id: x.id || `places_${i}`,
+        title: x.title || '',
+        area: x.area || '',
+        category: x.category || '',
+        status: x.done === true || x.status === '済' ? '済' : '未',
+        favorite: Boolean(x.favorite),
+        url: x.url || '',
+        memo: x.note ?? x.memo ?? '',
+        visitedDate: x.visitedDate || '',
+        updatedAt: x.updatedAt || ''
+      }));
+
+      const bucket = parseJsonRows(src.bucket).map((x, i) => ({
+        id: x.id || `bucket_${i}`,
+        title: x.title || '',
+        category: x.category || '',
+        status: x.done === true || x.status === '済' ? '済' : '未',
+        favorite: Boolean(x.favorite),
+        doneDate: x.doneDate || x.visitedDate || '',
+        url: x.url || '',
+        memo: x.note ?? x.memo ?? '',
+        updatedAt: x.updatedAt || ''
+      }));
+
+      const wishlist = parseJsonRows(src.wishlist).map((x, i) => ({
+        id: x.id || `wishlist_${i}`,
+        title: x.title || '',
+        owner: normalizePersonId(x.owner, 'p1'),
+        buyer: x.buyer ? normalizePersonId(x.buyer, '') : '',
+        price: x.price || '',
+        status: x.done === true || x.status === '済' ? '済' : '未',
+        favorite: Boolean(x.favorite),
+        url: x.url || '',
+        memo: x.note ?? x.memo ?? '',
+        visitedDate: x.visitedDate || '',
+        updatedAt: x.updatedAt || ''
+      }));
+
+      const recs = parseJsonRows(src.recs).map((x, i) => ({
+        id: x.id || `recs_${i}`,
+        title: x.title || '',
+        segment: x.recKind === 'curious' || x.segment === 'curious' ? 'curious' : 'recommend',
+        from: normalizePersonId(x.from, 'p1'),
+        to: normalizePersonId(x.to, x.from === 'p2' ? 'p1' : 'p2'),
+        category: x.genre || x.category || '',
+        status: x.done === true || x.status === '済' || Boolean(x.doneAction) ? '済' : '未',
+        doneAction: x.doneAction || (x.done === true ? '観た！' : ''),
+        favorite: Boolean(x.favorite),
+        url: x.url || '',
+        memo: x.note ?? x.memo ?? '',
+        visitedDate: x.visitedDate || '',
+        updatedAt: x.updatedAt || ''
+      }));
 
       return { places, bucket, wishlist, recs };
     }
@@ -583,10 +743,11 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_DATA);
-        if (!raw) return structuredClone(EMPTY_DATA);
-        return normalizeData(JSON.parse(raw));
+        if (!raw) return structuredClone(SAMPLE_DATA);
+        const normalized = normalizeData(JSON.parse(raw));
+        return hasAnyItems(normalized) ? normalized : structuredClone(SAMPLE_DATA);
       } catch {
-        return structuredClone(EMPTY_DATA);
+        return structuredClone(SAMPLE_DATA);
       }
     }
 
@@ -600,10 +761,12 @@
         const parsed = raw ? JSON.parse(raw) : {};
         const cats = parsed.categories || {};
         return {
-          name1: parsed.name1 || '私',
-          name2: parsed.name2 || '彼氏',
+          title: parsed.title || 'Our Notes',
+          subtitle: parsed.subtitle || '',
+          name1: parsed.name1 || '緋那子',
+          name2: parsed.name2 || '雅貴',
           gasUrl: parsed.gasUrl || DEFAULT_GAS_URL,
-          token: parsed.token || DEFAULT_TOKEN,
+          token: parsed.token !== undefined ? parsed.token : DEFAULT_TOKEN,
           categories: {
             places: Array.isArray(cats.places) && cats.places.length ? cats.places : [...DEFAULT_CATEGORIES.places],
             bucket: Array.isArray(cats.bucket) && cats.bucket.length ? cats.bucket : [...DEFAULT_CATEGORIES.bucket],
@@ -612,7 +775,12 @@
         };
       } catch {
         return {
-          name1: '私', name2: '彼氏', gasUrl: DEFAULT_GAS_URL, token: DEFAULT_TOKEN,
+          title: 'Our Notes',
+          subtitle: '',
+          name1: '緋那子',
+          name2: '雅貴',
+          gasUrl: DEFAULT_GAS_URL,
+          token: DEFAULT_TOKEN,
           categories: structuredClone(DEFAULT_CATEGORIES)
         };
       }
@@ -621,10 +789,12 @@
     function saveAuth(nextAuth) {
       const current = loadAuth();
       const merged = {
+        title: nextAuth.title !== undefined ? nextAuth.title : current.title,
+        subtitle: nextAuth.subtitle !== undefined ? nextAuth.subtitle : current.subtitle,
         name1: (nextAuth.name1 ?? current.name1).trim() || current.name1,
         name2: (nextAuth.name2 ?? current.name2).trim() || current.name2,
         gasUrl: nextAuth.gasUrl !== undefined && nextAuth.gasUrl.trim() !== '' ? nextAuth.gasUrl.trim() : current.gasUrl,
-        token: nextAuth.token !== undefined && nextAuth.token.trim() !== '' ? nextAuth.token.trim() : current.token,
+        token: nextAuth.token !== undefined ? nextAuth.token.trim() : current.token,
         categories: nextAuth.categories || current.categories
       };
       state.auth = merged;
@@ -632,22 +802,21 @@
     }
 
     function getOwnerLabel(owner) {
-      return owner === 'partner' ? (state.auth.name2 || '彼氏') : (state.auth.name1 || '私');
+      return normalizePersonId(owner, 'p1') === 'p2' ? (state.auth.name2 || '雅貴') : (state.auth.name1 || '緋那子');
     }
 
-    function getPlaceStatusLabel(status) {
-      return status === '済' ? '行った' : '行きたい';
-    }
-
+    function getPlaceStatusLabel(status) { return status === '済' ? '行った' : '行きたい'; }
+    function getWishlistStatusLabel(status) { return status === '済' ? '購入済み' : '未購入'; }
     function getRecSelectValue(item) {
       if (item.status === '未') return '未';
       return DONE_ACTIONS.includes(item.doneAction) ? item.doneAction : '観た！';
     }
 
     function renderHeader() {
-      const n1 = (state.auth.name1 || '私').replace(/\s+/g, '');
-      const n2 = (state.auth.name2 || '彼氏').replace(/\s+/g, '');
-      document.getElementById('brand-subtitle').textContent = `${n1}&${n2}の共有リスト`;
+      const n1 = (state.auth.name1 || '緋那子').replace(/\s+/g, '');
+      const n2 = (state.auth.name2 || '雅貴').replace(/\s+/g, '');
+      document.getElementById('brand-title').textContent = state.auth.title || 'Our Notes';
+      document.getElementById('brand-subtitle').textContent = state.auth.subtitle || `${n1}&${n2}の共有リスト`;
     }
 
     function renderCategoryEditor() {
@@ -699,11 +868,7 @@
       document.getElementById('btn-add').style.display = isSettings ? 'none' : 'inline-block';
       document.getElementById('rec-segments').style.display = state.tab === 'recs' ? 'flex' : 'none';
 
-      if (isSettings) {
-        populateSettingsForm();
-        return;
-      }
-
+      if (isSettings) { populateSettingsForm(); return; }
       renderRecSegments();
       renderToolbar();
       renderCards();
@@ -711,9 +876,12 @@
 
     function renderToolbar() {
       const el = document.getElementById('view-toolbar');
-      const statusOptions = state.tab === 'places'
-        ? [{ key: 'all', label: 'すべて' }, { key: '未', label: '行きたい' }, { key: '済', label: '行った' }]
-        : [{ key: 'all', label: 'すべて' }, { key: '未', label: '未' }, { key: '済', label: '済' }];
+      const statusOptions =
+        state.tab === 'places'
+          ? [{ key: 'all', label: 'すべて' }, { key: '未', label: '行きたい' }, { key: '済', label: '行った' }]
+          : state.tab === 'wishlist'
+          ? [{ key: 'all', label: 'すべて' }, { key: '未', label: '未購入' }, { key: '済', label: '購入済み' }]
+          : [{ key: 'all', label: 'すべて' }, { key: '未', label: '未' }, { key: '済', label: '済' }];
 
       el.innerHTML = '';
       statusOptions.forEach((opt) => {
@@ -724,17 +892,19 @@
         el.appendChild(b);
       });
 
-      const favBtn = document.createElement('button');
-      favBtn.className = `chip ${state.onlyFav ? 'active' : ''}`;
-      favBtn.textContent = '♥ お気に入りのみ';
-      favBtn.onclick = () => { state.onlyFav = !state.onlyFav; renderCards(); renderToolbar(); };
-      el.appendChild(favBtn);
+      if (state.tab === 'places') {
+        const favBtn = document.createElement('button');
+        favBtn.className = `chip ${state.onlyFav ? 'active' : ''}`;
+        favBtn.textContent = '♥ お気に入りのみ';
+        favBtn.onclick = () => { state.onlyFav = !state.onlyFav; renderCards(); renderToolbar(); };
+        el.appendChild(favBtn);
+      }
 
       if (state.tab === 'wishlist') {
         [
           { key: 'all', label: 'だれでも' },
-          { key: 'me', label: state.auth.name1 || '私' },
-          { key: 'partner', label: state.auth.name2 || '彼氏' }
+          { key: 'p1', label: state.auth.name1 || '緋那子' },
+          { key: 'p2', label: state.auth.name2 || '雅貴' }
         ].forEach((opt) => {
           const b = document.createElement('button');
           b.className = `chip ${state.ownerFilter === opt.key ? 'active' : ''}`;
@@ -746,12 +916,12 @@
       }
 
       if (state.tab === 'recs') {
-        const n1 = state.auth.name1 || '私';
-        const n2 = state.auth.name2 || '彼氏';
+        const n1 = state.auth.name1 || '緋那子';
+        const n2 = state.auth.name2 || '雅貴';
         [
           { key: 'all', label: '全員' },
-          { key: 'me_to_partner', label: `${n1}→${n2}` },
-          { key: 'partner_to_me', label: `${n2}→${n1}` }
+          { key: 'p1_to_p2', label: `${n1}→${n2}` },
+          { key: 'p2_to_p1', label: `${n2}→${n1}` }
         ].forEach((opt) => {
           const b = document.createElement('button');
           b.className = `chip ${state.recDirectionFilter === opt.key ? 'active' : ''}`;
@@ -776,10 +946,7 @@
           const b = document.createElement('button');
           b.className = `chip ${state.categoryFilter === cat ? 'active' : ''}`;
           b.textContent = cat;
-          b.onclick = () => {
-            state.categoryFilter = state.categoryFilter === cat ? 'all' : cat;
-            renderCards(); renderToolbar();
-          };
+          b.onclick = () => { state.categoryFilter = state.categoryFilter === cat ? 'all' : cat; renderCards(); renderToolbar(); };
           el.appendChild(b);
         });
       }
@@ -789,10 +956,7 @@
       const el = document.getElementById('rec-segments');
       if (state.tab !== 'recs') return;
       el.innerHTML = '';
-      [
-        { key: 'recommend', label: 'おすすめ' },
-        { key: 'curious', label: '気になる' }
-      ].forEach((seg) => {
+      [{ key: 'recommend', label: 'おすすめ' }, { key: 'curious', label: '気になる' }].forEach((seg) => {
         const b = document.createElement('button');
         b.className = `index-tab ${state.recSegment === seg.key ? 'active' : ''}`;
         b.setAttribute('role', 'tab');
@@ -808,26 +972,23 @@
       const list = state.data[state.tab] || [];
 
       const filtered = list.filter((item) => {
-        if (state.onlyFav && !item.favorite) return false;
+        if (state.tab === 'places' && state.onlyFav && !item.favorite) return false;
         if (state.statusFilter !== 'all' && item.status !== state.statusFilter) return false;
         if (state.tab !== 'wishlist' && state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
-        if (state.tab === 'wishlist' && state.ownerFilter !== 'all' && (item.owner || 'me') !== state.ownerFilter) return false;
+        if (state.tab === 'wishlist' && state.ownerFilter !== 'all' && normalizePersonId(item.owner, 'p1') !== state.ownerFilter) return false;
         if (state.tab === 'recs') {
           if ((item.segment || 'recommend') !== state.recSegment) return false;
-          const from = item.from || 'me';
-          const to = item.to || 'partner';
-          if (state.recDirectionFilter === 'me_to_partner' && !(from === 'me' && to === 'partner')) return false;
-          if (state.recDirectionFilter === 'partner_to_me' && !(from === 'partner' && to === 'me')) return false;
+          const from = normalizePersonId(item.from, 'p1');
+          const to = normalizePersonId(item.to, from === 'p1' ? 'p2' : 'p1');
+          if (state.recDirectionFilter === 'p1_to_p2' && !(from === 'p1' && to === 'p2')) return false;
+          if (state.recDirectionFilter === 'p2_to_p1' && !(from === 'p2' && to === 'p1')) return false;
         }
         return true;
       });
 
       container.innerHTML = '';
       if (!filtered.length) {
-        const msg = !state.auth.gasUrl && !hasAnyItems(state.data)
-          ? 'データがありません。設定タブからGAS URLを入力して「GASから読み込む」を押すか、「+ 追加」で作成してください。'
-          : '該当するアイテムがありません。';
-        container.innerHTML = `<p class="status-text">${msg}</p>`;
+        container.innerHTML = '<p class="status-text">該当するアイテムがありません。</p>';
         return;
       }
 
@@ -856,44 +1017,42 @@
 
         const top = document.createElement('div');
         top.className = 'card-top';
-
         const handle = document.createElement('span');
         handle.className = 'drag-handle';
         handle.textContent = '⋮⋮';
-
         const title = document.createElement('h3');
         title.className = 'card-title';
         title.textContent = item.title;
 
-        const fav = document.createElement('button');
-        fav.className = 'fav-btn';
-        fav.textContent = item.favorite ? '♥' : '♡';
-        fav.onclick = () => {
-          item.favorite = !item.favorite;
-          saveData();
-          renderCards();
-          syncWithGas('push');
-        };
-
-        top.append(handle, title, fav);
+        top.append(handle, title);
+        if (state.tab === 'places') {
+          const fav = document.createElement('button');
+          fav.className = 'fav-btn';
+          fav.textContent = item.favorite ? '♥' : '♡';
+          fav.onclick = () => {
+            item.favorite = !item.favorite;
+            item.updatedAt = new Date().toISOString();
+            saveData();
+            renderCards();
+            syncWithGas('push');
+          };
+          top.appendChild(fav);
+        }
         card.appendChild(top);
 
         if (state.tab === 'places') {
           const inlineMeta = document.createElement('div');
           inlineMeta.className = 'place-inline-meta';
-
           const placeStatus = document.createElement('span');
           placeStatus.className = 'badge';
           placeStatus.textContent = getPlaceStatusLabel(item.status);
           inlineMeta.appendChild(placeStatus);
-
           if (item.category) {
             const cat = document.createElement('span');
             cat.className = 'badge';
             cat.textContent = item.category;
             inlineMeta.appendChild(cat);
           }
-
           if (item.url) {
             const a = document.createElement('a');
             a.className = 'link-anchor';
@@ -919,7 +1078,7 @@
         if (state.tab === 'wishlist') {
           const ownerBadge = document.createElement('span');
           ownerBadge.className = 'badge owner-badge';
-          ownerBadge.textContent = getOwnerLabel(item.owner || 'me');
+          ownerBadge.textContent = getOwnerLabel(item.owner || 'p1');
           badges.appendChild(ownerBadge);
 
           if (item.price) {
@@ -928,19 +1087,26 @@
             priceBadge.textContent = `参考: ${item.price}`;
             badges.appendChild(priceBadge);
           }
+
+          if (item.status === '済' && item.buyer) {
+            const buyerBadge = document.createElement('span');
+            buyerBadge.className = 'badge buyer-badge';
+            buyerBadge.textContent = `買った人: ${getOwnerLabel(item.buyer)}`;
+            badges.appendChild(buyerBadge);
+          }
         }
 
         if (state.tab === 'recs') {
           const dirBadge = document.createElement('span');
           dirBadge.className = 'badge owner-badge';
-          dirBadge.textContent = `${getOwnerLabel(item.from || 'me')}→${getOwnerLabel(item.to || 'partner')}`;
+          dirBadge.textContent = `${getOwnerLabel(item.from || 'p1')}→${getOwnerLabel(item.to || 'p2')}`;
           badges.appendChild(dirBadge);
         }
 
         if (state.tab !== 'places' && state.tab !== 'recs') {
           const statusBadge = document.createElement('span');
           statusBadge.className = 'badge';
-          statusBadge.textContent = item.status || '未';
+          statusBadge.textContent = state.tab === 'wishlist' ? getWishlistStatusLabel(item.status) : (item.status || '未');
           badges.appendChild(statusBadge);
         }
 
@@ -975,6 +1141,7 @@
             const val = sel.value;
             if (val === '未') { item.status = '未'; item.doneAction = ''; }
             else { item.status = '済'; item.doneAction = val; }
+            item.updatedAt = new Date().toISOString();
             saveData();
             renderCards();
             syncWithGas('push');
@@ -1001,9 +1168,51 @@
 
         const footerRow = document.createElement('div');
         footerRow.className = 'card-footer-row';
-
         const leftActions = document.createElement('div');
         leftActions.className = 'card-actions';
+
+        if (state.tab === 'wishlist') {
+          if (item.status !== '済') {
+            const buyerSel = document.createElement('select');
+            buyerSel.className = 'inline-action-select';
+            [
+              { value: 'p1', label: state.auth.name1 || '緋那子' },
+              { value: 'p2', label: state.auth.name2 || '雅貴' }
+            ].forEach((opt) => {
+              const o = document.createElement('option');
+              o.value = opt.value;
+              o.textContent = opt.label;
+              buyerSel.appendChild(o);
+            });
+            buyerSel.value = item.buyer ? normalizePersonId(item.buyer, 'p1') : 'p1';
+
+            const boughtBtn = document.createElement('button');
+            boughtBtn.className = 'btn primary small';
+            boughtBtn.textContent = '買ったよ！';
+            boughtBtn.onclick = () => {
+              item.status = '済';
+              item.buyer = buyerSel.value;
+              item.updatedAt = new Date().toISOString();
+              saveData();
+              renderCards();
+              syncWithGas('push');
+            };
+            leftActions.append(buyerSel, boughtBtn);
+          } else {
+            const undoBtn = document.createElement('button');
+            undoBtn.className = 'btn small';
+            undoBtn.textContent = '未購入に戻す';
+            undoBtn.onclick = () => {
+              item.status = '未';
+              item.buyer = '';
+              item.updatedAt = new Date().toISOString();
+              saveData();
+              renderCards();
+              syncWithGas('push');
+            };
+            leftActions.appendChild(undoBtn);
+          }
+        }
 
         const editBtn = document.createElement('button');
         editBtn.className = 'btn small';
@@ -1043,6 +1252,7 @@
       const isWishlist = state.tab === 'wishlist';
       const isRecs = state.tab === 'recs';
       document.getElementById('wrap-owner').style.display = isWishlist ? 'grid' : 'none';
+      document.getElementById('wrap-buyer').style.display = isWishlist ? 'grid' : 'none';
       document.getElementById('wrap-price').style.display = isWishlist ? 'grid' : 'none';
       document.getElementById('wrap-rec-direction').style.display = isRecs ? 'grid' : 'none';
       document.getElementById('wrap-area').style.display = state.tab === 'places' ? 'grid' : 'none';
@@ -1051,11 +1261,12 @@
       document.getElementById('wrap-done-date').style.display = state.tab === 'bucket' ? 'grid' : 'none';
 
       const ownerSelect = document.getElementById('f-owner');
+      const buyerSelect = document.getElementById('f-buyer');
       const fromSelect = document.getElementById('f-from');
       const toSelect = document.getElementById('f-to');
       const personOptions = [
-        { value: 'me', label: state.auth.name1 || '私' },
-        { value: 'partner', label: state.auth.name2 || '彼氏' }
+        { value: 'p1', label: state.auth.name1 || '緋那子' },
+        { value: 'p2', label: state.auth.name2 || '雅貴' }
       ];
       [ownerSelect, fromSelect, toSelect].forEach((sel) => {
         sel.innerHTML = '';
@@ -1066,9 +1277,23 @@
           sel.appendChild(opt);
         });
       });
-      ownerSelect.value = item?.owner || (state.ownerFilter === 'partner' ? 'partner' : 'me');
-      fromSelect.value = item?.from || 'me';
-      toSelect.value = item?.to || 'partner';
+
+      buyerSelect.innerHTML = '';
+      const noneBuyer = document.createElement('option');
+      noneBuyer.value = '';
+      noneBuyer.textContent = '未記録';
+      buyerSelect.appendChild(noneBuyer);
+      personOptions.forEach((optData) => {
+        const opt = document.createElement('option');
+        opt.value = optData.value;
+        opt.textContent = optData.label;
+        buyerSelect.appendChild(opt);
+      });
+
+      ownerSelect.value = normalizePersonId(item?.owner, state.ownerFilter === 'p2' ? 'p2' : 'p1');
+      buyerSelect.value = item?.buyer ? normalizePersonId(item.buyer, '') : '';
+      fromSelect.value = normalizePersonId(item?.from, 'p1');
+      toSelect.value = normalizePersonId(item?.to, 'p2');
 
       const catSelect = document.getElementById('f-category');
       catSelect.innerHTML = '';
@@ -1091,7 +1316,9 @@
       statuses.forEach((s) => {
         const opt = document.createElement('option');
         opt.value = s;
-        opt.textContent = state.tab === 'places' ? getPlaceStatusLabel(s) : s;
+        opt.textContent =
+          state.tab === 'places' ? getPlaceStatusLabel(s) :
+          state.tab === 'wishlist' ? getWishlistStatusLabel(s) : s;
         statusSelect.appendChild(opt);
       });
 
@@ -1116,42 +1343,74 @@
       state.editingId = null;
     }
 
+    function buildGasDataPayload() {
+      return {
+        settings: {
+          title: state.auth.title || 'Our Notes',
+          subtitle: state.auth.subtitle || '',
+          name1: state.auth.name1 || '緋那子',
+          name2: state.auth.name2 || '雅貴',
+          placeCategories: state.auth.categories.places || [],
+          recGenres: state.auth.categories.recs || []
+        },
+        places: (state.data.places || []).map((x) => ({
+          id: x.id, title: x.title, url: x.url || '', price: '', visitedDate: x.visitedDate || '',
+          done: x.status === '済', note: x.memo || '', updatedAt: x.updatedAt || new Date().toISOString(),
+          area: x.area || '', category: x.category || '', favorite: Boolean(x.favorite)
+        })),
+        bucket: (state.data.bucket || []).map((x) => ({
+          id: x.id, title: x.title, url: x.url || '', price: '', visitedDate: x.doneDate || '',
+          done: x.status === '済', note: x.memo || '', updatedAt: x.updatedAt || new Date().toISOString(),
+          doneDate: x.doneDate || '', category: x.category || '', favorite: false
+        })),
+        wishlist: (state.data.wishlist || []).map((x) => ({
+          id: x.id, title: x.title, url: x.url || '', price: x.price || '', visitedDate: x.visitedDate || '',
+          done: x.status === '済', note: x.memo || '', updatedAt: x.updatedAt || new Date().toISOString(),
+          owner: normalizePersonId(x.owner, 'p1'), buyer: x.buyer || '', favorite: false
+        })),
+        recs: (state.data.recs || []).map((x) => ({
+          id: x.id, title: x.title, url: x.url || '', price: '', visitedDate: x.visitedDate || '',
+          done: x.status === '済', note: x.memo || '', updatedAt: x.updatedAt || new Date().toISOString(),
+          genre: x.category || '', recKind: x.segment === 'curious' ? 'curious' : 'recommend',
+          from: normalizePersonId(x.from, 'p1'), to: normalizePersonId(x.to, 'p2'),
+          doneAction: x.doneAction || '', favorite: false
+        }))
+      };
+    }
+
+    function applySettingsFromGas(json) {
+      const s = extractSettingsFromResponse(json);
+      const nextCats = { ...state.auth.categories };
+      if (Array.isArray(s.placeCategories) && s.placeCategories.length) nextCats.places = s.placeCategories;
+      if (Array.isArray(s.recGenres) && s.recGenres.length) nextCats.recs = s.recGenres;
+      saveAuth({
+        title: s.title !== undefined ? String(s.title) : state.auth.title,
+        subtitle: s.subtitle !== undefined ? String(s.subtitle) : state.auth.subtitle,
+        name1: s.name1 ? String(s.name1) : state.auth.name1,
+        name2: s.name2 ? String(s.name2) : state.auth.name2,
+        categories: nextCats
+      });
+    }
+
     async function tryPullFromGas() {
       const url = state.auth.gasUrl;
       if (!url) return { ok: false, reason: 'no_url' };
 
-      // 1) GET (doGet) を試す
       try {
         const sep = url.includes('?') ? '&' : '?';
-        const q = `${sep}action=pull${state.auth.token ? `&token=${encodeURIComponent(state.auth.token)}` : ''}`;
+        const q = `${sep}action=getAll${state.auth.token ? `&token=${encodeURIComponent(state.auth.token)}` : ''}`;
         const res = await fetch(url + q, { method: 'GET' });
         if (res.ok) {
           const json = await res.json();
+          if (json && json.ok === false) {
+            return { ok: false, reason: json.error || 'unauthorized' };
+          }
           const normalized = normalizeData(json);
           if (hasAnyItems(normalized) || (json && json.ok)) {
-            return { ok: true, data: normalized };
+            return { ok: true, data: normalized, raw: json };
           }
         }
       } catch {}
-
-      // 2) POST (pull / load / get) を順に試す
-      for (const action of ['pull', 'load', 'get']) {
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action, token: state.auth.token })
-          });
-          if (res.ok) {
-            const json = await res.json();
-            const normalized = normalizeData(json);
-            if (hasAnyItems(normalized) || (json && json.ok)) {
-              return { ok: true, data: normalized };
-            }
-          }
-        } catch {}
-      }
-
       return { ok: false, reason: 'fetch_failed' };
     }
 
@@ -1163,41 +1422,42 @@
       }
 
       if (mode === 'pull') {
-        if (msgEl) msgEl.textContent = 'GASから読み込み中...';
+        if (msgEl) msgEl.textContent = 'GASから読み込み中（getAll）...';
         const res = await tryPullFromGas();
         if (res.ok) {
+          applySettingsFromGas(res.raw);
           state.data = res.data;
           state.hasPulledFromGas = true;
           saveData();
-          if (state.tab !== 'settings') { renderToolbar(); renderCards(); }
+          renderHeader();
+          if (state.tab === 'settings') populateSettingsForm();
+          else { renderToolbar(); renderCards(); }
           if (msgEl) msgEl.textContent = 'GASから最新データを読み込みました。';
         } else {
-          if (msgEl) msgEl.textContent = '読み込みできませんでした。GASの公開設定（全員）やURLを確認してください。';
+          if (msgEl) msgEl.textContent = `読み込みに失敗しました（${res.reason}）。URL・トークン・公開設定を確認してください。`;
         }
         return;
       }
 
-      // 空データでの誤上書き防止
       if (!state.hasPulledFromGas && !hasAnyItems(state.data)) {
         if (msgEl) msgEl.textContent = '未取得のまま空データで上書きしないよう送信を止めました。先に「GASから読み込む」をお試しください。';
         return;
       }
 
-      if (msgEl) msgEl.textContent = 'GASへ書き込み中...';
+      if (msgEl) msgEl.textContent = 'GASへ書き込み中（saveAll）...';
       try {
+        const payload = buildGasDataPayload();
         const res = await fetch(state.auth.gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'sync', token: state.auth.token, data: state.data })
+          body: JSON.stringify({ action: 'saveAll', token: state.auth.token, data: payload })
         });
         const json = await res.json();
-        const normalized = normalizeData(json);
-        if (hasAnyItems(normalized)) {
-          state.data = normalized;
-          state.hasPulledFromGas = true;
-          saveData();
-          if (state.tab !== 'settings') { renderToolbar(); renderCards(); }
+        if (json && json.ok === false) {
+          if (msgEl) msgEl.textContent = `書き込みエラー: ${json.error || 'saveAll failed'}`;
+          return;
         }
+        state.hasPulledFromGas = true;
         if (msgEl) msgEl.textContent = 'GASへ書き込みました。';
       } catch {
         if (msgEl) msgEl.textContent = '書き込みに失敗しました。URLやデプロイ設定を確認してください。';
@@ -1211,6 +1471,7 @@
         state.categoryFilter = 'all';
         state.ownerFilter = 'all';
         state.recDirectionFilter = 'all';
+        state.onlyFav = false;
         render();
       });
     });
@@ -1231,12 +1492,8 @@
 
     document.getElementById('btn-add').addEventListener('click', () => openModal(null));
     document.getElementById('btn-cancel').addEventListener('click', closeModal);
-    document.getElementById('btn-clear-done-date').addEventListener('click', () => {
-      document.getElementById('f-done-date').value = '';
-    });
-    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-backdrop') closeModal();
-    });
+    document.getElementById('btn-clear-done-date').addEventListener('click', () => { document.getElementById('f-done-date').value = ''; });
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
 
     document.getElementById('btn-submit').addEventListener('click', () => {
       const title = document.getElementById('f-title').value.trim();
@@ -1252,10 +1509,11 @@
       const payload = {
         id: state.editingId || `${state.tab}_${Date.now()}`,
         title,
-        owner: document.getElementById('f-owner').value || 'me',
+        owner: normalizePersonId(document.getElementById('f-owner').value, 'p1'),
+        buyer: isWishlist && status === '済' ? (document.getElementById('f-buyer').value || '') : '',
         price: isWishlist ? document.getElementById('f-price').value.trim() : '',
-        from: document.getElementById('f-from').value || 'me',
-        to: document.getElementById('f-to').value || 'partner',
+        from: normalizePersonId(document.getElementById('f-from').value, 'p1'),
+        to: normalizePersonId(document.getElementById('f-to').value, 'p2'),
         area: document.getElementById('f-area').value.trim(),
         category: isWishlist ? '' : document.getElementById('f-category').value,
         segment: document.getElementById('f-segment').value,
@@ -1264,6 +1522,7 @@
         doneDate: document.getElementById('f-done-date').value.trim(),
         url: document.getElementById('f-url').value.trim(),
         memo: document.getElementById('f-memo').value.trim(),
+        updatedAt: new Date().toISOString(),
         favorite: false
       };
 
@@ -1271,7 +1530,7 @@
       if (state.editingId) {
         const idx = arr.findIndex((x) => x.id === state.editingId);
         if (idx >= 0) {
-          payload.favorite = arr[idx].favorite;
+          payload.favorite = state.tab === 'places' ? arr[idx].favorite : false;
           arr[idx] = { ...arr[idx], ...payload };
         }
       } else {
@@ -1319,9 +1578,7 @@
     });
 
     render();
-    if (state.auth.gasUrl) {
-      syncWithGas('pull');
-    }
+    if (state.auth.gasUrl) { syncWithGas('pull'); }
   </script>
 </body>
 </html>
