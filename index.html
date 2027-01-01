@@ -1364,6 +1364,13 @@
           badges.appendChild(statusBadge);
         }
 
+        if (state.tab === 'wishlist' && item.status === '済' && item.buyer) {
+          const buyerBadge = document.createElement('span');
+          buyerBadge.className = 'badge buyer-badge';
+          buyerBadge.textContent = `購入者: ${getOwnerLabel(item.buyer)}`;
+          badges.appendChild(buyerBadge);
+        }
+
         if (state.tab !== 'places' && state.tab !== 'wishlist' && item.category) {
           const cat = document.createElement('span');
           cat.className = 'badge';
@@ -1380,6 +1387,23 @@
 
         const rightMeta = document.createElement('div');
         rightMeta.className = 'card-actions';
+
+        let wishlistBuyerSel = null;
+        if (state.tab === 'wishlist' && item.status !== '済') {
+          wishlistBuyerSel = document.createElement('select');
+          wishlistBuyerSel.className = 'inline-action-select';
+          [
+            { value: 'p1', label: state.auth.name1 || '緋那子' },
+            { value: 'p2', label: state.auth.name2 || '雅貴' }
+          ].forEach((opt) => {
+            const o = document.createElement('option');
+            o.value = opt.value;
+            o.textContent = opt.label;
+            wishlistBuyerSel.appendChild(o);
+          });
+          wishlistBuyerSel.value = item.buyer ? normalizePersonId(item.buyer, 'p1') : 'p1';
+          badges.appendChild(wishlistBuyerSel);
+        }
 
         if (state.tab === 'recs') {
           const sel = document.createElement('select');
@@ -1416,17 +1440,7 @@
         if (state.tab !== 'places' && (badges.childNodes.length || rightMeta.childNodes.length)) {
           const metaRow = document.createElement('div');
           metaRow.className = state.tab === 'recs' ? 'card-meta-row rec-meta-row' : 'card-meta-row';
-          metaRow.append(badges, rightMeta);
-          card.appendChild(metaRow);
-        }
-
-        const footerRow = document.createElement('div');
-        footerRow.className = 'card-footer-row';
-        const leftActions = document.createElement('div');
-        leftActions.className = 'card-actions';
-
-        if (state.tab === 'wishlist') {
-          if (item.status !== '済') {
+          if (state.tab === 'wishlist' && item.status !== '済') {
             const buyerSel = document.createElement('select');
             buyerSel.className = 'inline-action-select';
             [
@@ -1439,19 +1453,44 @@
               buyerSel.appendChild(o);
             });
             buyerSel.value = item.buyer ? normalizePersonId(item.buyer, 'p1') : 'p1';
+            buyerSel.onchange = () => {
+              item.buyer = buyerSel.value;
+              item.updatedAt = new Date().toISOString();
+              saveData();
+            };
+            card._pendingBuyerSel = buyerSel;
+            badges.appendChild(buyerSel);
+          }
+          metaRow.append(badges, rightMeta);
+          card.appendChild(metaRow);
+        }
 
+        if (item.memo) {
+          const memoEl = document.createElement('p');
+          memoEl.className = 'card-memo';
+          memoEl.textContent = item.memo;
+          card.appendChild(memoEl);
+        }
+
+        const footerRow = document.createElement('div');
+        footerRow.className = 'card-footer-row';
+        const leftActions = document.createElement('div');
+        leftActions.className = 'card-actions';
+
+        if (state.tab === 'wishlist') {
+          if (item.status !== '済') {
             const boughtBtn = document.createElement('button');
             boughtBtn.className = 'btn primary small';
             boughtBtn.textContent = '買ったよ！';
             boughtBtn.onclick = () => {
               item.status = '済';
-              item.buyer = buyerSel.value;
+              item.buyer = card._pendingBuyerSel ? card._pendingBuyerSel.value : 'p1';
               item.updatedAt = new Date().toISOString();
               saveData();
               renderCards();
               syncWithGas('push');
             };
-            leftActions.append(buyerSel, boughtBtn);
+            leftActions.appendChild(boughtBtn);
           } else {
             const undoBtn = document.createElement('button');
             undoBtn.className = 'btn small';
