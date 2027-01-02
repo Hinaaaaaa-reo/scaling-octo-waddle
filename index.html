@@ -438,7 +438,20 @@
     }
 
     .sync-guide strong { color: var(--accent-red); }
-    .category-editor { border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 10px; }
+    .settings-panel {
+      display: grid;
+      gap: 16px;
+    }
+    .settings-panel .sync-guide {
+      margin-bottom: 4px;
+    }
+    .settings-panel .field-row {
+      gap: 14px;
+    }
+    .settings-panel .field {
+      gap: 8px;
+    }
+    .category-editor { border-top: 1px dashed var(--line); padding-top: 18px; margin-top: 6px; display: grid; gap: 12px; }
     .category-editor-title { margin: 0; font-family: var(--hand-font); font-weight: 700; font-size: 1.15rem; color: var(--heading-gray); }
     .cat-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .cat-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; }
@@ -584,7 +597,7 @@
         <div class="cat-list" id="cfg-cat-list"></div>
       </div>
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;margin-bottom:16px;padding-top:14px;border-top:1px dashed var(--line);">
         <button class="btn primary" id="btn-push-sync">保存してGASへ送信</button>
         <button class="btn" id="btn-pull-sync">GASから読み込む（最新化）</button>
         <span class="status-text" id="settings-msg"></span>
@@ -1510,17 +1523,15 @@
           rightMeta.appendChild(sel);
         }
 
-        if (state.tab !== 'places' && item.url && state.tab !== 'recs') {
+        if (state.tab !== 'places' && item.url && state.tab !== 'recs' && state.tab !== 'wishlist') {
           const a = document.createElement('a');
           a.className = 'link-anchor';
           a.href = item.url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.textContent = state.tab === 'wishlist' ? 'リンク' : 'リンクを開く';
-          if (state.tab === 'wishlist') {
-            a.style.fontSize = '0.82rem';
-            a.style.whiteSpace = 'nowrap';
-          }
+          a.textContent = 'リンク';
+          a.style.fontSize = '0.82rem';
+          a.style.whiteSpace = 'nowrap';
           rightMeta.appendChild(a);
         }
 
@@ -1613,13 +1624,15 @@
         leftActions.append(editBtn, delBtn);
         footerRow.appendChild(leftActions);
 
-        if (state.tab === 'recs' && item.url) {
+        if ((state.tab === 'recs' || state.tab === 'wishlist') && item.url) {
           const a = document.createElement('a');
           a.className = 'link-anchor';
           a.href = item.url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.textContent = 'リンクを開く';
+          a.textContent = 'リンク';
+          a.style.fontSize = '0.82rem';
+          a.style.whiteSpace = 'nowrap';
           footerRow.appendChild(a);
         }
 
